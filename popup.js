@@ -67,9 +67,10 @@ async function init() {
   // One after another: with a shadow, each file is first made at full size.
   $('downloadAll').addEventListener('click', async () => { for (const item of items) if (hasOutput(item)) await download(item); });
   $('openTab').addEventListener('click', () => chrome.tabs.create({ url: 'popup.html' }));
+  $('guideOpen').addEventListener('click', () => chrome.tabs.create({ url: 'welcome.html' }));
 
   setupShadow(stored);
-  setupStarter();
+  setupTips();
   setupSupport();
   setupFeedback({ ext: 'edge-trim', name: 'Edge Trim', i18n: TrimI18n });
   setupPrefsView(['uiLang', 'appearance']);
@@ -183,7 +184,6 @@ function expand(item, on) {
 
 function showBar() {
   $('resultsBar').hidden = !items.length;
-  $('starter').hidden = !starterOn || items.length > 0;
   $('count').textContent = shadow.on ? '' : t('{n} trimmed', { n: items.filter((i) => i.result?.blob).length });
   $('downloadAll').hidden = items.filter(hasOutput).length < 2;
   $('shadowSection').hidden = !shadow.on;
@@ -237,10 +237,8 @@ function flash(btn, mark, title, failTitle) {
   btn.flashTimer = setTimeout(() => { icon.innerHTML = btn.icon; btn.title = title; btn.classList.remove('ok', 'fail'); }, 1500);
 }
 
-// ---------- for someone new: a sample and one-time tips ----------
+// ---------- for someone new: one-time tips ----------
 
-// The sample and the guide are offered until a few pictures have been trimmed.
-let starterOn = false;
 // One tip per opening of the popup, each shown once; the welcome page retires the ones its steps covered.
 // batch: the most pictures added at once while the popup is open.
 const tips = { batch: 0, done: false };
@@ -250,15 +248,7 @@ const TIPS = {
   rightclick: { text: 'No need to bring pictures here. On any website, right-click a picture and choose {label}.', label: 'Trim and copy image' },
 };
 
-async function setupStarter() {
-  const { trimStats } = await chrome.storage.local.get('trimStats');
-  starterOn = (trimStats?.pictures || 0) < 5;
-  showBar();
-  $('trySample').addEventListener('click', async () => {
-    const blob = await (await fetch('onboarding/sushi.webp')).blob();
-    addFiles([new File([blob], 'sushi.webp', { type: 'image/webp' })], { sample: true });
-  });
-  $('openGuide').addEventListener('click', () => chrome.tabs.create({ url: 'welcome.html' }));
+function setupTips() {
   $('tipClose').addEventListener('click', () => { $('tip').hidden = true; });
   $('tipAct').addEventListener('click', () => { $('tip').hidden = true; $('modeShadow').click(); });
 }
@@ -434,7 +424,11 @@ function showShadow({ typing = false } = {}) {
   const s = shadow.look;
   check($('mode'), (b) => (b.dataset.mode === 'shadow') === shadow.on);
   $('drop').classList.toggle('shadow-on', shadow.on);
-  $('dropTitle').textContent = t(shadow.on ? 'Drop pictures for the shadow here or click to choose' : 'Drop pictures here or click to choose');
+  // In the popup only pictures from a web page can be dragged in (it closes when a folder window is clicked); the tab takes both.
+  const page = document.documentElement.classList.contains('page');
+  $('dropTitle').textContent = t(shadow.on
+    ? (page ? 'Drop pictures for the shadow here or click to choose' : 'Drop pictures for the shadow from the web here or click to choose')
+    : (page ? 'Drop pictures here or click to choose' : 'Drop pictures from the web here or click to choose'));
   $('dropHint').textContent = t(shadow.on ? 'You can also paste a copied picture. A transparent background works best.' : 'You can also paste a copied picture. PNG, WebP, AVIF or GIF.');
   if (shadow.on) document.body.dataset.shadowBg = shadow.bg;
   else delete document.body.dataset.shadowBg;

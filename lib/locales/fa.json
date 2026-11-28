@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "دفعه بعد چند تصویر را با هم بکشید. Edge Trim همه را برش می‌دهد.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "می‌خواهید روی یک سطح بایستد؟ در بالا به {label} بروید، تصویر هم می‌آید.",
   "Try a shadow": "امتحان سایه",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "لازم نیست تصویرها را اینجا بیاورید. در هر وب‌سایتی روی تصویر راست‌کلیک کنید و {label} را انتخاب کنید."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "لازم نیست تصویرها را اینجا بیاورید. در هر وب‌سایتی روی تصویر راست‌کلیک کنید و {label} را انتخاب کنید.",
+  "Guide": "راهنما",
+  "Drop pictures from the web here or click to choose": "تصویرها را از وب اینجا رها کنید یا برای انتخاب کلیک کنید",
+  "Drop pictures for the shadow from the web here or click to choose": "تصویرها را از وب برای سایه اینجا رها کنید یا برای انتخاب کلیک کنید"
 }

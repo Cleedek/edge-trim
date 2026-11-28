@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "Следващия път плъзни няколко картинки наведнъж. Edge Trim изрязва всички.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "Искаш ли да стои върху повърхност? Превключи горе на {label}, картинката идва с теб.",
   "Try a shadow": "Пробвай сянка",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Не е нужно да носиш картинките тук. На който и да е сайт кликни с десния бутон върху картинка и избери {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Не е нужно да носиш картинките тук. На който и да е сайт кликни с десния бутон върху картинка и избери {label}.",
+  "Guide": "Ръководство",
+  "Drop pictures from the web here or click to choose": "Пусни картинки от уеб тук или кликни, за да избереш",
+  "Drop pictures for the shadow from the web here or click to choose": "Пусни тук картинки от уеб за сянката или кликни, за да избереш"
 }

@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "في المرة القادمة، اسحب عدة صور معًا. يقتص Edge Trim جميعها.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "تريدها قائمة على سطح؟ انتقل إلى {label} في الأعلى، وستنتقل الصورة معك.",
   "Try a shadow": "جرّب ظلًا",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "لا حاجة لإحضار الصور إلى هنا. في أي موقع، انقر بزر الماوس الأيمن على صورة واختر {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "لا حاجة لإحضار الصور إلى هنا. في أي موقع، انقر بزر الماوس الأيمن على صورة واختر {label}.",
+  "Guide": "الدليل",
+  "Drop pictures from the web here or click to choose": "أفلِت الصور من الويب هنا أو انقر للاختيار",
+  "Drop pictures for the shadow from the web here or click to choose": "أفلِت هنا من الويب الصور التي تريد إضافة ظل لها أو انقر للاختيار"
 }

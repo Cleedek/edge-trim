@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "Bir dahaki sefere birkaç görseli birden sürükle. Edge Trim hepsini kırpar.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "Bir yüzeyin üzerinde dursun mu? Üstte {label} seçeneğine geç, görsel de gelir.",
   "Try a shadow": "Gölge dene",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Görselleri buraya getirmen gerekmez. Herhangi bir sitede bir görsele sağ tıkla ve {label} seçeneğini seç."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Görselleri buraya getirmen gerekmez. Herhangi bir sitede bir görsele sağ tıkla ve {label} seçeneğini seç.",
+  "Guide": "Rehber",
+  "Drop pictures from the web here or click to choose": "Web'deki görselleri buraya bırak veya seçmek için tıkla",
+  "Drop pictures for the shadow from the web here or click to choose": "Gölge eklenecek web görsellerini buraya bırak veya seçmek için tıkla"
 }

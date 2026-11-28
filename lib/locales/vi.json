@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "Lần sau, hãy kéo nhiều ảnh cùng lúc. Edge Trim cắt hết.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "Muốn ảnh đứng trên một mặt phẳng? Chuyển sang {label} ở trên cùng, ảnh sẽ đi theo.",
   "Try a shadow": "Thử bóng đổ",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Không cần mang ảnh tới đây. Trên bất kỳ trang web nào, bấm chuột phải vào ảnh và chọn {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Không cần mang ảnh tới đây. Trên bất kỳ trang web nào, bấm chuột phải vào ảnh và chọn {label}.",
+  "Guide": "Hướng dẫn",
+  "Drop pictures from the web here or click to choose": "Thả ảnh từ web vào đây hoặc bấm để chọn",
+  "Drop pictures for the shadow from the web here or click to choose": "Thả ảnh từ web cần thêm bóng vào đây hoặc bấm để chọn"
 }

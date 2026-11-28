@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "בפעם הבאה גררו כמה תמונות בבת אחת. Edge Trim חותך את כולן.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "רוצים שהיא תעמוד על משטח? עברו למעלה אל {label}, והתמונה תעבור איתכם.",
   "Try a shadow": "נסו צל",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "לא צריך להביא תמונות לכאן. בכל אתר, לחצו לחיצה ימנית על תמונה ובחרו {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "לא צריך להביא תמונות לכאן. בכל אתר, לחצו לחיצה ימנית על תמונה ובחרו {label}.",
+  "Guide": "מדריך",
+  "Drop pictures from the web here or click to choose": "גררו לכאן תמונות מהאינטרנט או לחצו לבחירה",
+  "Drop pictures for the shadow from the web here or click to choose": "גררו לכאן תמונות מהאינטרנט לצל או לחצו לבחירה"
 }

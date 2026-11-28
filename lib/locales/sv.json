@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "Nästa gång kan du dra in flera bilder på en gång. Edge Trim beskär alla.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "Vill du att den står på en yta? Byt till {label} längst upp, bilden följer med.",
   "Try a shadow": "Testa en skugga",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Du behöver inte ta hit bilderna. Högerklicka på en bild på vilken webbplats som helst och välj {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Du behöver inte ta hit bilderna. Högerklicka på en bild på vilken webbplats som helst och välj {label}.",
+  "Guide": "Guide",
+  "Drop pictures from the web here or click to choose": "Släpp bilder från webben här eller klicka för att välja",
+  "Drop pictures for the shadow from the web here or click to choose": "Släpp bilder från webben för skuggan här eller klicka för att välja"
 }

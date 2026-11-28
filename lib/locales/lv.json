@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "Nākamreiz ievelc vairākus attēlus uzreiz. Edge Trim apgriež visus.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "Gribi to novietot uz virsmas? Augšā pārslēdz uz {label}, attēls nāk līdzi.",
   "Try a shadow": "Izmēģināt ēnu",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Attēli nav jānes šurp. Jebkurā vietnē ar labo pogu noklikšķini uz attēla un izvēlies {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Attēli nav jānes šurp. Jebkurā vietnē ar labo pogu noklikšķini uz attēla un izvēlies {label}.",
+  "Guide": "Ceļvedis",
+  "Drop pictures from the web here or click to choose": "Ievelc attēlus no tīmekļa šeit vai noklikšķini, lai izvēlētos",
+  "Drop pictures for the shadow from the web here or click to choose": "Ievelc šeit attēlus no tīmekļa ēnai vai noklikšķini, lai izvēlētos"
 }

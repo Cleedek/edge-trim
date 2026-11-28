@@ -53,7 +53,22 @@ h1 { font-size: 15px; font-weight: 650; letter-spacing: -.01em; margin: 0 0 2px;
 h2 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 0 0 10px; }
 header p { margin: 0; }
 section { border-top: 1px solid var(--line); padding: 14px 0; }
-header { padding-bottom: 14px; }
+header { padding-bottom: 14px; display: flex; align-items: flex-start; gap: 12px; }
+.head-text { flex: 1; min-width: 0; }
+/* Open in a tab: an icon with its name underneath on hover, like Chrome's own tooltips. Not needed in the tab. */
+.head-tab { position: relative; width: 30px; height: 30px; border-radius: 8px; margin-top: -3px; }
+html.page .head-tab { display: none; }
+.head-tab .hint {
+  position: absolute; top: calc(100% + 6px); inset-inline-end: 0; z-index: 5; pointer-events: none;
+  height: 24px; padding: 0 9px; display: flex; align-items: center; white-space: nowrap;
+  font-size: 11.5px; font-weight: 500; border-radius: 6px;
+  background: oklch(0.27 0.008 285); color: oklch(0.97 0.003 285); border: 1px solid oklch(1 0 0 / .08);
+  box-shadow: 0 4px 14px oklch(0 0 0 / .35);
+  opacity: 0; transform: translateY(-2px); transition: opacity .12s, transform .12s; transition-delay: 0s;
+}
+.head-tab:hover .hint { opacity: 1; transform: none; transition-delay: .35s; }
+.head-tab:focus-visible .hint { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .head-tab .hint { transition: none; } }
 .muted { color: var(--muted); }
 .small { font-size: 11.5px; margin: 8px 0 0; color: var(--faint); }
 .small.first { margin-top: 0; }
@@ -213,10 +228,6 @@ a.btn.primary:hover { background: var(--accent-hover); border-color: var(--accen
 .drop .small { margin: 0; }
 .drop-icon-shadow, .shadow-on .drop-icon-trim { display: none; }
 .shadow-on .drop-icon-shadow { display: block; }
-.tab-tip { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
-.tab-tip .small { margin: 0; color: var(--muted); }
-.tab-tip button { display: inline-flex; align-items: center; gap: 6px; flex: none; }
-html.page .tab-tip { display: none; }
 .drop:has(+ input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- results ---------- */
@@ -482,7 +493,7 @@ body.prefs #prefsView { display: block !important; }
 .lang-row[aria-checked="true"] .lang-own { font-weight: 600; }
 .foot-list { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .foot-row {
-  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 9px 12px;
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 11px 12px;
   border: 0; border-radius: 0; background: transparent; text-align: start; font-weight: 500;
 }
 .foot-row + .foot-row { border-top: 1px solid var(--line); }
@@ -505,29 +516,14 @@ body.prefs #prefsView { display: block !important; }
 .foot-links { position: relative; margin-top: 16px; padding-top: 16px; }
 .foot-links::before { content: ""; position: absolute; top: 0; left: 50%; width: 32px; margin-left: -16px; border-top: 1px solid var(--line); }
 
-/* ---------- opened in a tab: two columns, pictures left, settings right ---------- */
+/* ---------- opened in a tab: the same single column, a little wider ---------- */
 
-@media (min-width: 900px) {
-  html.page body {
-    width: 860px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    column-gap: 32px; align-items: start;
-  }
-  html.page body > * { grid-column: 1 / -1; }
-  html.page #workSection { grid-column: 1; grid-row: span 3; }
-  html.page #shadowSection, html.page #trimSection, html.page #noteSection { grid-column: 2; }
-  html.page .drop { padding-block: 40px; }
-  /* The second-level screens stay one column. */
-  html.page body:is(.support, .feedback, .prefs) { display: block; width: 420px; }
-}
+html.page body { width: auto; max-width: 480px; }
+html.page .drop { padding-block: 40px; }
 
 
-/* ---------- for someone new: a sample to try and one-time tips (popup.js setupStarter, showTip) ---------- */
+/* ---------- for someone new: one-time tips (popup.js showTip) ---------- */
 
-.starter { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 12px; }
-.starter .try { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px 5px 6px; border-radius: 999px; border-color: transparent; background: var(--accent-soft); color: var(--link); font-weight: 600; font-size: 12px; }
-.starter .try:hover { background: color-mix(in oklch, var(--accent) 24%, transparent); border-color: transparent; }
-.starter .try img { width: 22px; height: 22px; object-fit: contain; }
-.starter .link { margin-top: 4px; }
 .tip { position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; margin-top: 12px;
        padding: 10px 34px 10px 10px; border-radius: 10px; background: var(--accent-soft);
        border: 1px solid color-mix(in oklch, var(--accent) 30%, transparent); animation: tip-in .35s var(--ease) both; }

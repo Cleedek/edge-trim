@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "Legközelebb húzz be egyszerre több képet. Az Edge Trim mindet körülvágja.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "Felületre állítanád? Válts fent erre: {label}, a kép is jön.",
   "Try a shadow": "Árnyék kipróbálása",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Nem kell ide hoznod a képeket. Bármelyik weboldalon kattints jobb gombbal egy képre, és válaszd ezt: {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Nem kell ide hoznod a képeket. Bármelyik weboldalon kattints jobb gombbal egy képre, és válaszd ezt: {label}.",
+  "Guide": "Útmutató",
+  "Drop pictures from the web here or click to choose": "Húzd ide a képeket a webről, vagy kattints a kiválasztáshoz",
+  "Drop pictures for the shadow from the web here or click to choose": "Húzd ide a képeket a webről az árnyékhoz, vagy kattints a kiválasztáshoz"
 }

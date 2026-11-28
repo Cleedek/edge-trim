@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "Vedä ensi kerralla monta kuvaa kerralla. Edge Trim rajaa kaikki.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "Haluatko sen seisomaan pinnalla? Vaihda ylhäällä kohtaan {label}, kuva tulee mukana.",
   "Try a shadow": "Kokeile varjoa",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Kuvia ei tarvitse tuoda tänne. Klikkaa millä tahansa sivustolla kuvaa hiiren oikealla ja valitse {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Kuvia ei tarvitse tuoda tänne. Klikkaa millä tahansa sivustolla kuvaa hiiren oikealla ja valitse {label}.",
+  "Guide": "Opas",
+  "Drop pictures from the web here or click to choose": "Pudota kuvat verkosta tähän tai valitse klikkaamalla",
+  "Drop pictures for the shadow from the web here or click to choose": "Pudota varjostettavat kuvat verkosta tähän tai valitse klikkaamalla"
 }

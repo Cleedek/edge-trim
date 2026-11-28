@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "পরের বার একসঙ্গে কয়েকটি ছবি টেনে আনুন। Edge Trim সবগুলো ছাঁটে।",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "ছবিটি কোনো পৃষ্ঠের ওপর দাঁড় করাতে চান? ওপরে {label}-এ যান, ছবিটিও সঙ্গে যাবে।",
   "Try a shadow": "ছায়া চেষ্টা করুন",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "ছবি এখানে আনার দরকার নেই। যেকোনো ওয়েবসাইটে ছবিতে রাইট-ক্লিক করে {label} বেছে নিন।"
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "ছবি এখানে আনার দরকার নেই। যেকোনো ওয়েবসাইটে ছবিতে রাইট-ক্লিক করে {label} বেছে নিন।",
+  "Guide": "গাইড",
+  "Drop pictures from the web here or click to choose": "ওয়েব থেকে ছবি এখানে ছেড়ে দিন বা বেছে নিতে ক্লিক করুন",
+  "Drop pictures for the shadow from the web here or click to choose": "ছায়ার জন্য ওয়েব থেকে ছবি এখানে ছেড়ে দিন বা বেছে নিতে ক্লিক করুন"
 }

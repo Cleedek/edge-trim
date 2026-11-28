@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "Την επόμενη φορά, σύρε πολλές εικόνες μαζί. Το Edge Trim τις περικόπτει όλες.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "Θέλεις να στέκεται σε μια επιφάνεια; Πήγαινε επάνω στο {label}, η εικόνα έρχεται μαζί.",
   "Try a shadow": "Δοκίμασε σκιά",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Δεν χρειάζεται να φέρνεις τις εικόνες εδώ. Σε οποιονδήποτε ιστότοπο, κάνε δεξί κλικ σε μια εικόνα και διάλεξε {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Δεν χρειάζεται να φέρνεις τις εικόνες εδώ. Σε οποιονδήποτε ιστότοπο, κάνε δεξί κλικ σε μια εικόνα και διάλεξε {label}.",
+  "Guide": "Οδηγός",
+  "Drop pictures from the web here or click to choose": "Άφησε εδώ εικόνες από τον ιστό ή κάνε κλικ για να επιλέξεις",
+  "Drop pictures for the shadow from the web here or click to choose": "Άφησε εδώ εικόνες από τον ιστό για τη σκιά ή κάνε κλικ για να επιλέξεις"
 }

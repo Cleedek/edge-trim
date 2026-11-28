@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "Nabudúce pretiahni viac obrázkov naraz. Edge Trim oreže všetky.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "Chceš ho postaviť na podložku? Prepni hore na {label}, obrázok sa prenesie s tebou.",
   "Try a shadow": "Skúsiť tieň",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Obrázky sem nemusíš nosiť. Na akomkoľvek webe klikni na obrázok pravým tlačidlom a vyber {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Obrázky sem nemusíš nosiť. Na akomkoľvek webe klikni na obrázok pravým tlačidlom a vyber {label}.",
+  "Guide": "Sprievodca",
+  "Drop pictures from the web here or click to choose": "Pretiahni sem obrázky z webu alebo klikni a vyber",
+  "Drop pictures for the shadow from the web here or click to choose": "Pretiahni sem obrázky z webu pre tieň alebo klikni a vyber"
 }

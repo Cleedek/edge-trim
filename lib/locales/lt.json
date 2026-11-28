@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "Kitą kartą nutempk kelis paveikslėlius iš karto. Edge Trim apkerpa visus.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "Nori pastatyti jį ant paviršiaus? Viršuje perjunk į {label}, paveikslėlis keliaus kartu.",
   "Try a shadow": "Išbandyti šešėlį",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Paveikslėlių nereikia nešti čia. Bet kurioje svetainėje dešiniuoju mygtuku spustelėk paveikslėlį ir pasirink {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Paveikslėlių nereikia nešti čia. Bet kurioje svetainėje dešiniuoju mygtuku spustelėk paveikslėlį ir pasirink {label}.",
+  "Guide": "Vadovas",
+  "Drop pictures from the web here or click to choose": "Nutempk paveikslėlius iš interneto čia arba spustelėk ir pasirink",
+  "Drop pictures for the shadow from the web here or click to choose": "Nutempk čia paveikslėlius iš interneto šešėliui arba spustelėk ir pasirink"
 }

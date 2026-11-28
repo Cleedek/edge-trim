@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "Data viitoare, trage mai multe imagini deodată. Edge Trim le decupează pe toate.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "O vrei așezată pe o suprafață? Treci sus la {label}, imaginea vine cu tine.",
   "Try a shadow": "Încearcă o umbră",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Nu trebuie să aduci imaginile aici. Pe orice site, dă clic dreapta pe o imagine și alege {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Nu trebuie să aduci imaginile aici. Pe orice site, dă clic dreapta pe o imagine și alege {label}.",
+  "Guide": "Ghid",
+  "Drop pictures from the web here or click to choose": "Trage aici imagini de pe web sau dă clic pentru a alege",
+  "Drop pictures for the shadow from the web here or click to choose": "Trage aici imagini de pe web pentru umbră sau dă clic pentru a alege"
 }

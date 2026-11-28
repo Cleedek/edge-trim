@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "次は複数の画像をまとめてドラッグしてみましょう。Edge Trim が全部トリミングします。",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "床に置いたように見せたい? 上の {label} に切り替えると、画像もそのまま移ります。",
   "Try a shadow": "影を試す",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "画像をここに持ってくる必要はありません。どのサイトでも画像を右クリックして {label} を選べます。"
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "画像をここに持ってくる必要はありません。どのサイトでも画像を右クリックして {label} を選べます。",
+  "Guide": "ガイド",
+  "Drop pictures from the web here or click to choose": "ウェブの画像をここにドロップ、またはクリックして選択",
+  "Drop pictures for the shadow from the web here or click to choose": "影を付けるウェブの画像をここにドロップ、またはクリックして選択"
 }

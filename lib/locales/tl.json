@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "Sa susunod, mag-drag ng ilang larawan nang sabay. Tina-trim ng Edge Trim ang lahat.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "Gusto mo bang nakatayo ito sa ibabaw? Lumipat sa {label} sa itaas, kasama ang larawan.",
   "Try a shadow": "Subukan ang anino",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Hindi mo kailangang dalhin dito ang mga larawan. Sa kahit anong website, i-right-click ang larawan at piliin ang {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Hindi mo kailangang dalhin dito ang mga larawan. Sa kahit anong website, i-right-click ang larawan at piliin ang {label}.",
+  "Guide": "Gabay",
+  "Drop pictures from the web here or click to choose": "I-drop dito ang mga larawan mula sa web o i-click para pumili",
+  "Drop pictures for the shadow from the web here or click to choose": "I-drop dito ang mga larawan mula sa web na lalagyan ng anino o i-click para pumili"
 }

@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "Naslednjič povleci več slik naenkrat. Edge Trim obreže vse.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "Bi jo postavil na podlago? Zgoraj preklopi na {label}, slika gre s tabo.",
   "Try a shadow": "Poskusi senco",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Slik ti ni treba nositi sem. Na katerem koli spletnem mestu klikni sliko z desno tipko in izberi {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Slik ti ni treba nositi sem. Na katerem koli spletnem mestu klikni sliko z desno tipko in izberi {label}.",
+  "Guide": "Vodnik",
+  "Drop pictures from the web here or click to choose": "Spusti sem slike s spleta ali klikni in izberi",
+  "Drop pictures for the shadow from the web here or click to choose": "Spusti sem slike s spleta za senco ali klikni in izberi"
 }

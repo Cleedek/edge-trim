@@ -231,5 +231,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "下次可以一次拖進好幾張圖片。Edge Trim 會全部裁好。",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "想讓它立在一個平面上？切換到上方的 {label}，圖片會一起帶過去。",
   "Try a shadow": "試試陰影",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "不用把圖片拿到這裡。在任何網站上對圖片按右鍵，選擇 {label} 即可。"
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "不用把圖片拿到這裡。在任何網站上對圖片按右鍵，選擇 {label} 即可。",
+  "Guide": "使用指南",
+  "Drop pictures from the web here or click to choose": "將網頁上的圖片拖放到這裡，或點選以選擇",
+  "Drop pictures for the shadow from the web here or click to choose": "將網頁上要加上陰影的圖片拖放到這裡，或點選以選擇"
 }

@@ -229,5 +229,8 @@
   "Next time, drag in several pictures at once. Edge Trim trims them all.": "La prossima volta trascina più immagini insieme. Edge Trim le ritaglia tutte.",
   "Want it standing on a surface? Switch to {label} at the top, the picture comes along.": "La vuoi appoggiata su una superficie? Passa a {label} in alto, l’immagine ti segue.",
   "Try a shadow": "Prova un’ombra",
-  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Non serve portare qui le immagini. In qualsiasi sito, fai clic destro su un’immagine e scegli {label}."
+  "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Non serve portare qui le immagini. In qualsiasi sito, fai clic destro su un’immagine e scegli {label}.",
+  "Guide": "Guida",
+  "Drop pictures from the web here or click to choose": "Trascina qui le immagini dal web o fai clic per sceglierle",
+  "Drop pictures for the shadow from the web here or click to choose": "Trascina qui le immagini dal web per l’ombra o fai clic per sceglierle"
 }
