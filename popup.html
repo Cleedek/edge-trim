@@ -214,6 +214,12 @@
       <button id="openTab">Open in a tab <svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
 
+    <!-- For someone new: a sample to try, and the welcome page again (welcome.html). -->
+    <div id="starter" class="starter" hidden>
+      <button id="trySample" class="try"><img src="onboarding/sushi.webp" alt="">No picture at hand? Try a sample</button>
+      <button id="openGuide" class="link">or open the guide</button>
+    </div>
+
     <div id="resultsBar" class="results-bar" hidden>
       <span id="count" class="muted"></span>
       <div class="row">
@@ -222,6 +228,12 @@
       </div>
     </div>
     <ul id="results" class="results"></ul>
+    <!-- One tip at a time, each shown once (popup.js showTip). -->
+    <div id="tip" class="tip" role="note" hidden>
+      <span class="tip-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 1.5a4.5 4.5 0 0 0-2.6 8.2c.4.3.6.7.6 1.2v.6h4v-.6c0-.5.2-.9.6-1.2A4.5 4.5 0 0 0 8 1.5ZM6.2 14h3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><p id="tipText"></p><button id="tipAct" class="tip-act" hidden></button></div>
+      <button id="tipClose" class="news-close" title="Close (it won’t come back)" aria-label="Close (it won’t come back)"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
   </section>
 
   <!-- Shown in the Add shadow mode, with or without a picture: until there is one, the looks are drawn on a sample ball. -->
@@ -355,6 +367,13 @@
           <label class="toggle"><input id="autoTrim" type="checkbox" role="switch"><span></span></label>
         </div>
         <p class="hint">Pictures you download from any site are swapped for a trimmed copy with the same name.</p>
+      </div>
+      <div class="setting" id="accessRow" hidden>
+        <div class="setting-head">
+          <span class="setting-label">Access to other sites</span>
+          <button id="allowAccess" class="primary">Allow</button>
+        </div>
+        <p class="hint">Pictures on a page often come from another site. Allow Edge Trim to load them, or right-click trimming works only for some pictures.</p>
       </div>
     </div>
   </section>

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
   "minimum_chrome_version": "123",
@@ -23,12 +23,13 @@
     "service_worker": "background.js"
   },
   "permissions": [
+    "activeTab",
     "contextMenus",
     "downloads",
     "scripting",
     "storage"
   ],
-  "host_permissions": [
+  "optional_host_permissions": [
     "<all_urls>"
   ],
   "web_accessible_resources": [

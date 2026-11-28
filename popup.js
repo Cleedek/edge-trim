@@ -20,8 +20,25 @@ async function init() {
   const stored = await chrome.storage.local.get({ faint: 'exact', autoTrim: false, shadowLook: null, shadowBg: 'white', shadowSaved: [] });
   faint = stored.faint;
   // Read by the background worker, which trims finished downloads.
-  $('autoTrim').checked = stored.autoTrim;
-  $('autoTrim').addEventListener('change', () => chrome.storage.local.set({ autoTrim: $('autoTrim').checked }));
+  // It needs access to all sites, asked for when it's turned on.
+  const ALL_SITES = { origins: ['<all_urls>'] };
+  const access = await chrome.permissions.contains(ALL_SITES);
+  $('autoTrim').checked = stored.autoTrim && access;
+  $('autoTrim').addEventListener('change', async () => {
+    const on = $('autoTrim').checked && await askAccess();
+    $('autoTrim').checked = on;
+    chrome.storage.local.set({ autoTrim: on });
+  });
+  // Without access, a row offers it (right-click trimming then works for pictures stored elsewhere).
+  // The welcome page explains it at length (its step 4); here the setting's hint is enough.
+  async function askAccess() {
+    const given = await chrome.permissions.request(ALL_SITES).catch(() => false);
+    if (given) chrome.storage.local.set({ accessAnswer: 'allowed' });
+    $('accessRow').hidden = given;
+    return given;
+  }
+  $('allowAccess').addEventListener('click', askAccess);
+  $('accessRow').hidden = access;
 
   document.querySelectorAll('[data-faint][role=radio]').forEach((b) => b.addEventListener('click', () => {
     faint = b.dataset.faint;
@@ -44,6 +61,7 @@ async function init() {
   $('clear').addEventListener('click', () => {
     for (const item of items.splice(0)) { revoke(item); forget(item); }
     $('results').replaceChildren();
+    $('tip').hidden = true;
     showBar();
   });
   // One after another: with a shadow, each file is first made at full size.
@@ -51,6 +69,7 @@ async function init() {
   $('openTab').addEventListener('click', () => chrome.tabs.create({ url: 'popup.html' }));
 
   setupShadow(stored);
+  setupStarter();
   setupSupport();
   setupFeedback({ ext: 'edge-trim', name: 'Edge Trim', i18n: TrimI18n });
   setupPrefsView(['uiLang', 'appearance']);
@@ -66,11 +85,13 @@ function showFaint() {
 
 // ---------- trimming ----------
 
-function addFiles(fileList) {
+// sample: the sushi from "Try a sample", left out of the trim count.
+function addFiles(fileList, { sample = false } = {}) {
   const pictures = [...fileList].filter((f) => f.type.startsWith('image/'));
+  if (pictures.length) tips.batch = Math.max(tips.batch, pictures.length);
   for (const file of pictures) {
     const el = $('resultTpl').content.firstElementChild.cloneNode(true);
-    const item = { file, el, result: null, url: null };
+    const item = { file, el, result: null, url: null, sample };
     el.querySelector('.result-name').textContent = file.name || t('Pasted picture');
     el.querySelector('.copy-img').title = el.querySelector('.copy-img').ariaLabel = t('Copy');
     el.querySelector('.save-img').title = el.querySelector('.save-img').ariaLabel = t('Download');
@@ -101,7 +122,7 @@ async function trimItem(item) {
   forget(item);
   item.result = result;
   // For the support card: each picture once, also when a setting trims it again.
-  if (result.status === 'trimmed' && !item.counted) {
+  if (result.status === 'trimmed' && !item.counted && !item.sample) {
     item.counted = true;
     chrome.runtime.sendMessage({ type: 'count-trim', res: { before: result.before, box: result.box } }).catch(() => {});
   }
@@ -112,6 +133,7 @@ async function trimItem(item) {
   el.querySelector('.thumb').disabled = !item.url;
   if (!item.url) expand(item, false);
   showItem(item);
+  if (result.status === 'trimmed') showTip();
 }
 
 // What a row shows: the trimmed picture or, with "Add shadow" on, the picture with its shadow.
@@ -161,6 +183,7 @@ function expand(item, on) {
 
 function showBar() {
   $('resultsBar').hidden = !items.length;
+  $('starter').hidden = !starterOn || items.length > 0;
   $('count').textContent = shadow.on ? '' : t('{n} trimmed', { n: items.filter((i) => i.result?.blob).length });
   $('downloadAll').hidden = items.filter(hasOutput).length < 2;
   $('shadowSection').hidden = !shadow.on;
@@ -212,6 +235,53 @@ function flash(btn, mark, title, failTitle) {
   btn.classList.toggle('ok', !failTitle);
   btn.classList.toggle('fail', !!failTitle);
   btn.flashTimer = setTimeout(() => { icon.innerHTML = btn.icon; btn.title = title; btn.classList.remove('ok', 'fail'); }, 1500);
+}
+
+// ---------- for someone new: a sample and one-time tips ----------
+
+// The sample and the guide are offered until a few pictures have been trimmed.
+let starterOn = false;
+// One tip per opening of the popup, each shown once; the welcome page retires the ones its steps covered.
+// batch: the most pictures added at once while the popup is open.
+const tips = { batch: 0, done: false };
+const TIPS = {
+  multi: { text: 'Next time, drag in several pictures at once. Edge Trim trims them all.' },
+  shadow: { text: 'Want it standing on a surface? Switch to {label} at the top, the picture comes along.', label: 'Add shadow', act: 'Try a shadow' },
+  rightclick: { text: 'No need to bring pictures here. On any website, right-click a picture and choose {label}.', label: 'Trim and copy image' },
+};
+
+async function setupStarter() {
+  const { trimStats } = await chrome.storage.local.get('trimStats');
+  starterOn = (trimStats?.pictures || 0) < 5;
+  showBar();
+  $('trySample').addEventListener('click', async () => {
+    const blob = await (await fetch('onboarding/sushi.webp')).blob();
+    addFiles([new File([blob], 'sushi.webp', { type: 'image/webp' })], { sample: true });
+  });
+  $('openGuide').addEventListener('click', () => chrome.tabs.create({ url: 'welcome.html' }));
+  $('tipClose').addEventListener('click', () => { $('tip').hidden = true; });
+  $('tipAct').addEventListener('click', () => { $('tip').hidden = true; $('modeShadow').click(); });
+}
+
+// After the first picture trimmed: the first tip not seen yet that still has something to say.
+async function showTip() {
+  if (tips.done) return;
+  tips.done = true;
+  const { tipsSeen = [] } = await chrome.storage.local.get('tipsSeen');
+  const seen = new Set(tipsSeen);
+  // Someone who already does it doesn't need the tip.
+  if (tips.batch > 1) seen.add('multi');
+  if (shadow.on) seen.add('shadow');
+  const key = Object.keys(TIPS).find((k) => !seen.has(k));
+  if (key) {
+    seen.add(key);
+    const tip = TIPS[key];
+    $('tipText').textContent = t(tip.text, tip.label && { label: t(tip.label) });
+    $('tipAct').hidden = !tip.act;
+    if (tip.act) $('tipAct').textContent = t(tip.act);
+    $('tip').hidden = false;
+  }
+  if (seen.size > tipsSeen.length) chrome.storage.local.set({ tipsSeen: [...seen] });
 }
 
 // ---------- shadow (lib/shadow.js) ----------
@@ -669,7 +739,7 @@ function setupSupport() {
   // Revolut only for European languages (the extension's own), where people are likely to have it.
   const browserLang = chrome.i18n.getUILanguage().toLowerCase().split('-')[0];
   const payLangs = [TrimI18n.lang, browserLang];
-  const REVOLUT_LANGS = ['cs', 'en', 'de', 'fr', 'es', 'it', 'nl', 'pt', 'pl', 'sk', 'hu', 'ro', 'hr', 'el', 'da', 'sv', 'no', 'fi'];
+  const REVOLUT_LANGS = ['cs', 'en', 'de', 'fr', 'es', 'it', 'nl', 'pt', 'pl', 'sk', 'hu', 'ro', 'hr', 'el', 'da', 'sv', 'no', 'fi', 'sl', 'lt', 'lv', 'et', 'ca'];
   $('tabRevolut').hidden = !REVOLUT_LANGS.includes(TrimI18n.lang); // the extension's language alone: an English browser is too common to say anything
   const bankLang = payLangs.find((l) => l === 'cs' || l === 'vi');
   const localTab = { cs: $('tabBankCz'), vi: $('tabBankVn') }[bankLang];

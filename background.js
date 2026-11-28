@@ -27,11 +27,30 @@ chrome.runtime.onInstalled.addListener(createMenus);
 chrome.runtime.onInstalled.addListener(rememberUpdate);
 chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes.uiLang) createMenus(); });
 
+// Access to all sites is optional: pictures are often stored on another site than the page
+// (image hosts, CDNs), and "Trim downloaded pictures" loads downloads from any site. Without it,
+// the clicked tab's own site still works (activeTab). The welcome page explains why it's worth
+// allowing (its step 4): it opens once right after install, and welcome.html#access at the first
+// right-click that needs it, if the question was never answered.
+const ALL_SITES = { origins: ['<all_urls>'] };
+
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === 'install') chrome.tabs.create({ url: 'welcome.html' });
+});
+
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   // Chrome leaves out the tab for some places the menu can open (not a normal web page).
   const target = tab?.id >= 0 ? { tabId: tab.id, frameIds: [info.frameId || 0] } : null;
   resetIcon();
-  run(info.menuItemId, info.menuItemId === 'link' ? info.linkUrl : info.srcUrl, target).catch((e) => toast(target, e.message, true));
+  run(info.menuItemId, info.menuItemId === 'link' ? info.linkUrl : info.srcUrl, target).catch(async (e) => {
+    if (await chrome.permissions.contains(ALL_SITES)) return toast(target, e.message, true);
+    const { accessAnswer } = await chrome.storage.local.get('accessAnswer');
+    if (!accessAnswer) {
+      chrome.tabs.create({ url: 'welcome.html#access' });
+      return toast(target, t('This picture is stored on another site. The tab that just opened explains how Edge Trim can reach it.'), true);
+    }
+    toast(target, t('This picture is stored on another site, and Edge Trim has no access there. Download it yourself and drop it into the Edge Trim popup, or allow access in the popup.'), true);
+  });
 });
 
 async function run(action, src, target) {
@@ -166,7 +185,8 @@ chrome.downloads.onChanged.addListener((delta) => {
 
 async function trimDownload(id) {
   const { autoTrim, faint } = await chrome.storage.local.get({ autoTrim: false, faint: 'exact' });
-  if (!autoTrim) return;
+  // Turning the setting on asks for access to all sites (popup.js); taken back later, it rests.
+  if (!autoTrim || !(await chrome.permissions.contains(ALL_SITES))) return;
   const [item] = await chrome.downloads.search({ id });
   // Our own saves (popup, right-click and the trimmed downloads) are left alone; JPEG has no transparency.
   if (!item?.exists || item.byExtensionId === chrome.runtime.id) return;

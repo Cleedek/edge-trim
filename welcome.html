@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- The welcome page: opened once, right after install (background.js), and from the popup's "open the guide".
+       welcome.html#access goes straight to the access step (a right-click that needed it). -->
+  <title>Welcome to Edge Trim</title>
+  <meta name="color-scheme" content="light dark">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <div class="top">
+    <img src="icons/icon128.png" alt="">
+    <h1>Welcome to Edge Trim</h1>
+    <button class="ghost skip" id="skipAll">Skip the guide</button>
+  </div>
+  <p class="lead">Edge Trim cuts away the empty transparent border around pictures. Try it on a sample, it takes a minute.</p>
+  <div class="steps-nav" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+
+  <!-- 1. Trim -->
+  <section class="step" id="s1">
+    <div class="step-head"><span class="num">1</span><h2>Drag the picture into Edge Trim</h2><button class="link next-skip" data-skip="1">Skip</button></div>
+    <p class="say">This photo has a lot of empty space around it. The dashed frame shows how big the whole file is.</p>
+    <div class="play" id="play1">
+      <button class="sample" id="sample" draggable="true" title="Drag me to the right, or click">
+        <span class="pic check"><img id="sampleImg" src="onboarding/sushi.webp" alt="" draggable="false"></span>
+        <span class="cap"><span>sushi.webp</span><span id="sampleSize"></span></span>
+      </button>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="target">
+        <div class="drop big" id="drop1" role="button" tabindex="0">
+          <svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11V3M4.5 6.5 8 3l3.5 3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="drop-title">Drop the picture here</span>
+          <span class="small">Your own PNG with a transparent background works too.</span>
+        </div>
+        <div class="cutwrap">
+          <div class="cutstage check" id="stage"><img id="stageImg" alt=""><div class="frame" id="frame"></div></div>
+          <div class="stats" id="stats" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Shadow -->
+  <section class="step locked" id="s2">
+    <div class="step-head"><span class="num">2</span><h2>Play with the shadow</h2><button class="link next-skip" data-skip="2">Skip</button></div>
+    <p class="say">You can stand the trimmed picture on a surface right away. The shadow is made from its own outline, on this computer.</p>
+    <div class="shadow-play">
+      <div class="surface"><canvas id="shadowCanvas" role="img" aria-label="Preview with shadow"></canvas></div>
+      <div>
+        <div class="looks" role="radiogroup" aria-label="Shadow">
+          <button data-look="none" role="radio">No shadow</button>
+          <button data-look="hard" role="radio">Strong</button>
+          <button data-look="soft" role="radio">Soft</button>
+          <button data-look="floating" role="radio">Floating</button>
+          <button data-look="above" role="radio">Above</button>
+          <button data-look="side" role="radio">Side</button>
+        </div>
+        <div class="slider">
+          <label for="intensity"><span>Intensity</span><output id="intensityOut" for="intensity"></output></label>
+          <input id="intensity" type="range" min="10" max="100" value="80">
+        </div>
+        <p class="note" id="shadowNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Several at once -->
+  <section class="step locked multi" id="s3">
+    <div class="step-head"><span class="num">3</span><h2>Add several at once</h2><button class="link next-skip" data-skip="3">Skip</button></div>
+    <p class="say">Pick a few pictures on your computer and drag them in together. Edge Trim trims them all, and one button downloads them.</p>
+    <div class="play">
+      <button class="stack" id="stack" draggable="true" title="Drag the whole pile to the right, or click">
+        <span class="card check"><img src="onboarding/steak.webp" alt="" draggable="false"></span>
+        <span class="card check"><img src="onboarding/salmon.webp" alt="" draggable="false"></span>
+        <span class="card check"><img src="onboarding/sushi.webp" alt="" draggable="false"></span>
+        <span class="badge">3 ×</span>
+      </button>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="target">
+        <div class="drop big" id="drop3" role="button" tabindex="0">
+          <svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11V3M4.5 6.5 8 3l3.5 3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="drop-title">Drop them all here</span>
+          <span class="small">Or try a few of your own.</span>
+        </div>
+        <div class="list-wrap">
+          <div class="results-bar"><span class="muted" id="count3"></span><button class="primary" id="downloadAll">Download all</button></div>
+          <ul class="results" id="list3"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Without the popup, and access to other sites -->
+  <section class="step locked" id="s4">
+    <div class="step-head"><span class="num">4</span><h2>Works without opening it</h2><button class="link next-skip" data-skip="4">Skip</button></div>
+    <p class="say">Right-click a picture on any website. If you like, pictures you download can be trimmed too.</p>
+    <div class="two-ways">
+      <div class="web">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+        <div class="body"><img id="webImg" src="onboarding/sushi.webp" alt="" draggable="false"><div class="lines" aria-hidden="true"><i></i><i></i><i></i></div></div>
+        <p class="hint-right" id="rcHint">Right-click the sushi <span aria-hidden="true">↑</span></p>
+        <p class="toast" id="rcToast" aria-live="polite" hidden></p>
+      </div>
+      <div class="side-col">
+        <div class="setting-box" id="accessBox">
+          <div class="row"><span>Let Edge Trim reach pictures on other sites?</span></div>
+          <p>Pictures on a page are often stored on another site. Edge Trim needs access there to trim the one you right-click.</p>
+          <div class="access-actions" id="accessAsk">
+            <button class="primary" id="allowAccess">Allow access</button>
+            <button class="ghost" id="denyAccess">Not now</button>
+          </div>
+          <p class="access-done" id="accessYes" hidden><span aria-hidden="true">✓</span> Access allowed</p>
+          <p id="accessNo" hidden>Access stays off. Right-click trimming works for pictures stored on the page’s own site. For any other picture, download it yourself, then drop it into the Edge Trim popup to trim it. You can allow access any time in the popup.</p>
+        </div>
+        <div class="setting-box">
+          <div class="row"><label for="autoTrim">Trim downloaded pictures</label><label class="toggle"><input id="autoTrim" type="checkbox" role="switch"><span></span></label></div>
+          <p>Pictures you download from any site are swapped for a trimmed copy with the same name.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pin -->
+  <section class="step locked" id="s5">
+    <div class="step-head"><span class="num">✓</span><h2>Pin it to the toolbar</h2></div>
+    <p class="say" id="pinSay">Chrome hides new extensions. Click the puzzle piece at the top right, then the pin next to Edge Trim.</p>
+    <p class="say pinned-say" id="pinnedSay" hidden><span aria-hidden="true">✓</span> Pinned. Edge Trim waits for you at the top right.</p>
+    <div class="pin">
+      <div class="toolbar" aria-hidden="true">
+        <div class="addr"></div>
+        <div class="ic pinned" id="pinnedIcon" hidden><img src="icons/icon32.png" alt=""></div>
+        <div class="ic puzzle" id="puzzle"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 2.5a1.5 1.5 0 0 1 3 0V4h3v3h-1.5a1.5 1.5 0 0 0 0 3H12v3.5H9V12a1.5 1.5 0 0 0-3 0v1.5H2.5V10H4a1.5 1.5 0 0 0 0-3H2.5V4H6V2.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+        <div class="ic">⋮</div>
+      </div>
+      <button class="primary finish" id="finish">Done, let’s trim</button>
+    </div>
+  </section>
+
+  <p class="privacy">Everything happens on this computer. No picture is sent anywhere.</p>
+
+  <!-- Stands in for Chrome's own menu, so the step works the same in every browser and language. -->
+  <div class="menu" id="menu" role="menu" hidden>
+    <div>Open image in new tab</div>
+    <div>Save image as…</div>
+    <div>Copy image</div>
+    <hr>
+    <button class="ext" data-act="copy" role="menuitem"><img src="icons/icon16.png" alt="">Trim and copy image</button>
+    <button class="ext" data-act="save" role="menuitem"><img src="icons/icon16.png" alt="">Trim and save image</button>
+  </div>
+
+  <script src="lib/i18n.js"></script>
+  <script src="lib/trim.js"></script>
+  <script src="lib/shadow.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

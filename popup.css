@@ -519,3 +519,22 @@ body.prefs #prefsView { display: block !important; }
   /* The second-level screens stay one column. */
   html.page body:is(.support, .feedback, .prefs) { display: block; width: 420px; }
 }
+
+
+/* ---------- for someone new: a sample to try and one-time tips (popup.js setupStarter, showTip) ---------- */
+
+.starter { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 12px; }
+.starter .try { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px 5px 6px; border-radius: 999px; border-color: transparent; background: var(--accent-soft); color: var(--link); font-weight: 600; font-size: 12px; }
+.starter .try:hover { background: color-mix(in oklch, var(--accent) 24%, transparent); border-color: transparent; }
+.starter .try img { width: 22px; height: 22px; object-fit: contain; }
+.starter .link { margin-top: 4px; }
+.tip { position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; margin-top: 12px;
+       padding: 10px 34px 10px 10px; border-radius: 10px; background: var(--accent-soft);
+       border: 1px solid color-mix(in oklch, var(--accent) 30%, transparent); animation: tip-in .35s var(--ease) both; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(4px); } }
+.tip-icon { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: oklch(0.99 0.003 290); }
+.tip p { margin: 0; font-size: 12.5px; line-height: 1.45; }
+.tip .tip-act { margin-top: 7px; padding: 4px 11px; font-size: 12px; border-radius: 999px; background: var(--accent); border-color: var(--accent); color: oklch(0.99 0.003 290); font-weight: 600; }
+.tip .tip-act:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.tip .news-close { top: 6px; inset-inline-end: 6px; }
+@media (prefers-reduced-motion: reduce) { .tip { animation: none; } }

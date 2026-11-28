@@ -1,12 +1,30 @@
 # Chrome Web Store Listing: Edge Trim
 
-> Last Updated: 2026-11-17
+> Last Updated: 2026-11-27
 
 Everything the Chrome Developer Dashboard asks for, ready to copy. The English texts below go straight into the form; the steps in Czech are for you.
 
-## Verze 1.0.2 (2026-11-17)
+## Verze 1.0.3 (2026-11-27): 11 nových jazyků
 
-**Co je nové:** jednorázová karta s prosbou o podporu po 100 oříznutých obrázcích, Ko-fi jako první v "Support the creator" (ve zjednodušené čínštině Alipay přes Stripe odkaz, i na kartě podpory), obrazovka "Language & appearance" se seznamem jazyků, "Open in a tab" pod plochou pro přetažení, dva sloupce v široké kartě, větší přepínače, opravy nabídky pravého tlačítka a názvů souborů. Oprávnění se nemění. Popisy v obchodě zůstávají (popisky v uvozovkách pořád sedí na popup, `check-l10n.py`: All good).
+**Co je nové:** stejných 42 jazyků rozhraní jako Subtitle Overlay. Přibyly bulharština (`bg`), bengálština (`bn`), katalánština (`ca`), estonština (`et`), perština (`fa`, zprava doleva), hebrejština (`he`, zprava doleva), litevština (`lt`), lotyština (`lv`), ruština (`ru`), slovinština (`sl`) a srbština (`sr`, cyrilice). Obchod tak má 43 jazyků (42 + angličtina). Pro každý nový jazyk: rozhraní (`lib/locales/<kód>.json`, 73 společných textů převzatých slovo od slova ze Subtitle Overlay, zbytek nový), název a shrnutí (`_locales/<kód>/messages.json`), popis (`store/descriptions/<kód>.txt`), texty a pět snímků (`store/images/<kód>`). Položky menu a varování o oprávněních jsou z Chromu 157 (`locale.pak`). Tykání a vykání jako v Subtitle Overlay: hebrejština, perština a bengálština vykají, ostatní tykají. Překlady psal Claude, rodilí mluvčí je nekontrolovali.
+
+**Změny ve starých jazycích:** ve všech 32 popisech "31" na "42" a doplněný seznam jazyků (převzatý ze Subtitle Overlay), na snímku 5 všech jazyků "42 jazyků". Arabština měla na snímcích 2 a 4 obrácené rozměry ("px 532 × 530"), opraveno v rozšíření i na snímcích (stejná oprava je v perštině a hebrejštině). Revolut se nově ukazuje i ve slovinštině, litevštině, lotyštině, estonštině a katalánštině (jako v Subtitle Overlay). Seznam jazyků rozhraní je ve všech popisech nově podle abecedy daného jazyka (bez poznámky "zprava doleva") a v turečtině je opravený rozbitý seznam (2026-11-28).
+
+**Ověřeno:** `check-l10n.py` bez chyb u nových jazyků (u čínštiny 2 starší upozornění na klíče Alipay), snímky nových jazyků berou skutečný popup, kontrola rozvržení snímků bez překryvů. Neověřeno: instalace balíčku 1.0.3 v Chromu (Google Chrome už nedovolí načíst rozšíření z příkazové řádky). Video ukazuje dál původní vlajky jazyků.
+
+**Postup:** v Dashboardu je publikovaná 1.0.2 (dřív jsem tu mylně psal, že se nikdy nenahrála; opraveno 2026-11-27 podle stránky Package). 1.0.3 na ni navazuje.
+
+1. **Balíček:** `dist/chrome-web-store/edge-trim-1.0.3.zip` přes **Package** → **Upload new package** (zip 1.0.2 je přesunutý do `dist/`). Oprávnění se mění: přístup ke všem webům je nově volitelný a přibylo `activeTab`, takže v **Privacy practices** vlož nová zdůvodnění z tabulky níže.
+2. **Angličtina:** Description = blok ze sekce Store Listing (změnil se seznam jazyků), snímky z `1-globalni-en` (oproti nahraným se změnil snímek 5 a od 1.0.2 všechny).
+3. **Čeština:** popis ze sekce Česká verze obchodu, snímky z `2-cestina-cs`.
+4. **Dalších 41 jazyků:** pro každý `3-dalsi-jazyky/<kód>` (popis `<kód>.txt` + 5 snímků). Nové kódy: `bg` Bulgarian, `bn` Bengali, `ca` Catalan, `et` Estonian, `fa` Persian, `he` Hebrew, `lt` Lithuanian, `lv` Latvian, `ru` Russian, `sl` Slovenian, `sr` Serbian. Claude to umí přes `store/dashboard/fill.py` a `screens.py`.
+5. **Všech 43 jazyků v jednom konceptu** (jinak hrozí "Mismatching metadata" jako u Subtitle Overlay 1.0.17).
+6. **Beze změny:** ikona, dlaždice, videa, kategorie, Privacy practices.
+7. **Save draft** a **Submit for review** (tvoje kliknutí).
+
+## Verze 1.0.2 (2026-11-17, publikovaná)
+
+**Co je nové:** jednorázová karta s prosbou o podporu po 100 oříznutých obrázcích, Ko-fi jako první v "Support the creator" (v čínštině, zjednodušené i tradiční, Alipay přes Stripe odkaz, i na kartě podpory), obrazovka "Language & appearance" se seznamem jazyků, "Open in a tab" pod plochou pro přetažení, dva sloupce v široké kartě, větší přepínače, opravy nabídky pravého tlačítka a názvů souborů. Oprávnění se nemění. Popisy v obchodě zůstávají (popisky v uvozovkách pořád sedí na popup, `check-l10n.py`: All good).
 
 1. **Balíček:** `dist/chrome-web-store/edge-trim-1.0.2.zip` přes **Package** → **Upload new package**. (Starý `edge-trim-1.0.1.zip` je přesunutý do `dist/`.)
 2. **Snímky ve všech 32 jazycích jsou nové** (nové UI: "Open in a tab", větší přepínač, kratší popisek u stahování; popup na snímku 1 posunutý výš, aby se v ukrajinštině neusekl). Angličtina = globální z `1-globalni-en`, čeština z `2-cestina-cs`, ostatní z `3-dalsi-jazyky/<kód>`. Claude je vymění přes `store/dashboard/screens.py`.
@@ -32,7 +50,7 @@ Everything the Chrome Developer Dashboard asks for, ready to copy. The English t
 
 Dashboard umí vyplnit i Claude přes Arc. Nástroje upravené pro Edge Trim jsou v `store/dashboard/` (jen v počítači, jako celé `store/`): `fill.py <kód> <soubor>` dá popis do zvoleného jazyka, `screens.py <kód…>` vymění snímky jazyka za ty ze `store/images/<kód>` (`en` = globální snímky, ostatní kódy = snímky daného jazyka; jeden jazyk trvá asi minutu), `setvideo.py <kód> <localized|global> <odkaz>` vyplní video, `savewait.py` klikne na Save draft a počká na potvrzení. Pracují jen v kartě Dashboardu (proměnná `ARC_TAB`), aktivní kartu v Arcu nechávají být. Snímky se v Dashboardu ukládají hned při nahrání a odebrání (ověřeno přenačtením stránky), popisy a videa až přes Save draft.
 
-**Kontrola překladů:** `python3 store/check-l10n.py` projde všech 32 jazyků (stejné klíče jako angličtina, popisky v uvozovkách přesně podle popupu, oprávnění v Chromově znění, délka názvu do 75 a shrnutí do 132 znaků, žádné kudrnaté uvozovky ani dlouhé pomlčky). Snímky jednoho jazyka znovu: `node store/render.mjs <kód> shots`.
+**Kontrola překladů:** `python3 store/check-l10n.py` projde všech 43 jazyků (stejné klíče jako angličtina, popisky v uvozovkách přesně podle popupu, oprávnění v Chromově znění, délka názvu do 75 a shrnutí do 132 znaků, žádné kudrnaté uvozovky ani dlouhé pomlčky). Snímky jednoho jazyka znovu: `node store/render.mjs <kód> shots`.
 
 ## Postup pro aktualizaci 1.0.1 (původní, před překlady do 32 jazyků)
 
@@ -63,7 +81,7 @@ V obchodě je verze 1.0.0 (zveřejněná 2026-11-05, ověřeno na veřejné str�
 8. **Ikona v obchodě:** do pole Store icon nahraj `store-icon-128.png`.
 9. **Privacy:** vyplň podle sekcí Permissions Justification a Privacy & Data Use. U dat zaškrtni jen Website content.
 10. **Distribution:** Visibility = Public, Regions = All regions, zdarma.
-11. Klikni na **Submit for review**. Kvůli přístupu na všechny weby (`<all_urls>`) počítej s delší kontrolou.
+11. Klikni na **Submit for review**. Kvůli přístupu na všechny weby (`<all_urls>`, nově volitelný) počítej s delší kontrolou.
 
 Obrázky pro obchod se dělají ze šablon ve `store/src` (skutečný popup a fotka talíře z tvého dema). Znovu je uložíš příkazem `node store/render.mjs` (anglicky) nebo `node store/render.mjs cs` (česky). Video vyrobí `store/video/render-all.sh` (anglicky, asi 2 minuty) nebo `store/video/render-all.sh cs` (česky).
 
@@ -127,8 +145,8 @@ ADD A DROP SHADOW (OPTIONAL)
 WORKS WITH
 PNG, WebP, AVIF and GIF (the first frame). SVG isn't supported, and JPEG has no transparency to trim.
 
-INTERFACE IN 31 LANGUAGES
-English, Czech, Slovak, German, French, Spanish, Vietnamese, Simplified Chinese, Traditional Chinese, Italian, Portuguese, Polish, Ukrainian, Hungarian, Dutch, Swedish, Danish, Norwegian, Finnish, Greek, Turkish, Romanian, Croatian, Japanese, Korean, Thai, Indonesian, Malay, Filipino, Hindi and Arabic (right to left). It follows your browser, or pick one at the bottom of the popup. A dark or light look, or the same as your browser.
+INTERFACE IN 42 LANGUAGES
+Arabic, Bengali, Bulgarian, Catalan, Chinese (Simplified), Chinese (Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, and Vietnamese. It follows your browser, or pick one at the bottom of the popup. A dark or light look, or the same as your browser.
 
 PRIVACY
 Every picture is trimmed on your computer and is never uploaded. There are no analytics, no ads and no accounts, and Edge Trim only remembers your settings, in your browser. The only thing that ever leaves it is a message you choose to send: through "Problem or idea?" in the popup, or on the short page that opens if you remove the extension. Details in the privacy policy.
@@ -216,8 +234,8 @@ PŘIDEJ STÍN (VOLITELNĚ)
 PODPOROVANÉ FORMÁTY
 PNG, WebP, AVIF a GIF (první snímek). SVG podporované není a JPEG nemá průhlednost, kterou by šlo ořezat.
 
-ROZHRANÍ V 31 JAZYCÍCH
-Čeština, slovenština, angličtina, němčina, francouzština, španělština, vietnamština, zjednodušená a tradiční čínština, italština, portugalština, polština, ukrajinština, maďarština, nizozemština, švédština, dánština, norština, finština, řečtina, turečtina, rumunština, chorvatština, japonština, korejština, thajština, indonéština, malajština, filipínština, hindština a arabština (zprava doleva). Řídí se prohlížečem, nebo si jazyk vybereš dole v popupu. Tmavý nebo světlý vzhled, případně podle prohlížeče.
+ROZHRANÍ V 42 JAZYCÍCH
+Angličtina, arabština, bengálština, bulharština, čeština, čínština (zjednodušená), čínština (tradiční), dánština, estonština, filipínština, finština, francouzština, hebrejština, hindština, chorvatština, indonéština, italština, japonština, katalánština, korejština, litevština, lotyština, maďarština, malajština, němčina, nizozemština, norština, perština, polština, portugalština, rumunština, ruština, řečtina, slovenština, slovinština, srbština, španělština, švédština, thajština, turečtina, ukrajinština a vietnamština. Řídí se prohlížečem, nebo si jazyk vybereš dole v popupu. Tmavý nebo světlý vzhled, případně podle prohlížeče.
 
 SOUKROMÍ
 Každý obrázek se ořezává v tvém počítači a nikam se nenahrává. Žádná analytika, žádné reklamy, žádné účty a Edge Trim si pamatuje jen tvoje nastavení, v tvém prohlížeči. Ven odejde jen zpráva, kterou se rozhodneš poslat: přes "Problém nebo nápad?" v popupu, nebo na krátké stránce, která se otevře, když rozšíření odebereš. Podrobnosti v zásadách ochrany soukromí.
@@ -262,7 +280,8 @@ All of them are drawn from `store/src` (`shots.html`, `promo.html`) with `node s
 | `downloads` | permissions | Saves the trimmed picture to the user's Downloads folder when they click Download or "Download all" in the popup, or choose "Trim and save image". Also used when a page blocks copying, so the result is saved instead of lost. With the optional "Trim downloaded pictures" setting turned on (off by default), it notices when a picture download finishes and replaces that file with its trimmed copy under the same name; JPEGs, animated pictures and pictures with nothing to trim are left alone. |
 | `scripting` | permissions | After the user chooses an Edge Trim menu item on a picture, or a picture download finishes while "Trim downloaded pictures" is on, runs a small one-off script in that page to: copy the trimmed picture to the clipboard, load the picture with the page's own access when the server refuses a direct load (pictures behind a login), and show a short on-page note saying what happened. Nothing runs on a page otherwise. |
 | `storage` | permissions | Remembers the settings on this device: how to treat nearly invisible pixels, whether to trim downloaded pictures, the interface language, the shadow look and preview background last used, and the shadow looks the user saved. |
-| `<all_urls>` | host_permissions | Pictures on a page are very often served from a different site than the page itself (image hosts, CDNs). To trim the picture (or download link) the user right-clicked, or a picture they just downloaded with "Trim downloaded pictures" on, the extension must load it again from wherever it is hosted, which can be any site. The picture is processed locally; nothing is sent anywhere else. |
+| `activeTab` | permissions | When the user picks an Edge Trim item in the right-click menu, gives access to that one tab only, so the extension can show the result note there, copy the picture to the clipboard, and load pictures hosted on the page's own site, even before the user has allowed access to other sites. |
+| `<all_urls>` | optional_host_permissions | Not granted at install. Right after install, the Edge Trim welcome page explains what the access is for (its step 4) and offers "Allow access" or "Not now"; it can also be allowed later from the popup, and turning on "Trim downloaded pictures" asks for it. Pictures on a page are very often served from a different site than the page itself (image hosts, CDNs). To trim the picture (or download link) the user right-clicked, or a picture they just downloaded with "Trim downloaded pictures" on, the extension must load it again from wherever it is hosted, which can be any site. The picture is processed locally; nothing is sent anywhere else. |
 
 ## Privacy & Data Use
 
@@ -369,7 +388,7 @@ Pictures are processed locally and never sent anywhere. The only data that leave
 The upload ZIP should contain only what the extension needs. From the project folder:
 
 ```bash
-V=$(node -p "require('./manifest.json').version") && mkdir -p dist && rm -f "dist/edge-trim-$V.zip" && zip -r "dist/edge-trim-$V.zip" manifest.json background.js popup.html popup.css popup.js theme.js lib _locales icons LICENSE -x "*.DS_Store" "icons/icon.svg" "icons/icon-small.svg"
+V=$(node -p "require('./manifest.json').version") && mkdir -p dist && rm -f "dist/edge-trim-$V.zip" && zip -r "dist/edge-trim-$V.zip" manifest.json background.js popup.html popup.css popup.js welcome.html welcome.css welcome.js onboarding theme.js lib _locales icons LICENSE -x "*.DS_Store" "icons/icon.svg" "icons/icon-small.svg"
 ```
 
 `icons/support/*.svg` stays in (the support screen uses it). `LICENSE` is in since 1.0.1: GPL-3.0 asks for a copy of the licence with every copy of the program, and Subtitle Overlay's package has it too. The file name carries the version from `manifest.json` (`edge-trim-1.0.1.zip`), so an old and a new package can't be mixed up. `dist/` is already in `.gitignore`. Before zipping, check `git status`: everything in these files should be committed (or meant for this release), so no unfinished work from elsewhere slips into the package.
@@ -380,13 +399,14 @@ Then everything to upload, in one folder sorted by language (`dist/chrome-web-st
 V=$(node -p "require('./manifest.json').version") && O=dist/chrome-web-store && rm -rf "$O" && mkdir -p "$O/1-globalni-en" "$O/2-cestina-cs" && cp "dist/edge-trim-$V.zip" "$O/" && cp icons/icon128.png "$O/1-globalni-en/store-icon-128.png" && for n in 1 2 3 4 5; do cp store/images/en/screenshot-$n.png "$O/1-globalni-en/"; cp store/images/cs/screenshot-$n.png "$O/2-cestina-cs/"; done && cp store/images/en/promo-tile.png "$O/1-globalni-en/small-promo-tile-440x280.png" && cp store/images/en/promo-marquee.png "$O/1-globalni-en/marquee-promo-tile-1400x560.png" && cp store/video/out/edge-trim-promo-en-1080p.mp4 "$O/1-globalni-en/video-pro-youtube-en.mp4" && cp store/video/out/edge-trim-promo-cs-1080p.mp4 "$O/2-cestina-cs/video-pro-youtube-cs.mp4" && for c in $(ls _locales | grep -v -x -e en -e cs); do mkdir -p "$O/3-dalsi-jazyky/$c" && cp store/images/$c/screenshot-[1-5].png store/descriptions/$c.txt "$O/3-dalsi-jazyky/$c/"; done
 ```
 
-`3-dalsi-jazyky/<kód>` has the other 30 languages, each with its five screenshots and its description (`<kód>.txt`, the same file as in `store/descriptions`).
+`3-dalsi-jazyky/<kód>` has the other 41 languages, each with its five screenshots and its description (`<kód>.txt`, the same file as in `store/descriptions`).
 
 ## Version History
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.2 | 2026-11-17 | One-time support card after 100 trimmed pictures, support screen with Ko-fi first (Alipay through a Stripe link first for Simplified Chinese, also on the support card), Language & appearance screen as a list (segmented look control), "Open in a tab" under the drop area, two columns in a wide tab, bigger switches, right-click menus no longer doubled after quick language switches, pictures written into the page saved as "image.png". New screenshots in 32 languages. | Packaged 2026-11-17 (edge-trim-1.0.2.zip), not uploaded yet |
+| 1.0.3 | 2026-11-27 | Interface in 42 languages, the same as Subtitle Overlay's (new: Bulgarian, Bengali, Catalan, Estonian, Persian, Hebrew, Lithuanian, Latvian, Russian, Slovenian, Serbian; Persian and Hebrew right to left), store name, description and screenshots in 43 languages, picture sizes in Arabic, Persian and Hebrew notes no longer reversed, Revolut also offered in Slovenian, Lithuanian, Latvian, Estonian and Catalan. | Packaged 2026-11-27 (edge-trim-1.0.3.zip), package, descriptions and screenshots in all 43 languages put into the Dashboard draft 2026-11-27 by Claude and checked after a reload (all 43 descriptions by length, all 43 × 5 screenshots by picture and order with store/dashboard/screens3.py), draft saved, not submitted yet |
+| 1.0.2 | 2026-11-17 | One-time support card after 100 trimmed pictures, support screen with Ko-fi first (Alipay through a Stripe link first for Chinese, Simplified and Traditional, also on the support card), Language & appearance screen as a list (segmented look control), "Open in a tab" under the drop area, two columns in a wide tab, bigger switches, right-click menus no longer doubled after quick language switches, pictures written into the page saved as "image.png". New screenshots in 32 languages. | Published (the Dashboard's Package page showed 1.0.2 as the published version on 2026-11-27) |
 | 1.0.1 | 2026-11-09 | Trim / Add shadow switch at the top of the popup (looks shown on a shaded ball until there's a picture), "Problem or idea?" feedback form, What's new card (no entry yet, so it stays hidden), "Sorry to see you go" page after removal. Interface in 31 languages (the same as Subtitle Overlay's, Arabic right to left), store name "Edge Trim: Auto Crop Transparent PNG & Add Shadow" in 32 languages, descriptions and screenshots in 32 languages, new promo videos (EN, CS). | Published 2026-11-10 (submitted 2026-11-09; the first submission was cancelled to add the translations) |
 | 1.0.0 | 2026-11-02 | First version. The store build of 2026-11-04 also had the shadow, "My shadows", trimming downloads and the right-click option for download links. | Published 2026-11-05 |
 
@@ -400,7 +420,7 @@ V=$(node -p "require('./manifest.json').version") && O=dist/chrome-web-store && 
 - Copy from the right-click menu needs a secure (https) page; elsewhere the picture is saved instead.
 - On pages extensions can't touch (browser settings pages, the Web Store, the PDF viewer), the result note shows on the toolbar icon instead of the page.
 - "Trim downloaded pictures" loads the picture a second time and only replaces the download when that copy has the same size in bytes. Links that work only once, and pictures a page hands over as a blob and discards right away, stay untrimmed (the original is kept). The trimmed copy always goes to the Downloads folder.
-- `<all_urls>` brings a more thorough review. A narrower alternative (asking for site access only when needed) was considered but not tested.
+- Access to all sites (`<all_urls>`) is optional from the next release on: the welcome page opened right after install explains why (step 4) and lets the user allow it or not. Until the user allows it, right-click trimming works only for pictures hosted on the page's own site, and "Trim downloaded pictures" stays off. People updating from an earlier version keep the access they already gave.
 - The support screen lists crypto wallet addresses (Solana, Sui). Not known whether reviewers question this; if they do, those two tabs can be removed.
 
 ### Rejection History
