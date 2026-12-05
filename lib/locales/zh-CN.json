@@ -195,7 +195,7 @@
   "Edge Trim cuts away the empty transparent border around pictures. Try it on a sample, it takes a minute.": "Edge Trim 会裁掉图片四周空白的透明边。用示例试一试，只需一分钟。",
   "Drag the picture into Edge Trim": "把图片拖进 Edge Trim",
   "Skip": "跳过",
-  "This photo has a lot of empty space around it. The dashed frame shows how big the whole file is.": "这张照片四周有很多空白。虚线框显示的是整个文件的大小。",
+  "This photo has a lot of empty space around it. The checkered area shows how big the whole file is.": "这张照片周围有很多空白。棋盘格区域就是整个文件的大小。",
   "Drag me to the right, or click": "把我拖到右边，或点击",
   "Drop the picture here": "把图片放在这里",
   "Your own PNG with a transparent background works too.": "你自己的透明背景 PNG 也可以。",

@@ -17,25 +17,38 @@ body { width: auto; max-width: 860px; margin: 0 auto; padding: 40px 24px 64px; f
 .step.done .num { background: var(--success); color: var(--bg); }
 .step h2 { font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--text); margin: 0; }
 .step p.say { color: var(--muted); margin: 0 0 16px 34px; }
-.step .next-skip { margin: 0; margin-inline-start: auto; font-size: 12px; }
+/* Skip: a quiet text button, with room on both sides for its hover background; the negative margin keeps the text in line with the step's edge. */
+.step .next-skip { margin: 0; margin-inline-start: auto; margin-inline-end: -8px; padding: 4px 8px; border-radius: 7px; font-size: 12px; align-self: center; }
 .step.done .next-skip, .step.locked .next-skip { visibility: hidden; }
 .step.flash { animation: flash 1.6s var(--ease); }
 @keyframes flash { 30% { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); } }
 
 .check { background: repeating-conic-gradient(var(--check-a) 0 25%, var(--check-b) 0 50%) 0 0 / 14px 14px; }
-.play { display: grid; grid-template-columns: 220px 40px 1fr; align-items: center; gap: 8px; }
+/* Picture, arrow and drop zone sit together in the middle of the step. */
+.play { display: grid; grid-template-columns: 220px 40px minmax(0, 400px); justify-content: center; align-items: center; gap: 8px; }
 .arrow { color: var(--faint); text-align: center; font-size: 22px; }
 .drop.big { min-height: 230px; justify-content: center; }
 .drop.big .drop-title { font-size: 15px; }
 .drop.big:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* The sample: the dashed outline is the edge of the file. */
-.sample { border-radius: 12px; padding: 0; border: 1px solid var(--line); overflow: hidden; cursor: grab; display: block; width: 220px; background: var(--panel); transition: opacity .3s var(--ease); }
+/* The sample: the checkered square is the whole file. It nudges toward the drop zone until it's used,
+   and a hover or a grab outlines it. */
+.sample-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.sample { border-radius: 12px; padding: 0; border: 1px solid var(--line); overflow: hidden; cursor: grab; display: block; width: 220px; background: var(--panel);
+          transition: opacity .3s var(--ease), border-color .15s var(--ease), box-shadow .15s var(--ease); animation: nudge 2.8s var(--ease) 1s infinite; }
+.sample:hover, .sample:focus-visible, .sample:active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; animation-play-state: paused; }
+.sample:hover { background: var(--panel); }
 .sample:active { cursor: grabbing; }
 .sample .pic { display: grid; aspect-ratio: 1; }
-.sample .pic img { width: 100%; height: 100%; object-fit: contain; outline: 1.5px dashed color-mix(in oklch, var(--link) 70%, transparent); outline-offset: -1.5px; }
+.sample .pic img { width: 100%; height: 100%; object-fit: contain; }
+@keyframes nudge { 0%, 70%, 100% { transform: none; } 80% { transform: translateX(7px); } 90% { transform: translateX(0); } }
+[dir="rtl"] .sample { animation-name: nudge-rtl; }
+@keyframes nudge-rtl { 0%, 70%, 100% { transform: none; } 80% { transform: translateX(-7px); } 90% { transform: translateX(0); } }
+.grab-hint { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: var(--muted); }
+.grab-hint svg { color: var(--link); flex: none; }
+.used + .grab-hint { visibility: hidden; }
 .sample .cap { display: flex; justify-content: space-between; padding: 7px 10px; font-size: 11.5px; color: var(--muted); }
-.sample.used { opacity: .35; }
+.sample.used { opacity: .35; animation: none; }
 
 /* The trim: the frame closes in on the picture, everything outside it fades away. */
 .cutwrap { display: none; }
@@ -67,6 +80,11 @@ body { width: auto; max-width: 860px; margin: 0 auto; padding: 40px 24px 64px; f
 /* Several at once: a fanned pile, all three pictures peek out. */
 .stack { position: relative; width: 210px; height: 190px; cursor: grab; border: 0; padding: 0; background: none; }
 .stack:hover, .stack:active { background: none; }
+/* Hovered or grabbed: each of the three pictures gets the outline, not the empty box around them. */
+.stack:focus-visible { outline: none; }
+.stack .card { transition: box-shadow .15s var(--ease); }
+.stack:is(:hover, :active, :focus-visible) .card { box-shadow: 0 2px 8px var(--shadow), 0 0 0 2px var(--accent); }
+.stack:active { cursor: grabbing; }
 .stack .card { position: absolute; top: 30px; width: 116px; height: 116px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 2px 8px var(--shadow); display: grid; }
 .stack .card img { width: 100%; height: 100%; object-fit: contain; }
 .stack .card:nth-child(1) { inset-inline-start: 0; transform: rotate(-8deg); }
@@ -127,7 +145,7 @@ body { width: auto; max-width: 860px; margin: 0 auto; padding: 40px 24px 64px; f
 .privacy { font-size: 12px; color: var(--faint); text-align: center; margin-top: 24px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .frame, .stats, .step, .result.fresh, .toolbar .ic.puzzle { transition: none; animation: none; }
+  .frame, .stats, .step, .result.fresh, .toolbar .ic.puzzle, .sample { transition: none; animation: none; }
 }
 @media (max-width: 700px) {
   .play, .shadow-play, .two-ways, .pin { grid-template-columns: 1fr; }

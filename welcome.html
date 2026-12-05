@@ -22,12 +22,15 @@
   <!-- 1. Trim -->
   <section class="step" id="s1">
     <div class="step-head"><span class="num">1</span><h2>Drag the picture into Edge Trim</h2><button class="link next-skip" data-skip="1">Skip</button></div>
-    <p class="say">This photo has a lot of empty space around it. The dashed frame shows how big the whole file is.</p>
+    <p class="say">This photo has a lot of empty space around it. The checkered area shows how big the whole file is.</p>
     <div class="play" id="play1">
-      <button class="sample" id="sample" draggable="true" title="Drag me to the right, or click">
-        <span class="pic check"><img id="sampleImg" src="onboarding/sushi.webp" alt="" draggable="false"></span>
-        <span class="cap"><span>sushi.webp</span><span id="sampleSize"></span></span>
-      </button>
+      <div class="sample-col">
+        <button class="sample" id="sample" draggable="true" aria-describedby="sampleHint">
+          <span class="pic check"><img id="sampleImg" src="onboarding/sushi.webp" alt="" draggable="false"></span>
+          <span class="cap"><span>sushi.webp</span><span id="sampleSize"></span></span>
+        </button>
+        <p class="grab-hint" id="sampleHint"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13M8 1.5 6 3.5M8 1.5l2 2M8 14.5l-2-2M8 14.5l2-2M1.5 8l2-2M1.5 8l2 2M14.5 8l-2-2M14.5 8l-2 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag me to the right, or click</p>
+      </div>
       <div class="arrow" aria-hidden="true">→</div>
       <div class="target">
         <div class="drop big" id="drop1" role="button" tabindex="0">

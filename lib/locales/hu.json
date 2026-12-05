@@ -193,7 +193,7 @@
   "Edge Trim cuts away the empty transparent border around pictures. Try it on a sample, it takes a minute.": "Az Edge Trim levágja a képek körüli üres, átlátszó szegélyt. Próbáld ki egy mintán, egy perc az egész.",
   "Drag the picture into Edge Trim": "Húzd a képet az Edge Trimbe",
   "Skip": "Kihagyás",
-  "This photo has a lot of empty space around it. The dashed frame shows how big the whole file is.": "Ennek a fotónak sok üres hely van körülötte. A szaggatott keret mutatja, mekkora az egész fájl.",
+  "This photo has a lot of empty space around it. The checkered area shows how big the whole file is.": "A fotó körül sok az üres hely. A sakktáblamintás terület mutatja, mekkora az egész fájl.",
   "Drag me to the right, or click": "Húzz jobbra, vagy kattints",
   "Drop the picture here": "Ejtsd ide a képet",
   "Your own PNG with a transparent background works too.": "A saját, átlátszó hátterű PNG-d is jó.",

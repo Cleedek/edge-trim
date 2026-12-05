@@ -193,7 +193,7 @@
   "Edge Trim cuts away the empty transparent border around pictures. Try it on a sample, it takes a minute.": "Edge Trim は画像のまわりの透明な余白を切り取ります。サンプルで試してみましょう。1 分で終わります。",
   "Drag the picture into Edge Trim": "画像を Edge Trim にドラッグ",
   "Skip": "スキップ",
-  "This photo has a lot of empty space around it. The dashed frame shows how big the whole file is.": "この写真はまわりに余白がたくさんあります。点線の枠がファイル全体の大きさです。",
+  "This photo has a lot of empty space around it. The checkered area shows how big the whole file is.": "この写真の周りには空白がたくさんあります。市松模様の部分がファイル全体の大きさです。",
   "Drag me to the right, or click": "右へドラッグ、またはクリック",
   "Drop the picture here": "ここに画像をドロップ",
   "Your own PNG with a transparent background works too.": "背景が透明な自分の PNG でも大丈夫です。",

@@ -185,6 +185,9 @@ function drawShadow() {
   document.querySelectorAll('[data-look]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.look === look)));
   $('intensity').disabled = look === 'none';
   $('intensityOut').textContent = $('intensity').value + ' %';
+  // The track is coloured up to the middle of the thumb (14 px wide), whatever the slider's range.
+  const r = $('intensity'), p = (r.value - r.min) / (r.max - r.min);
+  r.style.setProperty('--fill', `calc(7px + (100% - 14px) * ${p})`);
   if (!cut) return;
   const k = Math.min(1, 420 / Math.max(cut.width, cut.height));
   const small = new OffscreenCanvas(Math.max(1, Math.round(cut.width * k)), Math.max(1, Math.round(cut.height * k)));

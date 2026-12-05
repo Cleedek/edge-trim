@@ -193,7 +193,7 @@
   "Edge Trim cuts away the empty transparent border around pictures. Try it on a sample, it takes a minute.": "Edge Trim ตัดขอบโปร่งใสที่ว่างรอบรูปภาพออก ลองกับรูปตัวอย่างดู ใช้เวลาแค่นาทีเดียว",
   "Drag the picture into Edge Trim": "ลากรูปภาพไปที่ Edge Trim",
   "Skip": "ข้าม",
-  "This photo has a lot of empty space around it. The dashed frame shows how big the whole file is.": "รูปนี้มีพื้นที่ว่างรอบ ๆ เยอะมาก กรอบเส้นประแสดงขนาดของไฟล์ทั้งหมด",
+  "This photo has a lot of empty space around it. The checkered area shows how big the whole file is.": "รูปนี้มีพื้นที่ว่างรอบ ๆ เยอะมาก ส่วนลายตารางหมากรุกคือขนาดของทั้งไฟล์",
   "Drag me to the right, or click": "ลากฉันไปทางขวา หรือคลิก",
   "Drop the picture here": "วางรูปภาพที่นี่",
   "Your own PNG with a transparent background works too.": "ใช้ไฟล์ PNG พื้นหลังโปร่งใสของคุณเองก็ได้",

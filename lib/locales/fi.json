@@ -193,7 +193,7 @@
   "Edge Trim cuts away the empty transparent border around pictures. Try it on a sample, it takes a minute.": "Edge Trim leikkaa kuvien ympäriltä tyhjän läpinäkyvän reunan. Kokeile esimerkillä, se vie minuutin.",
   "Drag the picture into Edge Trim": "Vedä kuva Edge Trimiin",
   "Skip": "Ohita",
-  "This photo has a lot of empty space around it. The dashed frame shows how big the whole file is.": "Tämän kuvan ympärillä on paljon tyhjää. Katkoviivainen kehys näyttää, kuinka suuri koko tiedosto on.",
+  "This photo has a lot of empty space around it. The checkered area shows how big the whole file is.": "Tämän kuvan ympärillä on paljon tyhjää tilaa. Ruudullinen alue näyttää, kuinka suuri koko tiedosto on.",
   "Drag me to the right, or click": "Vedä minut oikealle tai klikkaa",
   "Drop the picture here": "Pudota kuva tähän",
   "Your own PNG with a transparent background works too.": "Myös oma läpinäkyvätaustainen PNG käy.",
