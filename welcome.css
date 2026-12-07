@@ -90,6 +90,9 @@ body { width: auto; max-width: 860px; margin: 0 auto; padding: 40px 24px 64px; f
 .stack .card:nth-child(1) { inset-inline-start: 0; transform: rotate(-8deg); }
 .stack .card:nth-child(2) { inset-inline-start: 42px; top: 22px; transform: rotate(2deg); }
 .stack .card:nth-child(3) { inset-inline-start: 84px; transform: rotate(9deg); }
+/* The picture under the pointer while the pile is dragged: only the three cards, each outlined. */
+.stack-ghost { position: fixed; top: -1000px; left: -1000px; pointer-events: none; cursor: default; }
+.stack-ghost .card { box-shadow: 0 2px 8px var(--shadow), 0 0 0 2px var(--accent); }
 .stack .badge { position: absolute; inset-inline-end: 0; bottom: 4px; background: var(--accent); color: white; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
 .list-wrap { display: none; }
 .multi .trimmed .list-wrap { display: block; }

@@ -207,6 +207,17 @@ const many = [];
 function setupMany(photos) {
   const pile = () => [photos.sushi, photos.salmon, photos.steak];
   draggable($('stack'), 'edge-trim-pile');
+  // Chrome would show the whole button box while dragging; a copy of just the three pictures,
+  // kept out of sight, is shown under the pointer instead.
+  const ghost = document.createElement('div');
+  ghost.className = 'stack stack-ghost';
+  ghost.setAttribute('aria-hidden', 'true');
+  $('stack').querySelectorAll('.card').forEach((c) => ghost.append(c.cloneNode(true)));
+  document.body.append(ghost);
+  $('stack').addEventListener('dragstart', (e) => {
+    const box = $('stack').getBoundingClientRect();
+    e.dataTransfer.setDragImage(ghost, e.clientX - box.left, e.clientY - box.top);
+  });
   $('stack').addEventListener('click', () => trimMany(pile()));
   dropZone($('drop3'), 'edge-trim-pile', () => trimMany(pile()), trimMany);
   $('downloadAll').addEventListener('click', async () => {
