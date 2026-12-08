@@ -23,6 +23,8 @@ Everything the Chrome Developer Dashboard asks for, ready to copy. The English t
 
 **Riziko:** "People updating from an earlier version keep the access they already gave" (Review Notes níže) je předpoklad, neověřený. Pokud by Chrome lidem po aktualizaci přístup vzal, pravé tlačítko na obrázky z cizích webů (CDN) by u nich hlásilo, že Edge Trim přístup nemá, a nabídlo by průvodce. "Trim downloaded pictures" by se tiše vypnulo. Předem to ověřit nejde: rozbalená verze má jiné ID než verze z obchodu, takže aktualizaci z 1.0.3 vyzkoušet nelze. Zkontrolovat to po vydání na vlastním Chromu, kde je 1.0.3 z obchodu.
 
+**Stav 8. 12.:** v konceptu je balíček 1.0.4, zdůvodnění `activeTab` a nová videa (Neveřejné): globální EN https://www.youtube.com/watch?v=Sedzh647_KI, české https://www.youtube.com/watch?v=i6XUP_xETBw (dřív uAGTqHALjk4 a GHCUgSnQijY). Koncept uložený, Submit for review je na Filipovi.
+
 **Před nahráním:** rozbalit zip, načíst v Chromu nebo Arcu (Load unpacked) a projít: průvodce se otevře, ikonka v hlavičce popupu otevře kartu, pravé tlačítko na obrázek ořízne a zkopíruje, zapnutí "Trim downloaded pictures" požádá o přístup.
 
 ## Verze 1.0.3 (2026-11-27): 11 nových jazyků
