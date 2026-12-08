@@ -1,8 +1,29 @@
 # Chrome Web Store Listing: Edge Trim
 
-> Last Updated: 2026-11-27
+> Last Updated: 2026-12-08
 
 Everything the Chrome Developer Dashboard asks for, ready to copy. The English texts below go straight into the form; the steps in Czech are for you.
+
+## Verze 1.0.4 (příprava 2026-12-08): uvítací průvodce, volitelný přístup k webům
+
+**Oprava starší poznámky:** v obchodě je od 29. 11. verze 1.0.3, ale je to balíček z 27. 11. (ověřeno 8. 12. stažením balíčku z obchodu: shoduje se s `dist/chrome-web-store/edge-trim-1.0.3.zip`). Uvítací průvodce, volitelný přístup ke všem webům a `activeTab` (commit fff74c3 z 28. 11.) v něm **nejsou**, i když to sekce 1.0.3 níže popisuje. Obchodní 1.0.3 má dál `<all_urls>` jako povinné oprávnění. Tohle všechno přináší až 1.0.4.
+
+**Co je nového proti obchodní 1.0.3:**
+- Uvítací průvodce, který se otevře hned po instalaci (vyzkoušení na ukázkových obrázcích, stín, pravé tlačítko, přístup k webům). Později jde otevřít v popupu řádkem "Guide" ("Průvodce") dole.
+- Přístup ke všem webům je volitelný: průvodce vysvětlí proč (krok 4), jde povolit i v popupu a zapnutí "Trim downloaded pictures" o něj požádá. Bez něj funguje pravé tlačítko pro obrázky z webu, na kterém člověk je (`activeTab`).
+- Popup: "Open in a tab" je ikonka v hlavičce (dřív tlačítko pod plochou na obrázky). Tohle ukazuje promo video.
+- Popup: jednorázové tipy pro nováčky (víc obrázků najednou, stín, pravé tlačítko).
+
+**Co je potřeba v Dashboardu:**
+1. **Package** → **Upload new package**: `dist/edge-trim-1.0.4.zip`.
+2. **Privacy practices:** oprávnění se mění, takže vlož zdůvodnění `activeTab` a `<all_urls>` (optional_host_permissions) z tabulky Permissions Justification níže. Data usage beze změny.
+3. Popisy, snímky, ikona, dlaždice: beze změny. Snímky ukazují ještě starý popup ("Open in a tab" pod plochou na obrázky); obchod to nezakazuje, opravit jde v další verzi.
+4. Promo video: odkaz na YouTube (obchod soubor nebere).
+5. **Submit for review** (tvoje kliknutí). Změna oprávnění může kontrolu prodloužit (odhad, nic ověřeného).
+
+**Riziko:** "People updating from an earlier version keep the access they already gave" (Review Notes níže) je předpoklad, neověřený. Pokud by Chrome lidem po aktualizaci přístup vzal, pravé tlačítko na obrázky z cizích webů (CDN) by u nich hlásilo, že Edge Trim přístup nemá, a nabídlo by průvodce. "Trim downloaded pictures" by se tiše vypnulo. Předem to ověřit nejde: rozbalená verze má jiné ID než verze z obchodu, takže aktualizaci z 1.0.3 vyzkoušet nelze. Zkontrolovat to po vydání na vlastním Chromu, kde je 1.0.3 z obchodu.
+
+**Před nahráním:** rozbalit zip, načíst v Chromu nebo Arcu (Load unpacked) a projít: průvodce se otevře, ikonka v hlavičce popupu otevře kartu, pravé tlačítko na obrázek ořízne a zkopíruje, zapnutí "Trim downloaded pictures" požádá o přístup.
 
 ## Verze 1.0.3 (2026-11-27): 11 nových jazyků
 
@@ -405,7 +426,8 @@ V=$(node -p "require('./manifest.json').version") && O=dist/chrome-web-store && 
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.3 | 2026-11-27 | Interface in 42 languages, the same as Subtitle Overlay's (new: Bulgarian, Bengali, Catalan, Estonian, Persian, Hebrew, Lithuanian, Latvian, Russian, Slovenian, Serbian; Persian and Hebrew right to left), store name, description and screenshots in 43 languages, picture sizes in Arabic, Persian and Hebrew notes no longer reversed, Revolut also offered in Slovenian, Lithuanian, Latvian, Estonian and Catalan. | Packaged 2026-11-27 (edge-trim-1.0.3.zip), package, descriptions and screenshots in all 43 languages put into the Dashboard draft 2026-11-27 by Claude and checked after a reload (all 43 descriptions by length, all 43 × 5 screenshots by picture and order with store/dashboard/screens3.py), draft saved, not submitted yet |
+| 1.0.4 | 2026-12-08 | Welcome guide after install (also from "Guide" in the popup), access to all sites optional with `activeTab`, "Open in a tab" as an icon in the popup header, one-time tips in the popup. | Packaged 2026-12-08 (edge-trim-1.0.4.zip), not uploaded |
+| 1.0.3 | 2026-11-27 | Interface in 42 languages, the same as Subtitle Overlay's (new: Bulgarian, Bengali, Catalan, Estonian, Persian, Hebrew, Lithuanian, Latvian, Russian, Slovenian, Serbian; Persian and Hebrew right to left), store name, description and screenshots in 43 languages, picture sizes in Arabic, Persian and Hebrew notes no longer reversed, Revolut also offered in Slovenian, Lithuanian, Latvian, Estonian and Catalan. | Packaged 2026-11-27 (edge-trim-1.0.3.zip), package, descriptions and screenshots in all 43 languages put into the Dashboard draft 2026-11-27 by Claude and checked after a reload (all 43 descriptions by length, all 43 × 5 screenshots by picture and order with store/dashboard/screens3.py). Published 2026-11-29 with the package of 2026-11-27: without the welcome guide and optional site access (those are 1.0.4) |
 | 1.0.2 | 2026-11-17 | One-time support card after 100 trimmed pictures, support screen with Ko-fi first (Alipay through a Stripe link first for Chinese, Simplified and Traditional, also on the support card), Language & appearance screen as a list (segmented look control), "Open in a tab" under the drop area, two columns in a wide tab, bigger switches, right-click menus no longer doubled after quick language switches, pictures written into the page saved as "image.png". New screenshots in 32 languages. | Published (the Dashboard's Package page showed 1.0.2 as the published version on 2026-11-27) |
 | 1.0.1 | 2026-11-09 | Trim / Add shadow switch at the top of the popup (looks shown on a shaded ball until there's a picture), "Problem or idea?" feedback form, What's new card (no entry yet, so it stays hidden), "Sorry to see you go" page after removal. Interface in 31 languages (the same as Subtitle Overlay's, Arabic right to left), store name "Edge Trim: Auto Crop Transparent PNG & Add Shadow" in 32 languages, descriptions and screenshots in 32 languages, new promo videos (EN, CS). | Published 2026-11-10 (submitted 2026-11-09; the first submission was cancelled to add the translations) |
 | 1.0.0 | 2026-11-02 | First version. The store build of 2026-11-04 also had the shadow, "My shadows", trimming downloads and the right-click option for download links. | Published 2026-11-05 |
