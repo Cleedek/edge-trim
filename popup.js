@@ -703,7 +703,7 @@ function setupAppearance() {
 // ---------- footer and the "support the creator" screen (same as Snap Translate) ----------
 
 function setupSupport() {
-  const author = Object.assign(document.createElement('a'), { href: 'https://cleedek.com', target: '_blank', rel: 'noopener', textContent: 'Cleedek' });
+  const author = Object.assign(document.createElement('a'), { href: 'https://cleedek.com/?utm_source=edge-trim.author', target: '_blank', rel: 'noopener', textContent: 'Cleedek' });
   // The name is a link, so the sentence is split around {name} instead of translated as page text.
   const [before, after] = t('Created with 💜 by {name} in Vietnam').split('{name}');
   $('credit').append(before, author, after || '');
