@@ -1,8 +1,23 @@
 # Chrome Web Store Listing: Edge Trim
 
-> Last Updated: 2026-12-08
+> Last Updated: 2026-12-17
 
 Everything the Chrome Developer Dashboard asks for, ready to copy. The English texts below go straight into the form; the steps in Czech are for you.
+
+## Verze 1.0.5 (příprava 2026-12-17): štítek zdroje u odkazů, nové snímky
+
+**V obchodě je 1.0.4** (ověřeno 17. 12. na veřejné stránce obchodu).
+
+**Co je nového proti 1.0.4:**
+- Odkazy z rozšíření na cleedek.com nesou pevný štítek zdroje (`utm_source=edge-trim.author` u jména autora, `edge-trim.changelog` u odkazu na changelog), aby statistiky webu poznaly, že návštěva přišla z rozšíření. Je stejný pro všechny, nic o člověku neposílá. Stejně jako v Subtitle Overlay a Snap Translate.
+- Nové snímky ve všech 43 jazycích: ukazují aktuální popup (ikonka "Open in a tab" v hlavičce, popisek "Drop pictures from the web here"). Staré snímky ukazovaly ještě popup z 1.0.2. Mění se všech pět snímků v každém jazyce (popup je na každém z nich).
+- Karta "What's new" se neukáže (oprava bez novinek, `WHATS_NEW` je prázdné).
+
+**Co je potřeba v Dashboardu:**
+1. **Package** → **Upload new package**: `dist/edge-trim-1.0.5.zip`. Oprávnění se nemění (balíček se od 1.0.4 liší jen v `manifest.json` (verze), `popup.js` a `lib/whats-new.js`; ověřeno porovnáním obsahu obou zipů).
+2. **Snímky ve všech 43 jazycích:** angličtina = globální ze `store/images/en`, ostatní jazyky ze `store/images/<kód>`. Claude je vymění přes `store/dashboard/screens3.py` (s kontrolou po přenačtení).
+3. **Beze změny:** popisy (`check-l10n.py` bez nových chyb), ikona, dlaždice, videa (EN Sedzh647_KI, CS i6XUP_xETBw), kategorie, Privacy practices (štítek zdroje není osobní údaj a odkazy vedly na cleedek.com už dřív).
+4. **Save draft**, pak **Submit for review** (tvoje kliknutí).
 
 ## Verze 1.0.4 (příprava 2026-12-08): uvítací průvodce, volitelný přístup k webům
 
@@ -428,7 +443,8 @@ V=$(node -p "require('./manifest.json').version") && O=dist/chrome-web-store && 
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.4 | 2026-12-08 | Welcome guide after install (also from "Guide" in the popup), access to all sites optional with `activeTab`, "Open in a tab" as an icon in the popup header, one-time tips in the popup. | Packaged 2026-12-08 (edge-trim-1.0.4.zip), not uploaded |
+| 1.0.5 | 2026-12-17 | Links to cleedek.com carry a fixed source label (utm_source), new screenshots in 43 languages showing the current popup. | Packaged 2026-12-17 (edge-trim-1.0.5.zip) |
+| 1.0.4 | 2026-12-08 | Welcome guide after install (also from "Guide" in the popup), access to all sites optional with `activeTab`, "Open in a tab" as an icon in the popup header, one-time tips in the popup. | Published (the public store page showed 1.0.4 on 2026-12-17) |
 | 1.0.3 | 2026-11-27 | Interface in 42 languages, the same as Subtitle Overlay's (new: Bulgarian, Bengali, Catalan, Estonian, Persian, Hebrew, Lithuanian, Latvian, Russian, Slovenian, Serbian; Persian and Hebrew right to left), store name, description and screenshots in 43 languages, picture sizes in Arabic, Persian and Hebrew notes no longer reversed, Revolut also offered in Slovenian, Lithuanian, Latvian, Estonian and Catalan. | Packaged 2026-11-27 (edge-trim-1.0.3.zip), package, descriptions and screenshots in all 43 languages put into the Dashboard draft 2026-11-27 by Claude and checked after a reload (all 43 descriptions by length, all 43 × 5 screenshots by picture and order with store/dashboard/screens3.py). Published 2026-11-29 with the package of 2026-11-27: without the welcome guide and optional site access (those are 1.0.4) |
 | 1.0.2 | 2026-11-17 | One-time support card after 100 trimmed pictures, support screen with Ko-fi first (Alipay through a Stripe link first for Chinese, Simplified and Traditional, also on the support card), Language & appearance screen as a list (segmented look control), "Open in a tab" under the drop area, two columns in a wide tab, bigger switches, right-click menus no longer doubled after quick language switches, pictures written into the page saved as "image.png". New screenshots in 32 languages. | Published (the Dashboard's Package page showed 1.0.2 as the published version on 2026-11-27) |
 | 1.0.1 | 2026-11-09 | Trim / Add shadow switch at the top of the popup (looks shown on a shaded ball until there's a picture), "Problem or idea?" feedback form, What's new card (no entry yet, so it stays hidden), "Sorry to see you go" page after removal. Interface in 31 languages (the same as Subtitle Overlay's, Arabic right to left), store name "Edge Trim: Auto Crop Transparent PNG & Add Shadow" in 32 languages, descriptions and screenshots in 32 languages, new promo videos (EN, CS). | Published 2026-11-10 (submitted 2026-11-09; the first submission was cancelled to add the translations) |
