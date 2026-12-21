@@ -233,6 +233,8 @@ a.btn.primary:hover { background: var(--accent-hover); border-color: var(--accen
 /* ---------- results ---------- */
 
 .results-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 6px; min-height: 30px; }
+.to-shadow { display: inline-flex; align-items: center; gap: 6px; }
+.to-shadow[hidden] { display: none; }
 .results { list-style: none; margin: 0; padding: 0; }
 .result { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
 .result + .result { border-top: 1px solid var(--line); }
@@ -530,7 +532,5 @@ html.page .drop { padding-block: 40px; }
 @keyframes tip-in { from { opacity: 0; transform: translateY(4px); } }
 .tip-icon { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: oklch(0.99 0.003 290); }
 .tip p { margin: 0; font-size: 12.5px; line-height: 1.45; }
-.tip .tip-act { margin-top: 7px; padding: 4px 11px; font-size: 12px; border-radius: 999px; background: var(--accent); border-color: var(--accent); color: oklch(0.99 0.003 290); font-weight: 600; }
-.tip .tip-act:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .tip .news-close { top: 6px; inset-inline-end: 6px; }
 @media (prefers-reduced-motion: reduce) { .tip { animation: none; } }

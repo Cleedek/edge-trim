@@ -186,6 +186,7 @@ function showBar() {
   $('resultsBar').hidden = !items.length;
   $('count').textContent = shadow.on ? '' : t('{n} trimmed', { n: items.filter((i) => i.result?.blob).length });
   $('downloadAll').hidden = items.filter(hasOutput).length < 2;
+  $('toShadow').hidden = shadow.on || !items.some(hasOutput);
   $('shadowSection').hidden = !shadow.on;
   if (shadow.on) {
     showStageNav();
@@ -244,13 +245,11 @@ function flash(btn, mark, title, failTitle) {
 const tips = { batch: 0, done: false };
 const TIPS = {
   multi: { text: 'Next time, drag in several pictures at once. Edge Trim trims them all.' },
-  shadow: { text: 'Want it standing on a surface? Switch to {label} at the top, the picture comes along.', label: 'Add shadow', act: 'Try a shadow' },
   rightclick: { text: 'No need to bring pictures here. On any website, right-click a picture and choose {label}.', label: 'Trim and copy image' },
 };
 
 function setupTips() {
   $('tipClose').addEventListener('click', () => { $('tip').hidden = true; });
-  $('tipAct').addEventListener('click', () => { $('tip').hidden = true; $('modeShadow').click(); });
 }
 
 // After the first picture trimmed: the first tip not seen yet that still has something to say.
@@ -261,14 +260,11 @@ async function showTip() {
   const seen = new Set(tipsSeen);
   // Someone who already does it doesn't need the tip.
   if (tips.batch > 1) seen.add('multi');
-  if (shadow.on) seen.add('shadow');
   const key = Object.keys(TIPS).find((k) => !seen.has(k));
   if (key) {
     seen.add(key);
     const tip = TIPS[key];
     $('tipText').textContent = t(tip.text, tip.label && { label: t(tip.label) });
-    $('tipAct').hidden = !tip.act;
-    if (tip.act) $('tipAct').textContent = t(tip.act);
     $('tip').hidden = false;
   }
   if (seen.size > tipsSeen.length) chrome.storage.local.set({ tipsSeen: [...seen] });
@@ -288,13 +284,20 @@ function setupShadow(stored) {
   shadow.bg = stored.shadowBg;
   shadow.saved = stored.shadowSaved;
 
-  $('mode').querySelectorAll('button').forEach((b) => b.addEventListener('click', async () => {
-    shadow.on = b.dataset.mode === 'shadow';
+  async function setMode(on) {
+    shadow.on = on;
     if (shadow.on && shadow.guess) await guessLook();
     showShadow();
     showBar();
     for (const item of items) showItem(item);
-  }));
+  }
+  $('mode').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode === 'shadow')));
+  // Under the results in Trim mode: the same as the switch above, then the large preview is brought into view.
+  $('toShadow').addEventListener('click', async () => {
+    await setMode(true);
+    const motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    $('shadowSection').scrollIntoView({ behavior: motion, block: 'start' });
+  });
   document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
     setLook({ ...structuredClone(EdgeShadow.PRESETS[b.dataset.preset]), color: shadow.look.color });
   }));

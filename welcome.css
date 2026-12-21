@@ -6,9 +6,6 @@ body { width: auto; max-width: 860px; margin: 0 auto; padding: 40px 24px 64px; f
 .top h1 { font-size: 24px; margin: 0; }
 .top .skip { margin-inline-start: auto; }
 .lead { color: var(--muted); font-size: 15px; margin: 0 0 22px; max-width: 560px; }
-.steps-nav { display: flex; gap: 6px; margin-bottom: 18px; }
-.steps-nav span { height: 4px; flex: 1; border-radius: 4px; background: var(--line); transition: background-color .3s var(--ease); }
-.steps-nav span.on { background: var(--accent); }
 
 .step { border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-bottom: 16px; transition: opacity .35s var(--ease), filter .35s var(--ease); }
 .step.locked { opacity: .4; filter: saturate(.3); pointer-events: none; }

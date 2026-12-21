@@ -14,7 +14,7 @@ async function init() {
   await TrimI18n.load();
   TrimI18n.translatePage(document.body);
   document.title = t('Welcome to Edge Trim');
-  $('shadowNote').textContent = t('In the popup, it’s under the {label} switch at the top.', { label: t('Add shadow') });
+  $('shadowNote').textContent = t('In the popup, click {label} under your trimmed pictures.', { label: t('Add shadow') });
 
   const photos = {};
   await Promise.all(Object.entries(PHOTOS).map(async ([name, src]) => {
@@ -48,7 +48,6 @@ async function finish(n, { skipped = false, quiet = false } = {}) {
   if (done.has(n)) return;
   done.add(n);
   $('s' + n).classList.add('done');
-  document.querySelectorAll('.steps-nav span').forEach((s, i) => s.classList.toggle('on', i <= n));
   const next = $('s' + (n + 1));
   if (next) {
     next.classList.remove('locked');
@@ -168,16 +167,16 @@ function el(tag, cls) {
 // ---------- 2. shadow: the popup's looks, on a smaller copy so the slider stays quick ----------
 
 let look = 'hard';
-let tries = 0;
 
 function setupShadow() {
   document.querySelectorAll('[data-look]').forEach((b) => b.addEventListener('click', () => {
     look = b.dataset.look;
     drawShadow();
-    if (++tries >= 2) finish(2);
+    finish(2);
   }));
+  // One try is enough to open the next step: a look or the slider.
   $('intensity').addEventListener('input', drawShadow);
-  $('intensity').addEventListener('change', () => { if (++tries >= 2) finish(2); });
+  $('intensity').addEventListener('change', () => finish(2));
   drawShadow();
 }
 
