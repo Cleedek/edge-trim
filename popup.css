@@ -232,7 +232,10 @@ a.btn.primary:hover { background: var(--accent-hover); border-color: var(--accen
 
 /* ---------- results ---------- */
 
-.results-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 6px; min-height: 30px; }
+/* Three buttons rarely fit next to the count, so they go under it as a whole; no label breaks into two lines. */
+.results-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 6px; min-height: 30px; }
+.results-bar .row { flex-wrap: wrap; }
+.results-bar button { white-space: nowrap; }
 .to-shadow { display: inline-flex; align-items: center; gap: 6px; }
 .to-shadow[hidden] { display: none; }
 .results { list-style: none; margin: 0; padding: 0; }

@@ -1,8 +1,26 @@
 # Chrome Web Store Listing: Edge Trim
 
-> Last Updated: 2026-12-17
+> Last Updated: 2026-12-22
 
 Everything the Chrome Developer Dashboard asks for, ready to copy. The English texts below go straight into the form; the steps in Czech are for you.
+
+## Verze 1.0.6 (příprava 2026-12-22): 8 nových jazyků v obchodě, tlačítko "Add shadow" pod výsledky
+
+**Co je nového proti 1.0.5:**
+- Rozhraní v 51 jazycích, stejných jako Subtitle Overlay. Přibyly amharština (`am`), gudžarátština (`gu`), kannadština (`kn`), malajálamština (`ml`), maráthština (`mr`), svahilština (`sw`), tamilština (`ta`), telugština (`te`) a mongolština (`mn`). Mongolštinu obchod nepodporuje, je jen v rozšíření. Obchod tak má 51 jazyků (50 bez mongolštiny, portugalština dvakrát).
+- Tlačítko "Add shadow" pod oříznutými obrázky (commit d87bfff).
+- Řádek tlačítek pod výsledky se láme jako celek: popisky se nedělí na dva řádky a v němčině, nizozemštině, řečtině a ukrajinštině už tlačítko nepřečnívá z popupu.
+- Všech pět snímků ve všech 51 jazycích znovu: snímek 1 ukazuje nové tlačítko, snímek 5 "51 jazyků". Ve všech popisech "51" a doplněný seznam jazyků.
+- Překlady psal Claude, rodilý mluvčí je nekontroloval.
+
+**Co je potřeba v Dashboardu:**
+1. **Package** → **Upload new package**: `dist/edge-trim-1.0.6.zip`. Oprávnění se nemění.
+2. **Popisy ve všech 51 jazycích** (EN a CS níže, ostatní `store/descriptions/<kód>.txt`).
+3. **Snímky ve všech 51 jazycích** ze `store/images/<kód>`.
+4. Všechno v jednom konceptu (jinak hrozí "Mismatching metadata"). **Save draft**, pak **Submit for review** (tvoje kliknutí).
+5. Beze změny: ikona, dlaždice, kategorie, Privacy practices. Promo videa na YouTube ještě říkají "42 languages" (na konci), nově nevyrobená.
+
+**Stav 22. 12.:** koncept 1.0.6 je v Dashboardu kompletní, uložený a ověřený po přenačtení. Chybí jen Submit for review (Filipovo kliknutí).
 
 ## Verze 1.0.5 (příprava 2026-12-17): štítek zdroje u odkazů, nové snímky
 
@@ -88,7 +106,7 @@ Everything the Chrome Developer Dashboard asks for, ready to copy. The English t
 
 Dashboard umí vyplnit i Claude přes Arc. Nástroje upravené pro Edge Trim jsou v `store/dashboard/` (jen v počítači, jako celé `store/`): `fill.py <kód> <soubor>` dá popis do zvoleného jazyka, `screens.py <kód…>` vymění snímky jazyka za ty ze `store/images/<kód>` (`en` = globální snímky, ostatní kódy = snímky daného jazyka; jeden jazyk trvá asi minutu), `setvideo.py <kód> <localized|global> <odkaz>` vyplní video, `savewait.py` klikne na Save draft a počká na potvrzení. Pracují jen v kartě Dashboardu (proměnná `ARC_TAB`), aktivní kartu v Arcu nechávají být. Snímky se v Dashboardu ukládají hned při nahrání a odebrání (ověřeno přenačtením stránky), popisy a videa až přes Save draft.
 
-**Kontrola překladů:** `python3 store/check-l10n.py` projde všech 43 jazyků (stejné klíče jako angličtina, popisky v uvozovkách přesně podle popupu, oprávnění v Chromově znění, délka názvu do 75 a shrnutí do 132 znaků, žádné kudrnaté uvozovky ani dlouhé pomlčky). Snímky jednoho jazyka znovu: `node store/render.mjs <kód> shots`.
+**Kontrola překladů:** `python3 store/check-l10n.py` projde všech 51 jazyků (stejné klíče jako angličtina, popisky v uvozovkách přesně podle popupu, oprávnění v Chromově znění, délka názvu do 75 a shrnutí do 132 znaků, žádné kudrnaté uvozovky ani dlouhé pomlčky). Snímky jednoho jazyka znovu: `node store/render.mjs <kód> shots`.
 
 ## Postup pro aktualizaci 1.0.1 (původní, před překlady do 32 jazyků)
 
@@ -183,8 +201,8 @@ ADD A DROP SHADOW (OPTIONAL)
 WORKS WITH
 PNG, WebP, AVIF and GIF (the first frame). SVG isn't supported, and JPEG has no transparency to trim.
 
-INTERFACE IN 42 LANGUAGES
-Arabic, Bengali, Bulgarian, Catalan, Chinese (Simplified), Chinese (Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, and Vietnamese. It follows your browser, or pick one at the bottom of the popup. A dark or light look, or the same as your browser.
+INTERFACE IN 51 LANGUAGES
+Amharic, Arabic, Bengali, Bulgarian, Catalan, Chinese (Simplified), Chinese (Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Kannada, Korean, Latvian, Lithuanian, Malay, Malayalam, Marathi, Mongolian, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian, and Vietnamese. It follows your browser, or pick one at the bottom of the popup. A dark or light look, or the same as your browser.
 
 PRIVACY
 Every picture is trimmed on your computer and is never uploaded. There are no analytics, no ads and no accounts, and Edge Trim only remembers your settings, in your browser. The only thing that ever leaves it is a message you choose to send: through "Problem or idea?" in the popup, or on the short page that opens if you remove the extension. Details in the privacy policy.
@@ -272,8 +290,8 @@ PŘIDEJ STÍN (VOLITELNĚ)
 PODPOROVANÉ FORMÁTY
 PNG, WebP, AVIF a GIF (první snímek). SVG podporované není a JPEG nemá průhlednost, kterou by šlo ořezat.
 
-ROZHRANÍ V 42 JAZYCÍCH
-Angličtina, arabština, bengálština, bulharština, čeština, čínština (zjednodušená), čínština (tradiční), dánština, estonština, filipínština, finština, francouzština, hebrejština, hindština, chorvatština, indonéština, italština, japonština, katalánština, korejština, litevština, lotyština, maďarština, malajština, němčina, nizozemština, norština, perština, polština, portugalština, rumunština, ruština, řečtina, slovenština, slovinština, srbština, španělština, švédština, thajština, turečtina, ukrajinština a vietnamština. Řídí se prohlížečem, nebo si jazyk vybereš dole v popupu. Tmavý nebo světlý vzhled, případně podle prohlížeče.
+ROZHRANÍ V 51 JAZYCÍCH
+Amharština, angličtina, arabština, bengálština, bulharština, čeština, čínština (zjednodušená), čínština (tradiční), dánština, estonština, filipínština, finština, francouzština, gudžarátština, hebrejština, hindština, chorvatština, indonéština, italština, japonština, kannadština, katalánština, korejština, litevština, lotyština, maďarština, malajálamština, malajština, maráthština, mongolština, němčina, nizozemština, norština, perština, polština, portugalština, rumunština, ruština, řečtina, slovenština, slovinština, srbština, svahilština, španělština, švédština, tamilština, telugština, thajština, turečtina, ukrajinština a vietnamština. Řídí se prohlížečem, nebo si jazyk vybereš dole v popupu. Tmavý nebo světlý vzhled, případně podle prohlížeče.
 
 SOUKROMÍ
 Každý obrázek se ořezává v tvém počítači a nikam se nenahrává. Žádná analytika, žádné reklamy, žádné účty a Edge Trim si pamatuje jen tvoje nastavení, v tvém prohlížeči. Ven odejde jen zpráva, kterou se rozhodneš poslat: přes "Problém nebo nápad?" v popupu, nebo na krátké stránce, která se otevře, když rozšíření odebereš. Podrobnosti v zásadách ochrany soukromí.
@@ -437,12 +455,13 @@ Then everything to upload, in one folder sorted by language (`dist/chrome-web-st
 V=$(node -p "require('./manifest.json').version") && O=dist/chrome-web-store && rm -rf "$O" && mkdir -p "$O/1-globalni-en" "$O/2-cestina-cs" && cp "dist/edge-trim-$V.zip" "$O/" && cp icons/icon128.png "$O/1-globalni-en/store-icon-128.png" && for n in 1 2 3 4 5; do cp store/images/en/screenshot-$n.png "$O/1-globalni-en/"; cp store/images/cs/screenshot-$n.png "$O/2-cestina-cs/"; done && cp store/images/en/promo-tile.png "$O/1-globalni-en/small-promo-tile-440x280.png" && cp store/images/en/promo-marquee.png "$O/1-globalni-en/marquee-promo-tile-1400x560.png" && cp store/video/out/edge-trim-promo-en-1080p.mp4 "$O/1-globalni-en/video-pro-youtube-en.mp4" && cp store/video/out/edge-trim-promo-cs-1080p.mp4 "$O/2-cestina-cs/video-pro-youtube-cs.mp4" && for c in $(ls _locales | grep -v -x -e en -e cs); do mkdir -p "$O/3-dalsi-jazyky/$c" && cp store/images/$c/screenshot-[1-5].png store/descriptions/$c.txt "$O/3-dalsi-jazyky/$c/"; done
 ```
 
-`3-dalsi-jazyky/<kód>` has the other 41 languages, each with its five screenshots and its description (`<kód>.txt`, the same file as in `store/descriptions`).
+`3-dalsi-jazyky/<kód>` has the other 49 languages, each with its five screenshots and its description (`<kód>.txt`, the same file as in `store/descriptions`).
 
 ## Version History
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.0.6 | 2026-12-22 | Interface in 51 languages, the same as Subtitle Overlay's (new: Amharic, Gujarati, Kannada, Malayalam, Marathi, Mongolian, Swahili, Tamil, Telugu), "Add shadow" button under the results, store name, description and new screenshots in 51 languages. | Packaged 2026-12-22 (edge-trim-1.0.6.zip), package, descriptions and screenshots in all 51 languages put into the Dashboard draft 2026-12-22 by Claude and checked after a reload (descriptions by exact text, all 51 × 5 screenshots by picture and order). Not submitted yet |
 | 1.0.5 | 2026-12-17 | Links to cleedek.com carry a fixed source label (utm_source), new screenshots in 43 languages showing the current popup. | Packaged 2026-12-17 (edge-trim-1.0.5.zip) |
 | 1.0.4 | 2026-12-08 | Welcome guide after install (also from "Guide" in the popup), access to all sites optional with `activeTab`, "Open in a tab" as an icon in the popup header, one-time tips in the popup. | Published (the public store page showed 1.0.4 on 2026-12-17) |
 | 1.0.3 | 2026-11-27 | Interface in 42 languages, the same as Subtitle Overlay's (new: Bulgarian, Bengali, Catalan, Estonian, Persian, Hebrew, Lithuanian, Latvian, Russian, Slovenian, Serbian; Persian and Hebrew right to left), store name, description and screenshots in 43 languages, picture sizes in Arabic, Persian and Hebrew notes no longer reversed, Revolut also offered in Slovenian, Lithuanian, Latvian, Estonian and Catalan. | Packaged 2026-11-27 (edge-trim-1.0.3.zip), package, descriptions and screenshots in all 43 languages put into the Dashboard draft 2026-11-27 by Claude and checked after a reload (all 43 descriptions by length, all 43 × 5 screenshots by picture and order with store/dashboard/screens3.py). Published 2026-11-29 with the package of 2026-11-27: without the welcome guide and optional site access (those are 1.0.4) |
