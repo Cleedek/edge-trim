@@ -26,7 +26,8 @@ async function init() {
 
   document.querySelectorAll('[data-skip]').forEach((b) => b.addEventListener('click', () => finish(+b.dataset.skip, { skipped: true })));
   $('skipAll').addEventListener('click', closeTab);
-  $('finish').addEventListener('click', closeTab);
+  $('finish').addEventListener('click', askFound);
+  setupFound({ ext: 'edge-trim', i18n: TrimI18n, close: closeTab });
 
   setupTrim(photos);
   setupShadow();
@@ -65,6 +66,18 @@ async function finish(n, { skipped = false, quiet = false } = {}) {
 async function closeTab() {
   const tab = await chrome.tabs.getCurrent();
   if (tab) chrome.tabs.remove(tab.id); else window.close();
+}
+
+// "Done" leads to one last, optional question (lib/found.js) in place of the guide. The guide can be opened
+// again from the popup or by a right-click that needs access, so it's asked only the first time.
+async function askFound() {
+  const { foundAsked } = await chrome.storage.local.get('foundAsked');
+  if (foundAsked || location.hash === '#access') return closeTab();
+  chrome.storage.local.set({ foundAsked: true });
+  document.querySelectorAll('.step, .lead, .privacy, #skipAll').forEach((e) => { e.hidden = true; });
+  $('headTitle').textContent = t("You're all set");
+  $('stepFound').hidden = false;
+  scrollTo(0, 0);
 }
 
 // A zone that takes the sample being dragged (or clicked), or the person's own pictures.

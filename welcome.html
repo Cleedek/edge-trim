@@ -13,7 +13,7 @@
 <body>
   <div class="top">
     <img src="icons/icon128.png" alt="">
-    <h1>Welcome to Edge Trim</h1>
+    <h1 id="headTitle">Welcome to Edge Trim</h1>
     <button class="ghost skip" id="skipAll">Skip the guide</button>
   </div>
   <p class="lead">Edge Trim cuts away the empty transparent border around pictures. Try it on a sample, it takes a minute.</p>
@@ -137,11 +137,36 @@
         <div class="ic puzzle" id="puzzle"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 2.5a1.5 1.5 0 0 1 3 0V4h3v3h-1.5a1.5 1.5 0 0 0 0 3H12v3.5H9V12a1.5 1.5 0 0 0-3 0v1.5H2.5V10H4a1.5 1.5 0 0 0 0-3H2.5V4H6V2.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
         <div class="ic">⋮</div>
       </div>
-      <button class="primary finish" id="finish">Done, let’s trim</button>
+      <button class="primary finish" id="finish">Done</button>
     </div>
   </section>
 
   <p class="privacy">Everything happens on this computer. No picture is sent anywhere.</p>
+
+  <!-- All set. Not a step: the question is optional, and only the answer is sent, on Send (feedback.cleedek.com/found). -->
+  <div id="stepFound" hidden>
+    <form id="foundForm" class="w-step">
+      <div>
+        <h2 id="foundTitle" class="w-title">Where did you find Edge Trim?</h2>
+        <p class="muted w-under">I make it on my own, and I'd love to see who's talking about it.</p>
+      </div>
+      <div id="foundSources" class="w-chips" role="radiogroup" aria-labelledby="foundTitle"></div>
+      <div id="foundMore" class="w-more-field" hidden>
+        <label for="foundDetail"><span id="foundAsk"></span> <span class="muted">(optional)</span></label>
+        <input id="foundDetail" type="text" maxlength="200" autocomplete="off">
+      </div>
+      <p id="foundError" class="error" role="alert" hidden>The message couldn't be sent</p>
+      <div class="w-actions">
+        <button id="foundSend" class="primary" disabled>Send</button>
+        <button id="foundSkip" type="button" class="ghost">Skip</button>
+      </div>
+      <p class="hint">Only your answer is sent, and only when you press Send.</p>
+    </form>
+    <div id="foundThanks" class="w-step" hidden>
+      <h2 id="foundThanksTitle" class="w-title" tabindex="-1">Thank you, that helps a lot</h2>
+      <div class="w-actions"><button id="foundClose" class="primary">Close</button></div>
+    </div>
+  </div>
 
   <!-- Stands in for Chrome's own menu, so the step works the same in every browser and language. -->
   <div class="menu" id="menu" role="menu" hidden>
@@ -156,6 +181,7 @@
   <script src="lib/i18n.js"></script>
   <script src="lib/trim.js"></script>
   <script src="lib/shadow.js"></script>
+  <script src="lib/found.js"></script>
   <script src="welcome.js"></script>
 </body>
 </html>

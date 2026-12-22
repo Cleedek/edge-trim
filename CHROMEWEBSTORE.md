@@ -4,6 +4,17 @@
 
 Everything the Chrome Developer Dashboard asks for, ready to copy. The English texts below go straight into the form; the steps in Czech are for you.
 
+## Příští verze (větev `found-us`): "Where did you find Edge Trim?"
+
+Nepovinná otázka po kliknutí na Done na uvítací stránce (`lib/found.js`, stejný soubor ve všech rozšířeních). **Do rozdělané verze 1.0.6 nepatří.** Pořadí při vydání:
+
+1. Nasadit server (`~/extension-feedback`, `npx wrangler deploy`), jinak Odeslat skončí chybou.
+2. Zveřejnit text z `PRIVACY-FOUND-US-DRAFT.md` na cleedek.com/edge-trim/privacy.
+3. Sloučit větev, zvýšit číslo verze a nahrát balíček. Oprávnění se nemění.
+4. Data usage: odpověď patří pod Personal communications (můj odhad, neověřeno u obchodu).
+
+Popisy v obchodě se neměnily. Překlady psal Claude, rodilý mluvčí je nekontroloval.
+
 ## Verze 1.0.6 (příprava 2026-12-22): 8 nových jazyků v obchodě, tlačítko "Add shadow" pod výsledky
 
 **Co je nového proti 1.0.5:**
