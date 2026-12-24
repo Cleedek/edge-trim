@@ -1,8 +1,20 @@
 # Chrome Web Store Listing: Edge Trim
 
-> Last Updated: 2026-12-22
+> Last Updated: 2026-12-24
 
 Everything the Chrome Developer Dashboard asks for, ready to copy. The English texts below go straight into the form; the steps in Czech are for you.
+
+## Verze 1.0.7 (příprava 2026-12-24): nová ikona
+
+**V obchodě je 1.0.6** (ověřeno 24. 12. v Dashboardu).
+
+**Co je nového proti 1.0.6:** jen ikona s fialovým přechodem, stejným jako u ostatních rozšíření (tvary beze změny). Balíček se od 1.0.6 liší jen v `manifest.json` (verze) a ve čtyřech souborech `icons/icon*.png`. Karta "What's new" se neukáže.
+
+**Co je potřeba v Dashboardu:**
+1. **Package** → **Upload new package**: `dist/edge-trim-1.0.7.zip`. Oprávnění se nemění.
+2. **Store icon:** nová už je v konceptu (ověřeno 24. 12.).
+3. Beze změny: popisy, snímky, dlaždice, videa, kategorie, Privacy practices. Snímky a dlaždice nebyly kvůli nové ikoně předělané.
+4. **Submit for review** (tvoje kliknutí).
 
 ## Verze 1.0.6 (příprava 2026-12-22): 8 nových jazyků v obchodě, tlačítko "Add shadow" pod výsledky
 
@@ -461,6 +473,7 @@ V=$(node -p "require('./manifest.json').version") && O=dist/chrome-web-store && 
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.0.7 | 2026-12-24 | New icon: a violet gradient instead of one flat colour, the same as in the other extensions. | Packaged 2026-12-24 (edge-trim-1.0.7.zip) |
 | 1.0.6 | 2026-12-22 | Interface in 51 languages, the same as Subtitle Overlay's (new: Amharic, Gujarati, Kannada, Malayalam, Marathi, Mongolian, Swahili, Tamil, Telugu), "Add shadow" button under the results, store name, description and new screenshots in 51 languages. | Packaged 2026-12-22 (edge-trim-1.0.6.zip), package, descriptions and screenshots in all 51 languages put into the Dashboard draft 2026-12-22 by Claude and checked after a reload (descriptions by exact text, all 51 × 5 screenshots by picture and order). Not submitted yet |
 | 1.0.5 | 2026-12-17 | Links to cleedek.com carry a fixed source label (utm_source), new screenshots in 43 languages showing the current popup. | Packaged 2026-12-17 (edge-trim-1.0.5.zip) |
 | 1.0.4 | 2026-12-08 | Welcome guide after install (also from "Guide" in the popup), access to all sites optional with `activeTab`, "Open in a tab" as an icon in the popup header, one-time tips in the popup. | Published (the public store page showed 1.0.4 on 2026-12-17) |
