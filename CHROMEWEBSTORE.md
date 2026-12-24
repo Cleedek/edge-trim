@@ -16,6 +16,8 @@ Everything the Chrome Developer Dashboard asks for, ready to copy. The English t
 3. Beze změny: popisy, snímky, dlaždice, videa, kategorie, Privacy practices. Snímky a dlaždice nebyly kvůli nové ikoně předělané.
 4. **Submit for review** (tvoje kliknutí).
 
+**Stav 24. 12.:** balíček 1.0.7 je nahraný v konceptu a ověřený po přenačtení. Chybí jen Submit for review.
+
 ## Verze 1.0.6 (příprava 2026-12-22): 8 nových jazyků v obchodě, tlačítko "Add shadow" pod výsledky
 
 **Co je nového proti 1.0.5:**
