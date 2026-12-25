@@ -159,6 +159,8 @@
   "in version {version}": "பதிப்பு {version} இல்",
   "View full changelog": "முழு மாற்றப் பட்டியலைக் காட்டு",
   "What's new in version {version}": "பதிப்பு {version} இல் புதியவை",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "இடைவெளி: ஒவ்வொரு பக்கத்திலும் ஒரே அளவு வெற்று இடத்தை மீண்டும் சேர்க்கும், பிக்சல் அல்லது சதவீதத்தில்",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"முன்\" மற்றும் \"பின்\" படத்தை ஒரே அளவுகோலில் காட்டும், எனவே என்ன மாறியது என்று தெரியும்",
   "Close": "மூடு",
   "Try again": "மீண்டும் முயற்சி செய்",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "உங்கள் மெசேஜ் எனக்கு மின்னஞ்சலில் வரும்; பதிலளிக்கவும் சிக்கல்களைச் சரிசெய்யவும் மட்டுமே அதைப் பயன்படுத்துவேன். நீங்கள் அனுப்பு என்பதை அழுத்தும் வரை எதுவும் அனுப்பப்படாது.",

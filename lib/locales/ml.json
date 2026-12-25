@@ -159,6 +159,8 @@
   "in version {version}": "പതിപ്പ് {version}-ൽ",
   "View full changelog": "മാറ്റങ്ങളുടെ മുഴുവൻ ലിസ്റ്റും കാണുക",
   "What's new in version {version}": "പതിപ്പ് {version}-ൽ പുതിയതെന്താണ്",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "പാഡിംഗ്: എല്ലാ വശത്തും ഒരേ അളവിൽ ഒഴിഞ്ഞ ഇടം വീണ്ടും ചേർക്കുന്നു, പിക്സലിലോ ശതമാനത്തിലോ",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"മുമ്പ്\", \"ശേഷം\" എന്നിവ ചിത്രം ഒരേ സ്കെയിലിൽ കാണിക്കുന്നു, അതിനാൽ എന്താണ് മാറിയതെന്ന് കാണാം",
   "Close": "അടയ്ക്കുക",
   "Try again": "വീണ്ടും ശ്രമിക്കുക",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "നിങ്ങളുടെ സന്ദേശം എനിക്ക് ഇമെയിലായി കിട്ടും, മറുപടി നൽകാനും പ്രശ്നങ്ങൾ പരിഹരിക്കാനും മാത്രം. നിങ്ങൾ \"അയയ്ക്കുക\" അമർത്തുന്നതുവരെ ഒന്നും അയയ്ക്കില്ല.",

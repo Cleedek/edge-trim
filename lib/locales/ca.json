@@ -159,6 +159,8 @@
   "in version {version}": "a la versió {version}",
   "View full changelog": "Mostra el registre de canvis complet",
   "What's new in version {version}": "Novetats de la versió {version}",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "Marge: torna a afegir el mateix espai buit a cada costat, en píxels o en percentatge",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Abans\" i \"Després\" mostren la imatge a la mateixa escala, perquè vegis què ha canviat",
   "Close": "Tanca",
   "Try again": "Torna-ho a provar",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Rebo el teu missatge per correu, només per respondre i solucionar problemes. No s'envia res fins que prems Envia.",

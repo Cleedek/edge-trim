@@ -159,6 +159,8 @@
   "in version {version}": "versioonis {version}",
   "View full changelog": "Vaata kogu muudatuste logi",
   "What's new in version {version}": "Mis on uut versioonis {version}",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "Veeris: lisab igale küljele tagasi sama palju tühja ruumi, pikslites või protsentides",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Enne\" ja \"Pärast\" näitavad pilti samas mõõtkavas, nii et näed, mis muutus",
   "Close": "Sulge",
   "Try again": "Proovi uuesti",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Saan sinu sõnumi e-postiga, ainult selleks, et vastata ja probleeme parandada. Midagi ei saadeta enne, kui vajutad Saada.",

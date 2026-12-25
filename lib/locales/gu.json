@@ -159,6 +159,8 @@
   "in version {version}": "વર્ઝન {version} માં",
   "View full changelog": "બધા ફેરફારો જુઓ",
   "What's new in version {version}": "વર્ઝન {version} માં નવું શું છે",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "પૅડિંગ: દરેક બાજુ સરખી ખાલી જગ્યા પાછી ઉમેરે છે, પિક્સેલ કે ટકામાં",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"પહેલાં\" અને \"પછી\" ચિત્રને એક જ સ્કેલ પર બતાવે છે, જેથી શું બદલાયું તે દેખાય",
   "Close": "બંધ કરો",
   "Try again": "ફરી પ્રયાસ કરો",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "તમારો મેસેજ મને ઇમેઇલથી મળે છે, ફક્ત જવાબ આપવા અને સમસ્યાઓ ઠીક કરવા માટે. તમે \"મોકલો\" દબાવો નહીં ત્યાં સુધી કંઈ મોકલાતું નથી.",

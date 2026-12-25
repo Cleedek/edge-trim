@@ -159,6 +159,8 @@
   "in version {version}": "バージョン {version}",
   "View full changelog": "すべての変更履歴を見る",
   "What's new in version {version}": "バージョン {version} の新機能",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "余白：すべての辺に同じ幅の余白を付け直せます。単位はピクセルまたはパーセント",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"前\"と\"後\"で画像を同じ縮尺で表示するので、変化がひと目でわかります",
   "Close": "閉じる",
   "Try again": "もう一度試す",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "メッセージはメールで届き、返信と問題の修正にのみ使います。\"送信\"を押すまで何も送信されません。",

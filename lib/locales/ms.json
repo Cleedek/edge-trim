@@ -159,6 +159,8 @@
   "in version {version}": "dalam versi {version}",
   "View full changelog": "Lihat log perubahan penuh",
   "What's new in version {version}": "Apa yang baharu dalam versi {version}",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "Jarak tepi: menambah semula ruang kosong yang sama di setiap sisi, dalam piksel atau peratus",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Sebelum\" dan \"Selepas\" menunjukkan gambar pada skala yang sama, jadi anda nampak apa yang berubah",
   "Close": "Tutup",
   "Try again": "Cuba lagi",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Saya menerima mesej anda melalui e-mel, hanya untuk membalas dan membaiki masalah. Tiada apa-apa dihantar sehingga anda menekan Hantar.",

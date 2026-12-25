@@ -159,6 +159,8 @@
   "in version {version}": "في الإصدار {version}",
   "View full changelog": "عرض سجل التغييرات كاملًا",
   "What's new in version {version}": "ما الجديد في الإصدار {version}",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "الهامش: يعيد إضافة المساحة الفارغة نفسها على كل جانب، بالبكسل أو بالنسبة المئوية",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "يعرض \"قبل\" و\"بعد\" الصورة بالمقياس نفسه، فترى ما الذي تغيّر",
   "Close": "إغلاق",
   "Try again": "إعادة المحاولة",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "تصلني رسالتك بالبريد الإلكتروني، فقط للرد عليك وإصلاح المشكلات. لا يُرسل أي شيء حتى تضغط على إرسال.",

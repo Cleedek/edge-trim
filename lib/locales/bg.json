@@ -159,6 +159,8 @@
   "in version {version}": "във версия {version}",
   "View full changelog": "Виж всички промени",
   "What's new in version {version}": "Какво ново във версия {version}",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "Отстояние: добавя обратно еднакво празно място от всяка страна, в пиксели или проценти",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Преди\" и \"След\" показват картинката в един и същ мащаб, за да видиш какво се е променило",
   "Close": "Затвори",
   "Try again": "Опитай отново",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Получавам съобщението ти по имейл, само за да отговоря и да оправя проблеми. Нищо не се изпраща, докато не натиснеш \"Изпрати\".",

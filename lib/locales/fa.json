@@ -159,6 +159,8 @@
   "in version {version}": "در نسخهٔ {version}",
   "View full changelog": "دیدن همهٔ تغییرات",
   "What's new in version {version}": "تازه‌های نسخهٔ {version}",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "حاشیه: در هر طرف دوباره به یک اندازه فضای خالی اضافه می‌کند، به پیکسل یا درصد",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"قبل\" و \"بعد\" تصویر را در یک مقیاس نشان می‌دهند تا ببینید چه چیزی تغییر کرده است",
   "Close": "بستن",
   "Try again": "دوباره امتحان کنید",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "پیام شما را با ایمیل دریافت می‌کنم، فقط برای پاسخ دادن و رفع مشکل. تا \"ارسال\" را نزنید چیزی فرستاده نمی‌شود.",

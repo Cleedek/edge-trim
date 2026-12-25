@@ -159,6 +159,8 @@
   "in version {version}": "v različici {version}",
   "View full changelog": "Prikaži celoten dnevnik sprememb",
   "What's new in version {version}": "Novosti v različici {version}",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "Rob: na vsaki strani znova doda enako praznega prostora, v slikovnih pikah ali odstotkih",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Prej\" in \"Potem\" pokažeta sliko v istem merilu, da vidiš, kaj se je spremenilo",
   "Close": "Zapri",
   "Try again": "Poskusi znova",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Tvoje sporočilo dobim po e-pošti, samo zato, da odgovorim in popravim težave. Nič se ne pošlje, dokler ne pritisneš Pošlji.",

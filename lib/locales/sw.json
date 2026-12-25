@@ -159,6 +159,8 @@
   "in version {version}": "katika toleo la {version}",
   "View full changelog": "Angalia orodha yote ya mabadiliko",
   "What's new in version {version}": "Mapya katika toleo la {version}",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "Nafasi ya pembeni: huongeza tena nafasi tupu sawa kila upande, kwa pikseli au asilimia",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Kabla\" na \"Baada\" huonyesha picha kwa kipimo kile kile, ili uone kilichobadilika",
   "Close": "Funga",
   "Try again": "Jaribu tena",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Napokea ujumbe wako kwa barua pepe, kwa ajili ya kujibu na kurekebisha matatizo tu. Hakuna kinachotumwa hadi ubonyeze Tuma.",

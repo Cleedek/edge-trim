@@ -1,10 +1,32 @@
 # Chrome Web Store Listing: Edge Trim
 
-> Last Updated: 2026-12-24
+> Last Updated: 2026-12-25
 
 Everything the Chrome Developer Dashboard asks for, ready to copy. The English texts below go straight into the form; the steps in Czech are for you.
 
-## Verze 1.0.7 (příprava 2026-12-24): nová ikona
+## Verze 1.1.0 (příprava 2026-12-25, vydání v neděli 27. 12.): okraj po oříznutí
+
+**V obchodě je 1.0.6** (ověřeno 25. 12. přes aktualizační adresu obchodu). Verze 1.0.7 (nová ikona) byla jen v konceptu a do kontroly nešla, takže její změna vychází až tady.
+
+**Co je nového proti obchodní 1.0.6:**
+- Okraj ("Padding"): po oříznutí přidá na každou stranu stejně velké prázdné místo, v px nebo v % delší strany. Platí v popupu, přes pravé tlačítko i pro ořezané stažené obrázky.
+- Náhled "Před" a "Po" ve stejném měřítku pod nastavením okraje.
+- Nová ikona s fialovým přechodem (z 1.0.7).
+- Karta "What's new" se po aktualizaci ukáže poprvé, se dvěma body (`lib/whats-new.js`). Proto číslo 1.1.0, ne 1.0.8: karta se ukazuje jen při změně prvního nebo druhého čísla.
+- Není v ní rozpracovaná větev `fine-tune` ("Doladit ořez") ani `remove-background` a `found-us`.
+
+**Co je potřeba v Dashboardu:**
+1. **Package** → **Upload new package**: `dist/edge-trim-1.1.0.zip` (nahradí koncept 1.0.7). Oprávnění se nemění.
+2. **Popisy ve všech 51 jazycích:** přibyl jeden řádek ★ a oddíl o okraji (EN a CS níže, ostatní `store/descriptions/<kód>.txt`).
+3. **Snímky ve všech 51 jazycích** ze `store/images/<kód>`: snímek 5 je nový (okraj místo neviditelných zbytků), na snímcích 2 a 4 je nová ikona, snímky 1 a 3 vypadají stejně.
+4. Všechno v jednom konceptu (jinak hrozí "Mismatching metadata"). **Save draft**, pak **Submit for review** (tvoje kliknutí).
+5. Beze změny: dlaždice, kategorie, Privacy practices, promo videa (okraj neukazují a na konci pořád říkají "42 languages").
+
+**Kdyby se do vydání přidala větev `fine-tune`:** znovu `python3 store/check-l10n.py`, `bash store/render-all-langs.sh`, balíček a oddíl CLEAN EDGES v popisech (nastavení se přesune pod "Fine-tune trimming").
+
+**Stav 25. 12.:** texty, snímky a balíček jsou připravené v počítači. V Dashboardu zatím nic z toho není.
+
+## Verze 1.0.7 (příprava 2026-12-24, nevydaná, nahrazuje ji 1.1.0): nová ikona
 
 **V obchodě je 1.0.6** (ověřeno 24. 12. v Dashboardu).
 
@@ -175,6 +197,7 @@ Edge Trim removes the empty space around cut-out photos, product shots and logos
 ★ Right-click any picture on a web page: trimmed and copied, or saved
 ★ Downloads arrive trimmed: turn it on once and every PNG, WebP, AVIF or GIF you download is trimmed
 ★ Pixels you can't see don't count: nearly invisible leftovers from background removal no longer make the crop too big
+★ Padding: adds the same empty space back on every side, in pixels or percent
 ★ Add a drop shadow: five looks drawn from the picture's own outline, then fine-tune the light, colour and softness
 ★ Free and open source: no ads, no account, no picture ever uploaded
 
@@ -202,6 +225,11 @@ CLEAN EDGES
 • Trim haze: pixels under 2% opacity don't count, so nearly invisible leftovers from background removal don't stretch the crop. You can't see them, so nothing you can see is cut
 • Trim more: also cuts soft shadows and glow (under 10% opacity); check the result, since the object's own soft edge can go too
 • Fake transparency: when a stock or AI picture has the grey-and-white checkerboard painted in, rows and columns with nothing but the pattern are cut away too
+
+PADDING
+• Set "Padding" to 8, 16 or 32 px, to 2, 5 or 10% of the picture's longer side, or type your own number
+• "Before" and "After" show the picture at the same scale, so you see what changed
+• The popup, right-click and trimmed downloads all use it
 
 ADD A DROP SHADOW (OPTIONAL)
 • Switch to "Add shadow" at the top of the popup, add a picture and see it large, with its shadow
@@ -264,6 +292,7 @@ Edge Trim odstraní prázdné místo kolem vyříznutých fotek, produktových s
 ★ Pravým tlačítkem na jakýkoli obrázek na webu: oříznutý a zkopírovaný, nebo uložený
 ★ Stažené obrázky rovnou oříznuté: zapneš to jednou a každé PNG, WebP, AVIF nebo GIF, které stáhneš, se ořízne
 ★ Pixely, které nejsou vidět, se nepočítají: téměř neviditelné zbytky po odstranění pozadí už ořez nezvětší
+★ Okraj: přidá zpátky stejně velké prázdné místo na každé straně, v pixelech nebo procentech
 ★ Přidej stín: pět vzhledů z obrysu samotného obrázku, pak dolaď světlo, barvu a měkkost
 ★ Zdarma a open source: bez reklam, bez účtu, žádný obrázek se nenahrává
 
@@ -291,6 +320,11 @@ STAŽENÉ OBRÁZKY ROVNOU OŘÍZNUTÉ
 • Oříznout opar: pixely pod 2 % krytí se nepočítají, takže téměř neviditelné zbytky po odstranění pozadí ořez nenatáhnou. Nejsou vidět, takže se neusekne nic, co je vidět
 • Oříznout víc: odřízne i jemné stíny a záři (pod 10 % krytí). Zkontroluj výsledek, může zmizet i měkký okraj samotného objektu
 • Falešná průhlednost: když má obrázek z fotobanky nebo z AI šedobílou šachovnici namalovanou přímo v sobě, odříznou se i řádky a sloupce, ve kterých není nic než ten vzor
+
+OKRAJ
+• Nastav "Okraj" na 8, 16 nebo 32 px, na 2, 5 nebo 10 % z delší strany obrázku, nebo napiš vlastní číslo
+• "Před" a "Po" ukážou obrázek ve stejném měřítku, takže vidíš, co se změnilo
+• Platí v popupu, přes pravé tlačítko i pro ořezané stažené obrázky
 
 PŘIDEJ STÍN (VOLITELNĚ)
 • Nahoře v popupu přepni na "Přidat stín", přidej obrázek a uvidíš ho ve velkém, i se stínem
@@ -335,7 +369,7 @@ S 💜 ve Vietnamu vytváří Cleedek.
 | Screenshot 2: right-click menu on a shop's picture | 1280×800 | ✅ In the store since 1.0.0 | `store/images/en/screenshot-2.png` |
 | Screenshot 3: the drop shadow | 1280×800 | ✅ Re-rendered 2026-11-08: the old "Add shadow" toggle is gone from the Shadow section | `store/images/en/screenshot-3.png` |
 | Screenshot 4: trimming downloads | 1280×800 | ✅ In the store since 1.0.0 | `store/images/en/screenshot-4.png` |
-| Screenshot 5: invisible leftovers, and the promises | 1280×800 | ✅ In the store since 1.0.0 | `store/images/en/screenshot-5.png` |
+| Screenshot 5: padding, and the promises | 1280×800 | ✅ New in 1.1.0, not in the store yet. The earlier one (invisible leftovers) can still be drawn with `node store/render.mjs en 6` | `store/images/en/screenshot-5.png` |
 | Small Promo Tile | 440×280 | ✅ Chosen (concept 2, "Snaps to the edge.") | `store/images/en/promo-tile.png` |
 | Marquee Promo Tile | 1400×560 | ✅ Chosen (concept 2, "Snaps to the edge.") | `store/images/en/promo-marquee.png` |
 | Promo video (YouTube link) | 1920×1080, 40 s | Re-rendered 2026-11-09: shot 8 shows the Trim / Add shadow switch at the top of the popup, and the shots with text to read are longer (33.5 s → 40 s). Needs uploading to YouTube and the new link in the listing (the store still has the 1.0.0 video) | `store/video/out/edge-trim-promo-en-1080p.mp4` |
@@ -475,7 +509,8 @@ V=$(node -p "require('./manifest.json').version") && O=dist/chrome-web-store && 
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.7 | 2026-12-24 | New icon: a violet gradient instead of one flat colour, the same as in the other extensions. | Packaged 2026-12-24 (edge-trim-1.0.7.zip) |
+| 1.1.0 | 2026-12-25 | Padding: empty space added back around the trimmed picture (px or %), with a Before and After preview, first What's new card, the new icon of 1.0.7. Descriptions and screenshots in 51 languages. | Packaged 2026-12-25 (edge-trim-1.1.0.zip), planned for 2026-12-27. Not in the Dashboard yet |
+| 1.0.7 | 2026-12-24 | New icon: a violet gradient instead of one flat colour, the same as in the other extensions. | Packaged 2026-12-24 (edge-trim-1.0.7.zip), never submitted, replaced by 1.1.0 |
 | 1.0.6 | 2026-12-22 | Interface in 51 languages, the same as Subtitle Overlay's (new: Amharic, Gujarati, Kannada, Malayalam, Marathi, Mongolian, Swahili, Tamil, Telugu), "Add shadow" button under the results, store name, description and new screenshots in 51 languages. | Packaged 2026-12-22 (edge-trim-1.0.6.zip), package, descriptions and screenshots in all 51 languages put into the Dashboard draft 2026-12-22 by Claude and checked after a reload (descriptions by exact text, all 51 × 5 screenshots by picture and order). Not submitted yet |
 | 1.0.5 | 2026-12-17 | Links to cleedek.com carry a fixed source label (utm_source), new screenshots in 43 languages showing the current popup. | Packaged 2026-12-17 (edge-trim-1.0.5.zip) |
 | 1.0.4 | 2026-12-08 | Welcome guide after install (also from "Guide" in the popup), access to all sites optional with `activeTab`, "Open in a tab" as an icon in the popup header, one-time tips in the popup. | Published (the public store page showed 1.0.4 on 2026-12-17) |

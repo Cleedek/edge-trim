@@ -159,6 +159,8 @@
   "in version {version}": "버전 {version}",
   "View full changelog": "전체 변경 내역 보기",
   "What's new in version {version}": "버전 {version}의 새로운 기능",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "여백: 모든 면에 같은 크기의 빈 공간을 다시 추가해요. 픽셀 또는 퍼센트로 정할 수 있어요",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"전\"과 \"후\"를 같은 배율로 보여 줘서 무엇이 달라졌는지 바로 알 수 있어요",
   "Close": "닫기",
   "Try again": "다시 시도",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "메시지는 이메일로 받으며 답변과 문제 해결에만 사용합니다. 보내기를 누르기 전에는 아무것도 전송되지 않습니다.",

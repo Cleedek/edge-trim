@@ -159,6 +159,8 @@
   "in version {version}": "nella versione {version}",
   "View full changelog": "Vedi il registro completo delle modifiche",
   "What's new in version {version}": "Novità della versione {version}",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "Margine: riaggiunge lo stesso spazio vuoto su ogni lato, in pixel o in percentuale",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Prima\" e \"Dopo\" mostrano l’immagine alla stessa scala, così vedi che cosa è cambiato",
   "Close": "Chiudi",
   "Try again": "Riprova",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Ricevo il tuo messaggio via email, solo per rispondere e correggere i problemi. Non viene inviato nulla finché non premi Invia.",

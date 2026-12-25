@@ -159,6 +159,8 @@
   "in version {version}": "ve verzi {version}",
   "View full changelog": "Zobrazit celý changelog",
   "What's new in version {version}": "Co je nového ve verzi {version}",
+  "Padding: adds the same empty space back on every side, in pixels or percent": "Okraj: přidá zpátky stejně velké prázdné místo na každé straně, v pixelech nebo procentech",
+  "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Před\" a \"Po\" ukážou obrázek ve stejném měřítku, takže vidíš, co se změnilo",
   "Close": "Zavřít",
   "Try again": "Zkusit znovu",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Zprávu dostanu e-mailem, jen abych ti mohl odpovědět a opravit problém. Dokud nestiskneš Odeslat, nic se neposílá.",
