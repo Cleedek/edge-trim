@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Додає порожнє місце з кожного боку, як частку довшої сторони зображення.",
   "Before": "До",
   "After": "Після",
-  "{n} px on each side": "{n} px з кожного боку"
+  "{n} px on each side": "{n} px з кожного боку",
+  "Fine-tune trimming": "Точне налаштування обрізання",
+  "Trim everything under": "Обрізати все, що менше",
+  "{n}% opacity": "{n}% непрозорості",
+  "Under {n}%": "Менше {n}%",
+  "No stray spots": "Без випадкових цяток",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Що більше число, то більше обрізається. Перевір результат: м’яка тінь теж може обрізатися.",
+  "Ignore stray spots": "Не зважати на випадкові цятки",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Крихітні цятки далеко від зображення більше не утримують навколо нього порожнє місце. В автоматично обрізаних завантаженнях вони лишаються, бо результат не можна перевірити заздалегідь.",
+  "Something tiny is keeping empty space here.": "Щось крихітне утримує тут порожнє місце.",
+  "Ignore it": "Не зважати",
+  "Back to default": "Повернути типові"
 }

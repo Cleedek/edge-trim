@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Her kenara, resmin uzun kenarının yüzdesi olarak boş alan ekler.",
   "Before": "Önce",
   "After": "Sonra",
-  "{n} px on each side": "Her kenarda {n} px"
+  "{n} px on each side": "Her kenarda {n} px",
+  "Fine-tune trimming": "Kırpmaya ince ayar",
+  "Trim everything under": "Şunun altındaki her şeyi kırp",
+  "{n}% opacity": "%{n} opaklık",
+  "Under {n}%": "%{n} altı",
+  "No stray spots": "Başıboş nokta yok",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Yüksek sayı daha çok keser. Sonucu kontrol et: yumuşak bir gölge de kesilebilir.",
+  "Ignore stray spots": "Başıboş noktaları yok say",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Resimden uzaktaki minik noktalar artık çevresinde boş alan bırakmaz. Otomatik kırpılan indirmelerde kalırlar, çünkü sonucu önceden kontrol edemezsin.",
+  "Something tiny is keeping empty space here.": "Minicik bir şey burada boş alan bırakıyor.",
+  "Ignore it": "Yok say",
+  "Back to default": "Varsayılana dön"
 }

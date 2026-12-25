@@ -23,13 +23,24 @@ The result is always a lossless PNG with the original name: `logo.png` stays `lo
 
 **Fake transparency:** many stock and AI pictures have the grey-and-white checkerboard painted in as ordinary opaque pixels. When the picture's outer edge follows such a pattern, rows and columns holding nothing but the pattern are cut away too, with a 1 px safety margin. Pixels are never changed: the pattern left in the corners of the box stays.
 
-## Nearly invisible pixels
+## Fine-tune trimming
+
+Rarely needed, so it's a closed row under *Trimming*. Closed, it says what differs from the default.
+
+### Nearly invisible pixels
 
 | Choice | Counts as empty | For |
 | --- | --- | --- |
 | Keep (default) | only fully transparent pixels | an exact edge |
 | Trim haze | under ~2% opacity (alpha ≤ 5) | haze left by background removal |
 | Trim more | under ~10% opacity (alpha ≤ 25) | soft shadows and glow; can eat into the object's own soft edge |
+| Custom | under the opacity set on a slider, 1 to 50% | anything in between, checked in *After* |
+
+### Ignore stray spots
+
+A few forgotten pixels far from the picture keep all the space between them and it. This switch (off by default) leaves them out of the crop. A spot is stray only when it's all of these: over 4 to 6% of the picture's longer side away from everything else, under 0.1% of the main part's pixels, and no longer than 1.5% of the longer side. So a dot on an "i", a ™ beside a logo or a line of small text stays.
+
+When spots make a picture noticeably bigger, *Before* circles them and the popup offers to ignore them, also with the switch off. It works in the popup and by right-click, but not for *Trim downloaded pictures*, where the original is replaced before you can check the result.
 
 ## Padding
 

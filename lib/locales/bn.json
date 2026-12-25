@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "প্রতিটি পাশে ফাঁকা জায়গা যোগ করে, ছবির লম্বা পাশের শতাংশ হিসেবে।",
   "Before": "আগে",
   "After": "পরে",
-  "{n} px on each side": "প্রতিটি পাশে {n} px"
+  "{n} px on each side": "প্রতিটি পাশে {n} px",
+  "Fine-tune trimming": "ছাঁটাই সূক্ষ্মভাবে ঠিক করুন",
+  "Trim everything under": "এর নিচের সবকিছু ছাঁটুন",
+  "{n}% opacity": "{n}% অস্বচ্ছতা",
+  "Under {n}%": "{n}%-এর নিচে",
+  "No stray spots": "বিচ্ছিন্ন দাগ ছাড়া",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "সংখ্যা যত বেশি, তত বেশি কাটে। ফলাফলটি দেখে নিন: নরম ছায়াও কেটে যেতে পারে।",
+  "Ignore stray spots": "বিচ্ছিন্ন দাগ উপেক্ষা করুন",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "ছবি থেকে দূরের ছোট ছোট দাগ আর তার চারপাশে ফাঁকা জায়গা ধরে রাখে না। নিজে থেকে ছাঁটা ডাউনলোডে সেগুলো থেকে যায়, কারণ আগে ফলাফল দেখে নেওয়া যায় না।",
+  "Something tiny is keeping empty space here.": "খুব ছোট কিছু একটা এখানে ফাঁকা জায়গা ধরে রাখছে।",
+  "Ignore it": "উপেক্ষা করুন",
+  "Back to default": "ডিফল্টে ফিরুন"
 }

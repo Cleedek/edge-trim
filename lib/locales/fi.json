@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Lisää tyhjää tilaa joka reunalle osuutena kuvan pidemmästä sivusta.",
   "Before": "Ennen",
   "After": "Jälkeen",
-  "{n} px on each side": "{n} px joka reunalla"
+  "{n} px on each side": "{n} px joka reunalla",
+  "Fine-tune trimming": "Rajauksen hienosäätö",
+  "Trim everything under": "Poista kaikki, jonka peittävyys on alle",
+  "{n}% opacity": "{n} %",
+  "Under {n}%": "Alle {n} %",
+  "No stray spots": "Ei irtopilkkuja",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Suurempi luku poistaa enemmän. Tarkista tulos: myös pehmeä varjo voi leikkautua pois.",
+  "Ignore stray spots": "Ohita irtopilkut",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Pienet pilkut kaukana kuvasta eivät enää pidä tyhjää tilaa sen ympärillä. Automaattisesti rajatuissa latauksissa ne säilyvät, koska tulosta ei voi tarkistaa ensin.",
+  "Something tiny is keeping empty space here.": "Jokin pikkuruinen pitää tässä tyhjää tilaa.",
+  "Ignore it": "Ohita se",
+  "Back to default": "Palauta oletukset"
 }

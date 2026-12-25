@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Pievieno tukšu vietu katrā pusē kā daļu no attēla garākās malas.",
   "Before": "Pirms",
   "After": "Pēc",
-  "{n} px on each side": "{n} px katrā pusē"
+  "{n} px on each side": "{n} px katrā pusē",
+  "Fine-tune trimming": "Precīza apgriešanas iestatīšana",
+  "Trim everything under": "Apgriezt visu zem",
+  "{n}% opacity": "{n}% necaurredzamības",
+  "Under {n}%": "Zem {n}%",
+  "No stray spots": "Bez nejaušiem punktiņiem",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Lielāks skaitlis nogriež vairāk. Pārbaudi rezultātu: var tikt nogriezta arī maiga ēna.",
+  "Ignore stray spots": "Ignorēt nejaušus punktiņus",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Sīki punktiņi tālu no attēla vairs nesaglabā tukšu vietu ap to. Automātiski apgrieztās lejupielādēs tie paliek, jo rezultātu nevar vispirms pārbaudīt.",
+  "Something tiny is keeping empty space here.": "Kaut kas ļoti sīks šeit saglabā tukšu vietu.",
+  "Ignore it": "Ignorēt",
+  "Back to default": "Atjaunot noklusējumu"
 }

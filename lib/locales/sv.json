@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Lägger till tomt utrymme på varje sida, som en andel av bildens längsta sida.",
   "Before": "Före",
   "After": "Efter",
-  "{n} px on each side": "{n} px på varje sida"
+  "{n} px on each side": "{n} px på varje sida",
+  "Fine-tune trimming": "Finjustera beskärningen",
+  "Trim everything under": "Ta bort allt under",
+  "{n}% opacity": "{n} % opacitet",
+  "Under {n}%": "Under {n} %",
+  "No stray spots": "Inga lösa prickar",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Ett högre tal tar bort mer. Kontrollera resultatet: en mjuk skugga kan också skäras bort.",
+  "Ignore stray spots": "Ignorera lösa prickar",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Små prickar långt från bilden håller inte längre kvar tomt utrymme runt den. I nedladdningar som beskärs automatiskt blir de kvar, eftersom du inte kan kontrollera resultatet först.",
+  "Something tiny is keeping empty space here.": "Något pyttelitet håller kvar tomt utrymme här.",
+  "Ignore it": "Ignorera",
+  "Back to default": "Återställ till standard"
 }

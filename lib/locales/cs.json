@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Přidá prázdné místo na každé straně, jako podíl z delší strany obrázku.",
   "Before": "Před",
   "After": "Po",
-  "{n} px on each side": "{n} px na každé straně"
+  "{n} px on each side": "{n} px na každé straně",
+  "Fine-tune trimming": "Doladit ořez",
+  "Trim everything under": "Oříznout vše pod",
+  "{n}% opacity": "{n} % krytí",
+  "Under {n}%": "Pod {n} %",
+  "No stray spots": "Bez osamělých teček",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Vyšší číslo ořízne víc. Zkontroluj výsledek: může se oříznout i jemný stín.",
+  "Ignore stray spots": "Ignorovat osamělé tečky",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Drobné tečky daleko od obrázku už kolem něj nedrží prázdné místo. U automaticky ořezaných stažených obrázků zůstávají, protože výsledek nemůžeš předem zkontrolovat.",
+  "Something tiny is keeping empty space here.": "Něco maličkého tu drží prázdné místo.",
+  "Ignore it": "Ignorovat",
+  "Back to default": "Zpět na výchozí"
 }

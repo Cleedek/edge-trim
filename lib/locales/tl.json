@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Nagdaragdag ng bakanteng espasyo sa bawat gilid, bilang porsiyento ng mas mahabang gilid ng larawan.",
   "Before": "Bago",
   "After": "Pagkatapos",
-  "{n} px on each side": "{n} px sa bawat gilid"
+  "{n} px on each side": "{n} px sa bawat gilid",
+  "Fine-tune trimming": "Pinuhin ang pag-trim",
+  "Trim everything under": "I-trim ang lahat ng wala pang",
+  "{n}% opacity": "{n}% opacity",
+  "Under {n}%": "Wala pang {n}%",
+  "No stray spots": "Walang ligaw na tuldok",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Mas marami ang natatanggal kapag mas mataas ang numero. Suriin ang resulta: puwedeng maputol din ang malambot na anino.",
+  "Ignore stray spots": "Balewalain ang mga ligaw na tuldok",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Hindi na nag-iiwan ng bakanteng espasyo sa paligid ng larawan ang maliliit na tuldok na malayo rito. Nananatili ang mga ito sa mga download na awtomatikong tini-trim, dahil hindi mo muna masusuri ang resulta.",
+  "Something tiny is keeping empty space here.": "May napakaliit na nag-iiwan ng bakanteng espasyo rito.",
+  "Ignore it": "Balewalain",
+  "Back to default": "Ibalik sa default"
 }

@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Adaugă spațiu gol pe fiecare parte, ca procent din latura mai lungă a imaginii.",
   "Before": "Înainte",
   "After": "După",
-  "{n} px on each side": "{n} px pe fiecare parte"
+  "{n} px on each side": "{n} px pe fiecare parte",
+  "Fine-tune trimming": "Reglaj fin al decupării",
+  "Trim everything under": "Taie tot ce e sub",
+  "{n}% opacity": "{n}% opacitate",
+  "Under {n}%": "Sub {n}%",
+  "No stray spots": "Fără puncte rătăcite",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Un număr mai mare taie mai mult. Verifică rezultatul: se poate tăia și o umbră difuză.",
+  "Ignore stray spots": "Ignoră punctele rătăcite",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Punctele minuscule aflate departe de imagine nu mai păstrează spațiu gol în jurul ei. În descărcările decupate automat rămân, pentru că nu poți verifica întâi rezultatul.",
+  "Something tiny is keeping empty space here.": "Ceva minuscul păstrează spațiu gol aici.",
+  "Ignore it": "Ignoră",
+  "Back to default": "Revino la setările implicite"
 }

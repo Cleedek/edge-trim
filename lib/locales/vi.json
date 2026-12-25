@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Thêm khoảng trống ở mỗi cạnh, theo phần trăm cạnh dài hơn của ảnh.",
   "Before": "Trước",
   "After": "Sau",
-  "{n} px on each side": "{n} px ở mỗi cạnh"
+  "{n} px on each side": "{n} px ở mỗi cạnh",
+  "Fine-tune trimming": "Tinh chỉnh việc cắt",
+  "Trim everything under": "Cắt mọi thứ dưới",
+  "{n}% opacity": "Độ đục {n}%",
+  "Under {n}%": "Dưới {n}%",
+  "No stray spots": "Bỏ đốm lạc",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Số càng cao thì cắt càng nhiều. Hãy kiểm tra kết quả: bóng mềm cũng có thể bị cắt.",
+  "Ignore stray spots": "Bỏ qua đốm lạc",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Những đốm nhỏ ở xa hình không còn giữ lại khoảng trống quanh hình nữa. Với ảnh tải xuống được cắt tự động, các đốm vẫn được giữ vì bạn không thể kiểm tra kết quả trước.",
+  "Something tiny is keeping empty space here.": "Có thứ gì đó rất nhỏ đang giữ khoảng trống ở đây.",
+  "Ignore it": "Bỏ qua",
+  "Back to default": "Về mặc định"
 }

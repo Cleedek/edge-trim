@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "در هر طرف فضای خالی اضافه می‌کند، به‌صورت درصدی از ضلع بلندتر تصویر.",
   "Before": "قبل",
   "After": "بعد",
-  "{n} px on each side": "{n} px در هر طرف"
+  "{n} px on each side": "{n} px در هر طرف",
+  "Fine-tune trimming": "تنظیم دقیق برش",
+  "Trim everything under": "برش هر چیزی زیر",
+  "{n}% opacity": "کدری {n}٪",
+  "Under {n}%": "زیر {n}٪",
+  "No stray spots": "بدون لکه‌های پراکنده",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "عدد بزرگ‌تر بیشتر برش می‌دهد. نتیجه را بررسی کنید: ممکن است سایهٔ نرم هم بریده شود.",
+  "Ignore stray spots": "نادیده گرفتن لکه‌های پراکنده",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "لکه‌های ریز دور از تصویر دیگر فضای خالی اطراف آن را نگه نمی‌دارند. در دانلودهایی که خودکار برش می‌خورند باقی می‌مانند، چون نمی‌توانید اول نتیجه را بررسی کنید.",
+  "Something tiny is keeping empty space here.": "چیزی بسیار ریز اینجا فضای خالی نگه داشته است.",
+  "Ignore it": "نادیده بگیر",
+  "Back to default": "بازگشت به پیش‌فرض"
 }

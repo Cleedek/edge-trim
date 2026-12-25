@@ -2,7 +2,8 @@
 
 const $ = (id) => document.getElementById(id);
 const t = TrimI18n.t;
-let faint = 'exact';
+let faint = 'exact'; // a level, or a number: everything under that opacity in %
+let ignoreSpots = false;
 let padding = EdgeTrim.NO_PADDING;
 // One entry per picture: the original file stays, so a new setting can trim it again.
 const items = [];
@@ -18,8 +19,9 @@ async function init() {
   if (await chrome.tabs.getCurrent()) document.documentElement.classList.add('page');
   await TrimI18n.load();
   TrimI18n.translatePage(document.body);
-  const stored = await chrome.storage.local.get({ faint: 'exact', padding, autoTrim: false, shadowLook: null, shadowBg: 'white', shadowSaved: [] });
+  const stored = await chrome.storage.local.get({ faint: 'exact', ignoreSpots, padding, autoTrim: false, shadowLook: null, shadowBg: 'white', shadowSaved: [] });
   faint = stored.faint;
+  ignoreSpots = stored.ignoreSpots;
   padding = stored.padding;
   // Read by the background worker, which trims finished downloads.
   // It needs access to all sites, asked for when it's turned on.
@@ -42,13 +44,7 @@ async function init() {
   $('allowAccess').addEventListener('click', askAccess);
   $('accessRow').hidden = access;
 
-  document.querySelectorAll('[data-faint][role=radio]').forEach((b) => b.addEventListener('click', () => {
-    faint = b.dataset.faint;
-    chrome.storage.local.set({ faint });
-    showFaint();
-    for (const item of items) trimItem(item);
-  }));
-  showFaint();
+  setupFine();
   setupPadding();
 
   $('files').addEventListener('change', () => { addFiles($('files').files); $('files').value = ''; });
@@ -82,9 +78,60 @@ async function init() {
   setupAppearance();
 }
 
-function showFaint() {
-  document.querySelectorAll('[data-faint][role=radio]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.faint === faint)));
-  document.querySelectorAll('.hint[data-for]').forEach((h) => { h.hidden = h.dataset.for !== faint; });
+// ---------- fine-tune trimming ----------
+
+function setupFine() {
+  let limit = typeof faint === 'number' ? faint : 5; // where Custom starts
+  let sliding;
+
+  function show() {
+    const level = typeof faint === 'number' ? 'custom' : faint;
+    check($('faint'), (b) => b.dataset.faint === level);
+    document.querySelectorAll('.hint[data-for]').forEach((h) => { h.hidden = h.dataset.for !== level; });
+    $('faintCustom').hidden = level !== 'custom';
+    const slider = $('faintLimit');
+    slider.value = limit;
+    slider.style.setProperty('--fill', `${(limit - slider.min) / (slider.max - slider.min) * 100}%`);
+    $('faintOut').textContent = slider.ariaValueText = t('{n}% opacity', { n: limit });
+    $('ignoreSpots').checked = ignoreSpots;
+    // The closed row says what is on; opened, the settings themselves do.
+    const on = [{ light: t('Trim haze'), strong: t('Trim more'), custom: t('Under {n}%', { n: limit }) }[level], ignoreSpots && t('No stray spots')].filter(Boolean);
+    $('fineNow').textContent = on.join(', ');
+    $('fineReset').hidden = !on.length;
+  }
+
+  function set(change) {
+    clearTimeout(sliding);
+    ({ faint, ignoreSpots } = { faint, ignoreSpots, ...change });
+    show();
+    chrome.storage.local.set({ faint, ignoreSpots });
+    for (const item of items) trimItem(item);
+  }
+
+  $('faint').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    set({ faint: b.dataset.faint === 'custom' ? limit : b.dataset.faint });
+  }));
+  // Pictures are trimmed again once the slider rests, not at every step.
+  $('faintLimit').addEventListener('input', () => {
+    faint = limit = $('faintLimit').valueAsNumber;
+    show();
+    clearTimeout(sliding);
+    sliding = setTimeout(() => set({}), 120);
+  });
+  $('ignoreSpots').addEventListener('change', () => set({ ignoreSpots: $('ignoreSpots').checked }));
+  $('spotIgnore').addEventListener('click', () => set({ ignoreSpots: true }));
+  $('fineReset').addEventListener('click', () => {
+    limit = 5;
+    set({ faint: 'exact', ignoreSpots: false });
+    $('fine').querySelector('summary').focus(); // the button just hid itself
+  });
+  // Only once it's open can the words be measured.
+  $('fine').addEventListener('toggle', () => {
+    const el = $('faint');
+    el.classList.remove('wrap');
+    el.classList.toggle('wrap', el.scrollWidth > el.clientWidth);
+  });
+  show();
 }
 
 // ---------- padding ----------
@@ -165,12 +212,13 @@ let original = { item: null, url: null };
 function showCompare() {
   const item = shadow.on ? null : shownItem();
   $('compare').hidden = !item;
+  $('spotOffer').hidden = ignoreSpots || !item?.result.spots;
   if (original.item !== item) {
     if (original.url) URL.revokeObjectURL(original.url);
     original = { item, url: item && URL.createObjectURL(item.file) };
   }
   if (!item) return;
-  const { before, size, pad } = item.result;
+  const { before, size, pad, spots = [] } = item.result;
   const box = $('beforePic').parentElement, room = 16;
   const k = Math.min(1, (box.clientWidth - room) / Math.max(before.w, size.w), (box.clientHeight - room) / Math.max(before.h, size.h));
   for (const [id, { w, h }, url] of [['before', before, original.url], ['after', size, item.url]]) {
@@ -179,6 +227,14 @@ function showCompare() {
     pic.style.width = `${w * k}px`;
     pic.style.height = `${h * k}px`;
     $(`${id}Size`).textContent = `${w} × ${h} px`;
+  }
+  // Stray spots are circled in the original: too small to see otherwise.
+  $('beforePic').querySelectorAll('.spot').forEach((el) => el.remove());
+  for (const { x, y, w, h } of spots) {
+    const el = $('beforePic').appendChild(document.createElement('span'));
+    el.className = 'spot';
+    el.style.left = `${(x + w / 2) * k}px`;
+    el.style.top = `${(y + h / 2) * k}px`;
   }
   $('trimLine').hidden = !pad;
   $('trimLine').style.inset = `${pad * k}px`;
@@ -223,7 +279,7 @@ async function trimItem(item) {
   sizeEl.textContent = t('Trimming…');
   sizeEl.classList.remove('error');
   let result;
-  try { result = await EdgeTrim.trimBlob(item.file, faint, padding); }
+  try { result = await EdgeTrim.trimBlob(item.file, faint, padding, ignoreSpots); }
   catch (e) { result = { status: 'unsupported' }; }
   if (run !== item.run) return; // a setting changed meanwhile; the newer run wins
   revoke(item);

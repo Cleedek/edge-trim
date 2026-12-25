@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "દરેક બાજુ ખાલી જગ્યા ઉમેરે છે, ચિત્રની લાંબી બાજુના ટકા પ્રમાણે.",
   "Before": "પહેલાં",
   "After": "પછી",
-  "{n} px on each side": "દરેક બાજુ {n} px"
+  "{n} px on each side": "દરેક બાજુ {n} px",
+  "Fine-tune trimming": "ક્રૉપિંગ ઝીણવટથી ગોઠવો",
+  "Trim everything under": "આનાથી ઓછું બધું કાઢો",
+  "{n}% opacity": "{n}% અપારદર્શકતા",
+  "Under {n}%": "{n}% થી ઓછું",
+  "No stray spots": "છૂટાછવાયા ડાઘ વગર",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "મોટી સંખ્યા વધુ કાપે છે. પરિણામ તપાસો: હળવો પડછાયો પણ કપાઈ શકે છે.",
+  "Ignore stray spots": "છૂટાછવાયા ડાઘ અવગણો",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "ચિત્રથી દૂરના ઝીણા ડાઘ હવે તેની આસપાસ ખાલી જગ્યા રાખતા નથી. આપમેળે ક્રૉપ થતા ડાઉનલોડમાં તે રહે છે, કારણ કે તમે પહેલાં પરિણામ તપાસી શકતા નથી.",
+  "Something tiny is keeping empty space here.": "કંઈક ખૂબ ઝીણું અહીં ખાલી જગ્યા રોકી રહ્યું છે.",
+  "Ignore it": "અવગણો",
+  "Back to default": "ડિફૉલ્ટ પર પાછા"
 }

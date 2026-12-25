@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "מוסיף רווח ריק בכל צד, כאחוז מהצלע הארוכה של התמונה.",
   "Before": "לפני",
   "After": "אחרי",
-  "{n} px on each side": "{n} px בכל צד"
+  "{n} px on each side": "{n} px בכל צד",
+  "Fine-tune trimming": "כוונון עדין של החיתוך",
+  "Trim everything under": "לחתוך כל מה שמתחת ל-",
+  "{n}% opacity": "{n}% אטימות",
+  "Under {n}%": "מתחת ל-{n}%",
+  "No stray spots": "בלי כתמים תועים",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "מספר גבוה יותר חותך יותר. בדקו את התוצאה: גם צל רך עלול להיחתך.",
+  "Ignore stray spots": "התעלמות מכתמים תועים",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "כתמים זעירים הרחק מהתמונה כבר לא משאירים סביבה רווח ריק. בהורדות שנחתכות אוטומטית הם נשארים, כי אי אפשר לבדוק קודם את התוצאה.",
+  "Something tiny is keeping empty space here.": "משהו זעיר משאיר כאן רווח ריק.",
+  "Ignore it": "להתעלם",
+  "Back to default": "חזרה לברירת המחדל"
 }

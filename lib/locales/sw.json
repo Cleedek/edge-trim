@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Huongeza nafasi tupu kila upande, kama asilimia ya upande mrefu wa picha.",
   "Before": "Kabla",
   "After": "Baada",
-  "{n} px on each side": "{n} px kila upande"
+  "{n} px on each side": "{n} px kila upande",
+  "Fine-tune trimming": "Rekebisha upunguzaji kwa kina",
+  "Trim everything under": "Ondoa kila kitu chini ya",
+  "{n}% opacity": "Upevu wa {n}%",
+  "Under {n}%": "Chini ya {n}%",
+  "No stray spots": "Bila madoa yaliyotengana",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Nambari kubwa zaidi huondoa zaidi. Angalia matokeo: kivuli laini kinaweza kukatwa pia.",
+  "Ignore stray spots": "Puuza madoa yaliyotengana",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Madoa madogo yaliyo mbali na picha hayabakizi tena nafasi tupu kuizunguka. Katika vipakuliwa vinavyopunguzwa kiotomatiki hubaki, kwa sababu huwezi kuangalia matokeo kwanza.",
+  "Something tiny is keeping empty space here.": "Kitu kidogo sana kinabakiza nafasi tupu hapa.",
+  "Ignore it": "Puuza",
+  "Back to default": "Rudi kwenye chaguomsingi"
 }

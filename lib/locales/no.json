@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Legger til tomrom på alle sider, som en andel av bildets lengste side.",
   "Before": "Før",
   "After": "Etter",
-  "{n} px on each side": "{n} px på hver side"
+  "{n} px on each side": "{n} px på hver side",
+  "Fine-tune trimming": "Finjuster beskjæringen",
+  "Trim everything under": "Fjern alt under",
+  "{n}% opacity": "{n} % opasitet",
+  "Under {n}%": "Under {n} %",
+  "No stray spots": "Ingen løse flekker",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Et høyere tall fjerner mer. Sjekk resultatet: en myk skygge kan også bli skåret bort.",
+  "Ignore stray spots": "Ignorer løse flekker",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Små flekker langt fra bildet holder ikke lenger på tomrom rundt det. I nedlastinger som beskjæres automatisk, blir de værende, fordi du ikke kan sjekke resultatet først.",
+  "Something tiny is keeping empty space here.": "Noe bitte lite holder på tomrom her.",
+  "Ignore it": "Ignorer det",
+  "Back to default": "Tilbake til standard"
 }

@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Додаје празан простор са сваке стране, као удео дуже странице слике.",
   "Before": "Пре",
   "After": "После",
-  "{n} px on each side": "{n} px са сваке стране"
+  "{n} px on each side": "{n} px са сваке стране",
+  "Fine-tune trimming": "Фино подешавање опсецања",
+  "Trim everything under": "Опсеци све испод",
+  "{n}% opacity": "{n}% непровидности",
+  "Under {n}%": "Испод {n}%",
+  "No stray spots": "Без залуталих тачкица",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Већи број опсеца више. Провери резултат: може да се одсече и мека сенка.",
+  "Ignore stray spots": "Занемари залутале тачкице",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Ситне тачкице далеко од слике више не задржавају празан простор око ње. У аутоматски опсеченим преузимањима остају, јер резултат не можеш прво да провериш.",
+  "Something tiny is keeping empty space here.": "Нешто сићушно овде задржава празан простор.",
+  "Ignore it": "Занемари",
+  "Back to default": "Врати на подразумевано"
 }

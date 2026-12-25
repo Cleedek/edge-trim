@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "画像の長辺に対する割合で、すべての辺に余白を追加します。",
   "Before": "前",
   "After": "後",
-  "{n} px on each side": "各辺に {n} px"
+  "{n} px on each side": "各辺に {n} px",
+  "Fine-tune trimming": "トリミングの微調整",
+  "Trim everything under": "これ未満をすべて削る",
+  "{n}% opacity": "不透明度 {n}%",
+  "Under {n}%": "{n}% 未満",
+  "No stray spots": "離れた点を無視",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "数値を上げるほど多く削ります。結果を確認してください。やわらかい影まで削られることがあります。",
+  "Ignore stray spots": "離れた小さな点を無視",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "画像から遠く離れた小さな点のせいで、まわりに余白が残ることがなくなります。自動でトリミングするダウンロードでは、事前に結果を確認できないため点を残します。",
+  "Something tiny is keeping empty space here.": "とても小さな何かのせいで、ここに余白が残っています。",
+  "Ignore it": "無視する",
+  "Back to default": "初期設定に戻す"
 }

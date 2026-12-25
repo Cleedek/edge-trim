@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Добавя празно място от всяка страна, като дял от по-дългата страна на картинката.",
   "Before": "Преди",
   "After": "След",
-  "{n} px on each side": "{n} px от всяка страна"
+  "{n} px on each side": "{n} px от всяка страна",
+  "Fine-tune trimming": "Фина настройка на изрязването",
+  "Trim everything under": "Изрежи всичко под",
+  "{n}% opacity": "{n}% непрозрачност",
+  "Under {n}%": "Под {n}%",
+  "No stray spots": "Без случайни петънца",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "По-голямото число изрязва повече. Провери резултата: може да се изреже и мека сянка.",
+  "Ignore stray spots": "Пренебрегвай случайни петънца",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Малките петънца далеч от изображението вече не запазват празно място около него. При автоматично изрязаните изтегляния те остават, защото не можеш първо да провериш резултата.",
+  "Something tiny is keeping empty space here.": "Нещо съвсем малко запазва празно място тук.",
+  "Ignore it": "Пренебрегни го",
+  "Back to default": "Стандартни настройки"
 }

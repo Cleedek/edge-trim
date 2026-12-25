@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Doda prazen prostor na vsaki strani, kot delež daljše stranice slike.",
   "Before": "Prej",
   "After": "Potem",
-  "{n} px on each side": "{n} px na vsaki strani"
+  "{n} px on each side": "{n} px na vsaki strani",
+  "Fine-tune trimming": "Natančna nastavitev obrezovanja",
+  "Trim everything under": "Obreži vse pod",
+  "{n}% opacity": "{n} % prekrivnosti",
+  "Under {n}%": "Pod {n} %",
+  "No stray spots": "Brez zablodelih pikic",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Višja številka odreže več. Preveri rezultat: odreže se lahko tudi mehka senca.",
+  "Ignore stray spots": "Prezri zablodele pikice",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Drobne pikice daleč od slike ne ohranjajo več praznega prostora okoli nje. V samodejno obrezanih prenosih ostanejo, ker rezultata ne moreš prej preveriti.",
+  "Something tiny is keeping empty space here.": "Nekaj drobnega tukaj ohranja prazen prostor.",
+  "Ignore it": "Prezri",
+  "Back to default": "Nazaj na privzeto"
 }

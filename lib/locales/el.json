@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Προσθέτει κενό χώρο σε κάθε πλευρά, ως ποσοστό της μεγαλύτερης πλευράς της εικόνας.",
   "Before": "Πριν",
   "After": "Μετά",
-  "{n} px on each side": "{n} px σε κάθε πλευρά"
+  "{n} px on each side": "{n} px σε κάθε πλευρά",
+  "Fine-tune trimming": "Λεπτή ρύθμιση περικοπής",
+  "Trim everything under": "Κόψε ό,τι είναι κάτω από",
+  "{n}% opacity": "{n}% αδιαφάνεια",
+  "Under {n}%": "Κάτω από {n}%",
+  "No stray spots": "Χωρίς σκόρπιες κουκκίδες",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Μεγαλύτερος αριθμός κόβει περισσότερα. Έλεγξε το αποτέλεσμα: μπορεί να κοπεί και μια απαλή σκιά.",
+  "Ignore stray spots": "Αγνόηση σκόρπιων κουκκίδων",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Οι μικροσκοπικές κουκκίδες μακριά από την εικόνα δεν κρατούν πια κενό χώρο γύρω της. Στις λήψεις που περικόπτονται αυτόματα παραμένουν, γιατί δεν μπορείς να ελέγξεις πρώτα το αποτέλεσμα.",
+  "Something tiny is keeping empty space here.": "Κάτι μικροσκοπικό κρατά κενό χώρο εδώ.",
+  "Ignore it": "Αγνόηση",
+  "Back to default": "Επαναφορά προεπιλογών"
 }

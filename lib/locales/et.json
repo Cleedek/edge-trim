@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Lisab igale küljele tühja ruumi, osana pildi pikemast küljest.",
   "Before": "Enne",
   "After": "Pärast",
-  "{n} px on each side": "{n} px igal küljel"
+  "{n} px on each side": "{n} px igal küljel",
+  "Fine-tune trimming": "Kärpimise peenhäälestus",
+  "Trim everything under": "Kärbi kõik, mis on alla",
+  "{n}% opacity": "{n}% läbipaistmatust",
+  "Under {n}%": "Alla {n}%",
+  "No stray spots": "Üksikute täppideta",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Suurem arv lõikab rohkem. Kontrolli tulemust: ära võib minna ka pehme vari.",
+  "Ignore stray spots": "Eira üksikuid täppe",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Pildist kaugel olevad pisikesed täpid ei hoia enam selle ümber tühja ruumi. Automaatselt kärbitud allalaadimistes jäävad need alles, sest tulemust ei saa enne kontrollida.",
+  "Something tiny is keeping empty space here.": "Midagi pisikest hoiab siin tühja ruumi.",
+  "Ignore it": "Eira seda",
+  "Back to default": "Taasta vaikeseaded"
 }

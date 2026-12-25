@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "प्रत्येक बाजूला रिकामी जागा जोडते, चित्राच्या लांब बाजूच्या टक्केवारीनुसार.",
   "Before": "आधी",
   "After": "नंतर",
-  "{n} px on each side": "प्रत्येक बाजूला {n} px"
+  "{n} px on each side": "प्रत्येक बाजूला {n} px",
+  "Fine-tune trimming": "क्रॉपिंग बारकाईने जुळवा",
+  "Trim everything under": "यापेक्षा कमी सर्व काढा",
+  "{n}% opacity": "{n}% अपारदर्शकता",
+  "Under {n}%": "{n}% पेक्षा कमी",
+  "No stray spots": "विखुरलेले ठिपके नाहीत",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "मोठी संख्या जास्त कापते. परिणाम तपासा: मऊ सावलीही कापली जाऊ शकते.",
+  "Ignore stray spots": "विखुरलेले ठिपके दुर्लक्षित करा",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "चित्रापासून दूरचे छोटे ठिपके आता त्याभोवती रिकामी जागा ठेवत नाहीत. आपोआप क्रॉप होणाऱ्या डाउनलोडमध्ये ते राहतात, कारण आधी परिणाम तपासता येत नाही.",
+  "Something tiny is keeping empty space here.": "काहीतरी अगदी छोटे इथे रिकामी जागा धरून आहे.",
+  "Ignore it": "दुर्लक्ष करा",
+  "Back to default": "डीफॉल्टवर परत"
 }

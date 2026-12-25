@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "በሁሉም ጎኖች ባዶ ቦታ ይጨምራል፣ መጠኑ ከምስሉ ረዥም ጎን በመቶኛ ይሰላል።",
   "Before": "በፊት",
   "After": "በኋላ",
-  "{n} px on each side": "በእያንዳንዱ ጎን {n} px"
+  "{n} px on each side": "በእያንዳንዱ ጎን {n} px",
+  "Fine-tune trimming": "መከርከምን በጥራት ያስተካክሉ",
+  "Trim everything under": "ከዚህ በታች ያለውን ሁሉ ቁረጥ",
+  "{n}% opacity": "{n}% ድፍንነት",
+  "Under {n}%": "ከ{n}% በታች",
+  "No stray spots": "ያለ ባዘኑ ነጥቦች",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "ከፍ ያለ ቁጥር የበለጠ ይቆርጣል። ውጤቱን ይፈትሹ፦ ለስላሳ ጥላም ሊቆረጥ ይችላል።",
+  "Ignore stray spots": "የባዘኑ ነጥቦችን ችላ በል",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "ከምስሉ ርቀው ያሉ ጥቃቅን ነጥቦች በዙሪያው ባዶ ቦታ እንዲቀር አያደርጉም። በራስ-ሰር በሚከረከሙ ውርዶች ውስጥ ግን ይቀራሉ፣ ምክንያቱም ውጤቱን አስቀድመው ማየት አይችሉም።",
+  "Something tiny is keeping empty space here.": "አንድ በጣም ትንሽ ነገር እዚህ ባዶ ቦታ እንዲቀር እያደረገ ነው።",
+  "Ignore it": "ችላ በል",
+  "Back to default": "ወደ ነባሪ መልስ"
 }

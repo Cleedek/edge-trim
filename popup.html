@@ -344,19 +344,8 @@
   <section id="trimSection">
     <h2>Trimming</h2>
     <div class="settings">
-      <div class="setting first">
-        <span class="setting-label">Nearly invisible pixels</span>
-        <div class="segmented faint" role="radiogroup" aria-label="Nearly invisible pixels">
-          <button data-faint="exact" role="radio">Keep</button>
-          <button data-faint="light" role="radio">Trim haze</button>
-          <button data-faint="strong" role="radio">Trim more</button>
-        </div>
-        <p class="hint" data-for="exact">Cuts right after the last pixel that isn’t fully transparent.</p>
-        <p class="hint" data-for="light" hidden>Also cuts away haze that’s almost invisible (under 2% opacity), often left behind by background removal.</p>
-        <p class="hint" data-for="strong" hidden>Also cuts away soft shadows and glow under 10% opacity. Check the result: the edge of the object itself can get cut too.</p>
-      </div>
       <!-- Preset numbers depend on the unit (popup.js setupPadding). -->
-      <div class="setting">
+      <div class="setting first">
         <div class="setting-head">
           <span id="padLabel" class="setting-label">Padding</span>
           <div id="padUnit" class="segmented pick pad-unit" role="radiogroup" aria-labelledby="padLabel">
@@ -390,9 +379,45 @@
             <button id="compareNext" class="stage-arrow" title="Next picture" aria-label="Next picture"></button>
           </div>
         </div>
+        <div id="spotOffer" class="tip spot-offer" role="note" hidden>
+          <span class="tip-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 3v6.5M8 12.6v.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <p>Something tiny is keeping empty space here.</p>
+          <button id="spotIgnore">Ignore it</button>
+        </div>
         <p class="hint" data-unit-hint="px">Adds the same empty space on every side.</p>
         <p class="hint" data-unit-hint="percent" hidden>Adds empty space on every side, as a share of the picture’s longer side.</p>
       </div>
+      <!-- Rarely needed, so closed; the row says what is on (popup.js setupFine). -->
+      <details id="fine" class="setting adjust fine">
+        <summary><span>Fine-tune trimming</span><span id="fineNow" class="fine-now"></span></summary>
+        <div class="adjust-body">
+          <div class="fine-group">
+            <span id="faintLabel" class="setting-label">Nearly invisible pixels</span>
+            <div id="faint" class="segmented pick faint" role="radiogroup" aria-labelledby="faintLabel">
+              <button data-faint="exact" role="radio">Keep</button>
+              <button data-faint="light" role="radio">Trim haze</button>
+              <button data-faint="strong" role="radio">Trim more</button>
+              <button data-faint="custom" role="radio">Custom</button>
+            </div>
+            <div id="faintCustom" class="slider" hidden>
+              <label for="faintLimit" class="setting-label">Trim everything under</label><output id="faintOut" for="faintLimit"></output>
+              <input id="faintLimit" type="range" min="1" max="50">
+            </div>
+            <p class="hint" data-for="exact">Cuts right after the last pixel that isn’t fully transparent.</p>
+            <p class="hint" data-for="light" hidden>Also cuts away haze that’s almost invisible (under 2% opacity), often left behind by background removal.</p>
+            <p class="hint" data-for="strong" hidden>Also cuts away soft shadows and glow under 10% opacity. Check the result: the edge of the object itself can get cut too.</p>
+            <p class="hint" data-for="custom" hidden>A higher number cuts more. Check the result: a soft shadow can get cut too.</p>
+          </div>
+          <div class="fine-group">
+            <div class="setting-head">
+              <label for="ignoreSpots" class="setting-label">Ignore stray spots</label>
+              <label class="toggle"><input id="ignoreSpots" type="checkbox" role="switch"><span></span></label>
+            </div>
+            <p class="hint">Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.</p>
+          </div>
+          <button id="fineReset" class="link fine-reset">Back to default</button>
+        </div>
+      </details>
       <div class="setting">
         <div class="setting-head">
           <label for="autoTrim" class="setting-label">Trim downloaded pictures</label>

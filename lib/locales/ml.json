@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "എല്ലാ വശത്തും ഒഴിഞ്ഞ ഇടം ചേർക്കുന്നു, ചിത്രത്തിന്റെ നീളം കൂടിയ വശത്തിന്റെ ശതമാനമായി.",
   "Before": "മുമ്പ്",
   "After": "ശേഷം",
-  "{n} px on each side": "ഓരോ വശത്തും {n} px"
+  "{n} px on each side": "ഓരോ വശത്തും {n} px",
+  "Fine-tune trimming": "ക്രോപ്പിംഗ് സൂക്ഷ്മമായി ക്രമീകരിക്കുക",
+  "Trim everything under": "ഇതിൽ താഴെയുള്ളതെല്ലാം നീക്കുക",
+  "{n}% opacity": "{n}% അതാര്യത",
+  "Under {n}%": "{n}%-ൽ താഴെ",
+  "No stray spots": "ഒറ്റപ്പെട്ട പൊട്ടുകളില്ല",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "ഉയർന്ന സംഖ്യ കൂടുതൽ മുറിച്ചുനീക്കുന്നു. ഫലം പരിശോധിക്കുക: മൃദുവായ നിഴലും മുറിഞ്ഞേക്കാം.",
+  "Ignore stray spots": "ഒറ്റപ്പെട്ട പൊട്ടുകൾ അവഗണിക്കുക",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "ചിത്രത്തിൽ നിന്ന് അകലെയുള്ള ചെറിയ പൊട്ടുകൾ ഇനി അതിനു ചുറ്റും ഒഴിഞ്ഞ ഇടം നിലനിർത്തില്ല. സ്വയം ക്രോപ്പ് ചെയ്യുന്ന ഡൗൺലോഡുകളിൽ അവ നിലനിൽക്കും, കാരണം ഫലം ആദ്യം പരിശോധിക്കാൻ കഴിയില്ല.",
+  "Something tiny is keeping empty space here.": "വളരെ ചെറിയ എന്തോ ഒന്ന് ഇവിടെ ഒഴിഞ്ഞ ഇടം നിലനിർത്തുന്നു.",
+  "Ignore it": "അവഗണിക്കുക",
+  "Back to default": "ഡിഫോൾട്ടിലേക്ക് മടങ്ങുക"
 }

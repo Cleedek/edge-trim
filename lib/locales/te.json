@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "ప్రతి వైపు ఖాళీ స్థలాన్ని జోడిస్తుంది, చిత్రం పొడవైన వైపులో శాతంగా.",
   "Before": "ముందు",
   "After": "తర్వాత",
-  "{n} px on each side": "ప్రతి వైపు {n} px"
+  "{n} px on each side": "ప్రతి వైపు {n} px",
+  "Fine-tune trimming": "క్రాపింగ్‌ను సూక్ష్మంగా సర్దండి",
+  "Trim everything under": "దీని కంటే తక్కువ ఉన్నవన్నీ తీసేయండి",
+  "{n}% opacity": "{n}% అపారదర్శకత",
+  "Under {n}%": "{n}% కంటే తక్కువ",
+  "No stray spots": "విడి మచ్చలు లేకుండా",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "పెద్ద సంఖ్య ఎక్కువ కత్తిరిస్తుంది. ఫలితాన్ని చెక్ చేయండి: మృదువైన నీడ కూడా తెగిపోవచ్చు.",
+  "Ignore stray spots": "విడి మచ్చలను పట్టించుకోవద్దు",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "చిత్రానికి దూరంగా ఉన్న చిన్న మచ్చలు ఇకపై దాని చుట్టూ ఖాళీ స్థలాన్ని ఉంచవు. ఆటోమేటిక్‌గా క్రాప్ అయ్యే డౌన్‌లోడ్‌లలో అవి అలాగే ఉంటాయి, ఎందుకంటే ఫలితాన్ని ముందుగా చెక్ చేయలేరు.",
+  "Something tiny is keeping empty space here.": "చాలా చిన్నది ఏదో ఇక్కడ ఖాళీ స్థలాన్ని ఉంచుతోంది.",
+  "Ignore it": "వదిలేయండి",
+  "Back to default": "డిఫాల్ట్‌కు తిరిగి వెళ్లండి"
 }
