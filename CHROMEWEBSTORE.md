@@ -25,7 +25,7 @@ Everything the Chrome Developer Dashboard asks for, ready to copy. The English t
 6. **Privacy practices:** jen zdůvodnění `storage` (přibyl okraj a osamělé tečky, text v tabulce Permissions Justification).
 7. Beze změny: dlaždice, kategorie, ostatní pole v Privacy practices, promo videa (na konci pořád říkají "42 languages").
 
-**Stav 26. 12.:** v konceptu je balíček 1.1.0, popisy a snímky ve všech 51 jazycích a zdůvodnění `storage`, všechno porovnané se soubory po přenačtení. Zásady na webu jsou živé (EN i CS). Chybí jen Submit for review (Filipovo kliknutí).
+**Stav 26. 12.:** v konceptu je balíček 1.1.0, popisy a snímky ve všech 51 jazycích a zdůvodnění `storage`, všechno porovnané se soubory po přenačtení. Zásady na webu jsou živé (EN i CS). Filip 1.1.0 odeslal ke kontrole 26. 12. (Dashboard: "Status: Pending review"). Dokud kontrola neskončí, na koncept nesahat.
 
 ## Verze 1.0.7 (příprava 2026-12-24, nevydaná, nahrazuje ji 1.1.0): nová ikona
 
@@ -514,7 +514,7 @@ V=$(node -p "require('./manifest.json').version") && O=dist/chrome-web-store && 
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.1.0 | 2026-12-26 | Fine-tune trimming (a custom opacity limit, ignore stray spots) and padding with a Before and After preview, first What's new card, the new icon of 1.0.7. Descriptions and screenshots in 51 languages. | In the Dashboard draft since 2026-12-26 (edge-trim-1.1.0.zip), not submitted yet, planned for 2026-12-27 |
+| 1.1.0 | 2026-12-26 | Fine-tune trimming (a custom opacity limit, ignore stray spots) and padding with a Before and After preview, first What's new card, the new icon of 1.0.7. Descriptions and screenshots in 51 languages. | In the Dashboard draft since 2026-12-26 (edge-trim-1.1.0.zip), submitted for review 2026-12-26 |
 | 1.0.7 | 2026-12-24 | New icon: a violet gradient instead of one flat colour, the same as in the other extensions. | Packaged 2026-12-24 (edge-trim-1.0.7.zip), never submitted, replaced by 1.1.0 |
 | 1.0.6 | 2026-12-22 | Interface in 51 languages, the same as Subtitle Overlay's (new: Amharic, Gujarati, Kannada, Malayalam, Marathi, Mongolian, Swahili, Tamil, Telugu), "Add shadow" button under the results, store name, description and new screenshots in 51 languages. | Packaged 2026-12-22 (edge-trim-1.0.6.zip), package, descriptions and screenshots in all 51 languages put into the Dashboard draft 2026-12-22 by Claude and checked after a reload (descriptions by exact text, all 51 × 5 screenshots by picture and order). Not submitted yet |
 | 1.0.5 | 2026-12-17 | Links to cleedek.com carry a fixed source label (utm_source), new screenshots in 43 languages showing the current popup. | Packaged 2026-12-17 (edge-trim-1.0.5.zip) |
