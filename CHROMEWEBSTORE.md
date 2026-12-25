@@ -4,30 +4,30 @@
 
 Everything the Chrome Developer Dashboard asks for, ready to copy. The English texts below go straight into the form; the steps in Czech are for you.
 
-## Verze 1.1.1 (příprava 2026-12-26, vydání v neděli 27. 12.): okraj po oříznutí a doladění ořezu
+## Verze 1.1.0 (příprava 2026-12-26, vydání v neděli 27. 12.): okraj po oříznutí a doladění ořezu
 
-**V obchodě je 1.0.6** (ověřeno 25. 12.). Koncepty 1.0.7 (nová ikona) a 1.1.0 (bez doladění ořezu) do kontroly nešly, jejich změny vycházejí až tady. Číslo je 1.1.1, protože 1.1.0 už bylo nahrané v Dashboardu.
+**V obchodě je 1.0.6** (ověřeno 25. 12.). Koncept 1.0.7 (nová ikona) do kontroly nešel, jeho změna vychází až tady. Číslo 1.1.0 je v Dashboardu použité dvakrát: první balíček byl bez doladění ořezu, nahradil ho 1.1.1 a ten znovu 1.1.0. Obchod přijal i nižší číslo, než jaké bylo v konceptu (ověřeno 26. 12.).
 
 **Co je nového proti obchodní 1.0.6:**
 - Okraj ("Padding"): po oříznutí přidá na každou stranu stejně velké prázdné místo, v px nebo v % delší strany. Platí v popupu, přes pravé tlačítko i pro ořezané stažené obrázky.
 - Náhled "Před" a "Po" ve stejném měřítku.
 - "Doladit ořez": volba pro téměř neviditelné pixely je teď v zavřeném řádku, přibyla vlastní hranice (posuvník 1 až 50 % krytí) a přepínač "Ignorovat osamělé tečky" (ve výchozím stavu vypnutý, u automaticky ořezaných stažených obrázků neplatí).
 - Nová ikona s fialovým přechodem (z 1.0.7).
-- Karta "What's new" se po aktualizaci ukáže poprvé, se třemi body (`lib/whats-new.js`, položka 1.1 platí i pro 1.1.1).
+- Karta "What's new" se po aktualizaci ukáže poprvé, se třemi body (`lib/whats-new.js`).
 - Nejsou v ní větve `remove-background` a `found-us`.
 
 **Co je potřeba v Dashboardu:**
-1. **Package** → **Upload new package**: `dist/edge-trim-1.1.1.zip`. Oprávnění se nemění.
+1. **Package** → **Upload new package**: `dist/edge-trim-1.1.0.zip`. Oprávnění se nemění.
 2. **Popisy ve všech 51 jazycích:** řádek ★ a oddíl o okraji, dva nové body v CLEAN EDGES (EN a CS níže, ostatní `store/descriptions/<kód>.txt`; `store/dashboard/descriptions4.py`).
-3. **Snímky ve všech 51 jazycích** ze `store/images/<kód>` (`store/dashboard/screens4.py`): snímek 5 je nový (okraj), na snímcích 2 a 4 je nová ikona. Nakreslené jsou z 1.1.0; v 1.1.1 se liší jen mezery o pár pixelů. Před dalším kreslením oprav ve `store/src/shots.html` výřez snímku 5 (`pad: -2`), nový popup by nahoře o kousek uřízl.
+3. **Snímky ve všech 51 jazycích** ze `store/images/<kód>` (`store/dashboard/screens4.py`): snímek 5 je nový (okraj), na snímcích 2 a 4 je nová ikona. Nakreslené jsou před přidáním doladění ořezu; teď se liší jen mezery o pár pixelů. Před dalším kreslením oprav ve `store/src/shots.html` výřez snímku 5 (`pad: -2`), nový popup by nahoře o kousek uřízl.
 4. Všechno v jednom konceptu (jinak hrozí "Mismatching metadata"). **Save draft**, pak **Submit for review** (tvoje kliknutí).
 5. Zásady na webu: do seznamu nastavení patří okraj a osamělé tečky, živé dřív, než se odešle ke kontrole.
 6. **Privacy practices:** jen zdůvodnění `storage` (přibyl okraj a osamělé tečky, text v tabulce Permissions Justification).
 7. Beze změny: dlaždice, kategorie, ostatní pole v Privacy practices, promo videa (na konci pořád říkají "42 languages").
 
-**Stav 26. 12.:** v konceptu je balíček 1.1.1, popisy a snímky ve všech 51 jazycích a zdůvodnění `storage`, všechno porovnané se soubory po přenačtení. Chybí zásady na webu (připravené ve větvi `edge-trim-privacy-1.1.1` v cleedek-portfolio, čekají na souhlas) a potom Submit for review (Filipovo kliknutí).
+**Stav 26. 12.:** v konceptu je balíček 1.1.0, popisy a snímky ve všech 51 jazycích a zdůvodnění `storage`, všechno porovnané se soubory po přenačtení. Zásady na webu jsou živé (EN i CS). Chybí jen Submit for review (Filipovo kliknutí).
 
-## Verze 1.0.7 (příprava 2026-12-24, nevydaná, nahrazuje ji 1.1.1): nová ikona
+## Verze 1.0.7 (příprava 2026-12-24, nevydaná, nahrazuje ji 1.1.0): nová ikona
 
 **V obchodě je 1.0.6** (ověřeno 24. 12. v Dashboardu).
 
@@ -374,7 +374,7 @@ S 💜 ve Vietnamu vytváří Cleedek.
 | Screenshot 2: right-click menu on a shop's picture | 1280×800 | ✅ In the store since 1.0.0 | `store/images/en/screenshot-2.png` |
 | Screenshot 3: the drop shadow | 1280×800 | ✅ Re-rendered 2026-11-08: the old "Add shadow" toggle is gone from the Shadow section | `store/images/en/screenshot-3.png` |
 | Screenshot 4: trimming downloads | 1280×800 | ✅ In the store since 1.0.0 | `store/images/en/screenshot-4.png` |
-| Screenshot 5: padding, and the promises | 1280×800 | ✅ New in 1.1.1, not in the store yet. The earlier one (invisible leftovers) can still be drawn with `node store/render.mjs en 6` | `store/images/en/screenshot-5.png` |
+| Screenshot 5: padding, and the promises | 1280×800 | ✅ New in 1.1.0, not in the store yet. The earlier one (invisible leftovers) can still be drawn with `node store/render.mjs en 6` | `store/images/en/screenshot-5.png` |
 | Small Promo Tile | 440×280 | ✅ Chosen (concept 2, "Snaps to the edge.") | `store/images/en/promo-tile.png` |
 | Marquee Promo Tile | 1400×560 | ✅ Chosen (concept 2, "Snaps to the edge.") | `store/images/en/promo-marquee.png` |
 | Promo video (YouTube link) | 1920×1080, 40 s | Re-rendered 2026-11-09: shot 8 shows the Trim / Add shadow switch at the top of the popup, and the shots with text to read are longer (33.5 s → 40 s). Needs uploading to YouTube and the new link in the listing (the store still has the 1.0.0 video) | `store/video/out/edge-trim-promo-en-1080p.mp4` |
@@ -514,9 +514,8 @@ V=$(node -p "require('./manifest.json').version") && O=dist/chrome-web-store && 
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.1.1 | 2026-12-26 | Fine-tune trimming (a custom opacity limit, ignore stray spots) and padding with a Before and After preview, first What's new card, the new icon of 1.0.7. Descriptions and screenshots in 51 languages. | In the Dashboard draft since 2026-12-26 (edge-trim-1.1.1.zip, built from d709a6c), not submitted yet, planned for 2026-12-27 |
-| 1.1.0 | 2026-12-25 | Padding: empty space added back around the trimmed picture (px or %), with a Before and After preview. | Uploaded to the draft 2026-12-26, never submitted, replaced by 1.1.1 |
-| 1.0.7 | 2026-12-24 | New icon: a violet gradient instead of one flat colour, the same as in the other extensions. | Packaged 2026-12-24 (edge-trim-1.0.7.zip), never submitted, replaced by 1.1.1 |
+| 1.1.0 | 2026-12-26 | Fine-tune trimming (a custom opacity limit, ignore stray spots) and padding with a Before and After preview, first What's new card, the new icon of 1.0.7. Descriptions and screenshots in 51 languages. | In the Dashboard draft since 2026-12-26 (edge-trim-1.1.0.zip), not submitted yet, planned for 2026-12-27 |
+| 1.0.7 | 2026-12-24 | New icon: a violet gradient instead of one flat colour, the same as in the other extensions. | Packaged 2026-12-24 (edge-trim-1.0.7.zip), never submitted, replaced by 1.1.0 |
 | 1.0.6 | 2026-12-22 | Interface in 51 languages, the same as Subtitle Overlay's (new: Amharic, Gujarati, Kannada, Malayalam, Marathi, Mongolian, Swahili, Tamil, Telugu), "Add shadow" button under the results, store name, description and new screenshots in 51 languages. | Packaged 2026-12-22 (edge-trim-1.0.6.zip), package, descriptions and screenshots in all 51 languages put into the Dashboard draft 2026-12-22 by Claude and checked after a reload (descriptions by exact text, all 51 × 5 screenshots by picture and order). Not submitted yet |
 | 1.0.5 | 2026-12-17 | Links to cleedek.com carry a fixed source label (utm_source), new screenshots in 43 languages showing the current popup. | Packaged 2026-12-17 (edge-trim-1.0.5.zip) |
 | 1.0.4 | 2026-12-08 | Welcome guide after install (also from "Guide" in the popup), access to all sites optional with `activeTab`, "Open in a tab" as an icon in the popup header, one-time tips in the popup. | Published (the public store page showed 1.0.4 on 2026-12-17) |
