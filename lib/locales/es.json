@@ -161,6 +161,7 @@
   "What's new in version {version}": "Novedades de la versión {version}",
   "Padding: adds the same empty space back on every side, in pixels or percent": "Margen: vuelve a añadir el mismo espacio vacío en cada lado, en píxeles o en porcentaje",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Antes\" y \"Después\" muestran la imagen a la misma escala, para que veas qué ha cambiado",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "Ignorar motas sueltas: las motas diminutas lejos de la imagen ya no conservan espacio vacío a su alrededor",
   "Close": "Cerrar",
   "Try again": "Reintentar",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Recibo tu mensaje por correo, solo para responder y corregir problemas. No se envía nada hasta que pulses Enviar.",

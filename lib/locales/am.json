@@ -161,6 +161,7 @@
   "What's new in version {version}": "በስሪት {version} ምን አዲስ ነገር አለ",
   "Padding: adds the same empty space back on every side, in pixels or percent": "ክፍት ቦታ፦ በሁሉም ጎኖች እኩል ባዶ ቦታ መልሶ ይጨምራል፣ በፒክስል ወይም በመቶኛ",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"በፊት\" እና \"በኋላ\" ምስሉን በተመሳሳይ ልኬት ያሳያሉ፣ ስለዚህ ምን እንደተለወጠ ያያሉ",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "የባዘኑ ነጥቦችን ችላ በል፦ ከምስሉ ርቀው ያሉ ጥቃቅን ነጥቦች በዙሪያው ባዶ ቦታ እንዲቀር አያደርጉም",
   "Close": "ዝጋ",
   "Try again": "እንደገና ይሞክሩ",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "መልዕክትዎ በኢሜይል ይደርሰኛል፤ የምጠቀምበት ለመመለስ እና ችግሮችን ለማስተካከል ብቻ ነው። \"ላክ\"ን እስኪጫኑ ድረስ ምንም አይላክም።",

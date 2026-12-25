@@ -161,6 +161,7 @@
   "What's new in version {version}": "Novosti v različici {version}",
   "Padding: adds the same empty space back on every side, in pixels or percent": "Rob: na vsaki strani znova doda enako praznega prostora, v slikovnih pikah ali odstotkih",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Prej\" in \"Potem\" pokažeta sliko v istem merilu, da vidiš, kaj se je spremenilo",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "Prezri zablodele pikice: drobne pikice daleč od slike ne ohranjajo več praznega prostora okoli nje",
   "Close": "Zapri",
   "Try again": "Poskusi znova",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Tvoje sporočilo dobim po e-pošti, samo zato, da odgovorim in popravim težave. Nič se ne pošlje, dokler ne pritisneš Pošlji.",

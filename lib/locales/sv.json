@@ -161,6 +161,7 @@
   "What's new in version {version}": "Nyheter i version {version}",
   "Padding: adds the same empty space back on every side, in pixels or percent": "Marginal: lägger tillbaka lika mycket tomt utrymme på varje sida, i pixlar eller procent",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Före\" och \"Efter\" visar bilden i samma skala, så att du ser vad som ändrats",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "Ignorera lösa prickar: små prickar långt från bilden håller inte längre kvar tomt utrymme runt den",
   "Close": "Stäng",
   "Try again": "Försök igen",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Jag får ditt meddelande via e-post, bara för att svara och åtgärda problem. Inget skickas förrän du trycker på Skicka.",

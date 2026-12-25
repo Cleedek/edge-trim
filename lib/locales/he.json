@@ -161,6 +161,7 @@
   "What's new in version {version}": "מה חדש בגרסה {version}",
   "Padding: adds the same empty space back on every side, in pixels or percent": "שוליים: מוסיף בחזרה אותו רווח ריק בכל צד, בפיקסלים או באחוזים",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"לפני\" ו-\"אחרי\" מציגים את התמונה באותו קנה מידה, כך שרואים מה השתנה",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "התעלמות מכתמים תועים: כתמים זעירים הרחק מהתמונה כבר לא משאירים סביבה רווח ריק",
   "Close": "סגירה",
   "Try again": "ניסיון חוזר",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "ההודעה שלכם מגיעה אליי באימייל, רק כדי לענות ולתקן בעיות. שום דבר לא נשלח עד שתלחצו על שליחה.",

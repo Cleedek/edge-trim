@@ -161,6 +161,7 @@
   "What's new in version {version}": "Kas naujo versijoje {version}",
   "Padding: adds the same empty space back on every side, in pixels or percent": "Paraštė: vėl prideda vienodai tuščios vietos kiekvienoje pusėje, pikseliais arba procentais",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Prieš\" ir \"Po\" rodo paveikslėlį tuo pačiu masteliu, tad matai, kas pasikeitė",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "Nepaisyti pavienių dėmelių: mažytės dėmelės toli nuo paveikslėlio nebelaiko aplink jį tuščios vietos",
   "Close": "Uždaryti",
   "Try again": "Bandyti dar kartą",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Tavo žinutę gaunu el. paštu, tik tam, kad atsakyčiau ir ištaisyčiau problemas. Niekas neišsiunčiama, kol nepaspaudi Siųsti.",

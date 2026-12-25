@@ -161,6 +161,7 @@
   "What's new in version {version}": "Що нового у версії {version}",
   "Padding: adds the same empty space back on every side, in pixels or percent": "Відступ: знову додає однакове порожнє місце з кожного боку, у пікселях або відсотках",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"До\" і \"Після\" показують зображення в однаковому масштабі, тож видно, що змінилося",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "Не зважати на випадкові цятки: крихітні цятки далеко від зображення більше не утримують навколо нього порожнє місце",
   "Close": "Закрити",
   "Try again": "Спробувати ще раз",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Я отримую твоє повідомлення на e-mail лише для відповіді та виправлення проблем. Нічого не надсилається, доки ти не натиснеш \"Надіслати\".",

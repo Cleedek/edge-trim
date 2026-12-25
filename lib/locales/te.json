@@ -161,6 +161,7 @@
   "What's new in version {version}": "వెర్షన్ {version}‌లో కొత్తగా ఏముంది",
   "Padding: adds the same empty space back on every side, in pixels or percent": "ప్యాడింగ్: ప్రతి వైపు ఒకే పరిమాణంలో ఖాళీ స్థలాన్ని తిరిగి జోడిస్తుంది, పిక్సెల్స్ లేదా శాతంలో",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"ముందు\" మరియు \"తర్వాత\" చిత్రాన్ని ఒకే స్కేల్‌లో చూపిస్తాయి, కాబట్టి ఏమి మారిందో కనిపిస్తుంది",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "విడి మచ్చలను పట్టించుకోవద్దు: చిత్రానికి దూరంగా ఉన్న చిన్న మచ్చలు ఇకపై దాని చుట్టూ ఖాళీ స్థలాన్ని ఉంచవు",
   "Close": "మూసివేయండి",
   "Try again": "మళ్లీ ప్రయత్నించండి",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "మీ మెసేజ్ నాకు ఈమెయిల్ ద్వారా వస్తుంది, జవాబు ఇవ్వడానికి, సమస్యలను పరిష్కరించడానికి మాత్రమే వాడతాను. మీరు \"పంపండి\" నొక్కే వరకు ఏమీ పంపబడదు.",

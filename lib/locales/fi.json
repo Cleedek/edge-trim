@@ -161,6 +161,7 @@
   "What's new in version {version}": "Uutta versiossa {version}",
   "Padding: adds the same empty space back on every side, in pixels or percent": "Reunus: lisää takaisin saman verran tyhjää tilaa joka reunalle, pikseleinä tai prosentteina",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Ennen\" ja \"Jälkeen\" näyttävät kuvan samassa mittakaavassa, joten näet, mikä muuttui",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "Ohita irtopilkut: pienet pilkut kaukana kuvasta eivät enää pidä tyhjää tilaa sen ympärillä",
   "Close": "Sulje",
   "Try again": "Yritä uudelleen",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Saan viestisi sähköpostitse vain vastatakseni ja korjatakseni ongelmia. Mitään ei lähetetä, ennen kuin painat Lähetä.",

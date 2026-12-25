@@ -161,6 +161,7 @@
   "What's new in version {version}": "Čo je nové vo verzii {version}",
   "Padding: adds the same empty space back on every side, in pixels or percent": "Okraj: pridá späť rovnako veľké prázdne miesto na každej strane, v pixeloch alebo percentách",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Pred\" a \"Po\" ukážu obrázok v rovnakej mierke, takže vidíš, čo sa zmenilo",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "Ignorovať osamelé bodky: drobné bodky ďaleko od obrázka už okolo neho nedržia prázdne miesto",
   "Close": "Zavrieť",
   "Try again": "Skúsiť znova",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Správu dostanem e-mailom, len aby som ti mohol odpovedať a opraviť problém. Kým nestlačíš Odoslať, nič sa neposiela.",

@@ -161,6 +161,7 @@
   "What's new in version {version}": "Noutăți în versiunea {version}",
   "Padding: adds the same empty space back on every side, in pixels or percent": "Margine: adaugă la loc același spațiu gol pe fiecare parte, în pixeli sau procente",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Înainte\" și \"După\" arată imaginea la aceeași scară, ca să vezi ce s-a schimbat",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "Ignoră punctele rătăcite: punctele minuscule aflate departe de imagine nu mai păstrează spațiu gol în jurul ei",
   "Close": "Închide",
   "Try again": "Încearcă din nou",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Primesc mesajul tău pe e-mail, doar ca să răspund și să repar problemele. Nu se trimite nimic până nu apeși Trimite.",

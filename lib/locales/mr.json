@@ -161,6 +161,7 @@
   "What's new in version {version}": "आवृत्ती {version} मध्ये नवीन काय आहे",
   "Padding: adds the same empty space back on every side, in pixels or percent": "पॅडिंग: प्रत्येक बाजूला सारखी रिकामी जागा परत जोडते, पिक्सेल किंवा टक्क्यांमध्ये",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"आधी\" आणि \"नंतर\" चित्र एकाच स्केलवर दाखवतात, त्यामुळे काय बदलले ते दिसते",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "विखुरलेले ठिपके दुर्लक्षित करा: चित्रापासून दूरचे छोटे ठिपके आता त्याभोवती रिकामी जागा ठेवत नाहीत",
   "Close": "बंद करा",
   "Try again": "पुन्हा प्रयत्न करा",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "तुमचा मेसेज मला ईमेलने मिळतो, फक्त उत्तर देण्यासाठी आणि समस्या सोडवण्यासाठी. तुम्ही \"पाठवा\" दाबेपर्यंत काहीही पाठवले जात नाही.",

@@ -161,6 +161,7 @@
   "What's new in version {version}": "Có gì mới trong phiên bản {version}",
   "Padding: adds the same empty space back on every side, in pixels or percent": "Khoảng đệm: thêm lại khoảng trống bằng nhau ở mỗi cạnh, theo pixel hoặc phần trăm",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Trước\" và \"Sau\" hiển thị ảnh ở cùng tỷ lệ, để bạn thấy điều gì đã thay đổi",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "Bỏ qua đốm lạc: những đốm nhỏ ở xa hình không còn giữ lại khoảng trống quanh hình nữa",
   "Close": "Đóng",
   "Try again": "Thử lại",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Tôi nhận tin nhắn qua email, chỉ để trả lời và sửa lỗi. Không có gì được gửi cho đến khi bạn nhấn Gửi.",

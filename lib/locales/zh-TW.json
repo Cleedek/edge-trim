@@ -161,6 +161,7 @@
   "What's new in version {version}": "版本 {version} 的新功能",
   "Padding: adds the same empty space back on every side, in pixels or percent": "邊距：在每一邊重新加上相同的留白，可用像素或百分比",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"之前\"和\"之後\"以相同比例顯示圖片，變化一目了然",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "忽略零散小點：遠離圖片的小點不會再讓周圍留下空白",
   "Close": "關閉",
   "Try again": "再試一次",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "我會透過電子郵件收到你的訊息，僅用於回覆和修正問題。在你按下\"傳送\"之前，不會傳送任何內容。",

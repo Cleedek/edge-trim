@@ -161,6 +161,7 @@
   "What's new in version {version}": "Nytt i versjon {version}",
   "Padding: adds the same empty space back on every side, in pixels or percent": "Marg: legger tilbake like mye tomrom på alle sider, i piksler eller prosent",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Før\" og \"Etter\" viser bildet i samme målestokk, så du ser hva som er endret",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "Ignorer løse flekker: små flekker langt fra bildet holder ikke lenger på tomrom rundt det",
   "Close": "Lukk",
   "Try again": "Prøv igjen",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Jeg får meldingen din på e-post, bare for å svare og rette problemer. Ingenting sendes før du trykker på Send.",

@@ -161,6 +161,7 @@
   "What's new in version {version}": "Kas jauns versijā {version}",
   "Padding: adds the same empty space back on every side, in pixels or percent": "Atstarpe: katrā pusē atkal pievieno vienādu tukšu vietu, pikseļos vai procentos",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Pirms\" un \"Pēc\" rāda attēlu vienā mērogā, lai redzi, kas mainījies",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "Ignorēt nejaušus punktiņus: sīki punktiņi tālu no attēla vairs nesaglabā tukšu vietu ap to",
   "Close": "Aizvērt",
   "Try again": "Mēģināt vēlreiz",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Tavu ziņu saņemu e-pastā, tikai lai atbildētu un labotu problēmas. Nekas netiek nosūtīts, kamēr nenospied Sūtīt.",

@@ -161,6 +161,7 @@
   "What's new in version {version}": "সংস্করণ {version}-এ নতুন কী",
   "Padding: adds the same empty space back on every side, in pixels or percent": "প্যাডিং: প্রতিটি পাশে আবার সমান ফাঁকা জায়গা যোগ করে, পিক্সেল বা শতাংশে",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"আগে\" ও \"পরে\" ছবিটি একই স্কেলে দেখায়, তাই কী বদলেছে তা বোঝা যায়",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "বিচ্ছিন্ন দাগ উপেক্ষা করুন: ছবি থেকে দূরের ছোট ছোট দাগ আর তার চারপাশে ফাঁকা জায়গা ধরে রাখে না",
   "Close": "বন্ধ করুন",
   "Try again": "আবার চেষ্টা করুন",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "আপনার বার্তা আমি ইমেইলে পাই, শুধু উত্তর দিতে ও সমস্যা ঠিক করতে। পাঠান চাপার আগে কিছুই পাঠানো হয় না।",

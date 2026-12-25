@@ -161,6 +161,7 @@
   "What's new in version {version}": "{version} sürümündeki yenilikler",
   "Padding: adds the same empty space back on every side, in pixels or percent": "Kenar boşluğu: her kenara yeniden aynı miktarda boş alan ekler, piksel veya yüzde olarak",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Önce\" ve \"Sonra\" görseli aynı ölçekte gösterir, böylece neyin değiştiğini görürsün",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "Başıboş noktaları yok say: resimden uzaktaki minik noktalar artık çevresinde boş alan bırakmaz",
   "Close": "Kapat",
   "Try again": "Tekrar dene",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Mesajın bana e-postayla ulaşır, yalnızca yanıtlamak ve sorunları düzeltmek için. Gönder'e basana kadar hiçbir şey gönderilmez.",

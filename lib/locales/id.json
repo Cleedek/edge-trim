@@ -161,6 +161,7 @@
   "What's new in version {version}": "Yang baru di versi {version}",
   "Padding: adds the same empty space back on every side, in pixels or percent": "Jarak tepi: menambahkan kembali ruang kosong yang sama di setiap sisi, dalam piksel atau persen",
   "\"Before\" and \"After\" show the picture at the same scale, so you see what changed": "\"Sebelum\" dan \"Sesudah\" menampilkan gambar dalam skala yang sama, jadi kamu bisa melihat apa yang berubah",
+  "Ignore stray spots: tiny spots far from the picture no longer keep empty space around it": "Abaikan bintik liar: bintik kecil yang jauh dari gambar tidak lagi menahan ruang kosong di sekitarnya",
   "Close": "Tutup",
   "Try again": "Coba lagi",
   "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send.": "Saya menerima pesanmu lewat email, hanya untuk membalas dan memperbaiki masalah. Tidak ada yang dikirim sampai kamu menekan Kirim.",
