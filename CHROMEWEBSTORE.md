@@ -19,10 +19,11 @@ Everything the Chrome Developer Dashboard asks for, ready to copy. The English t
 **Co je potřeba v Dashboardu:**
 1. **Package** → **Upload new package**: `dist/edge-trim-1.1.1.zip`. Oprávnění se nemění.
 2. **Popisy ve všech 51 jazycích:** řádek ★ a oddíl o okraji, dva nové body v CLEAN EDGES (EN a CS níže, ostatní `store/descriptions/<kód>.txt`; `store/dashboard/descriptions4.py`).
-3. **Snímky ve všech 51 jazycích** ze `store/images/<kód>` (`store/dashboard/screens4.py`): snímek 5 je nový (okraj), na snímcích 2 a 4 je nová ikona.
+3. **Snímky ve všech 51 jazycích** ze `store/images/<kód>` (`store/dashboard/screens4.py`): snímek 5 je nový (okraj), na snímcích 2 a 4 je nová ikona. Nakreslené jsou z 1.1.0; v 1.1.1 se liší jen mezery o pár pixelů. Před dalším kreslením oprav ve `store/src/shots.html` výřez snímku 5 (`pad: -2`), nový popup by nahoře o kousek uřízl.
 4. Všechno v jednom konceptu (jinak hrozí "Mismatching metadata"). **Save draft**, pak **Submit for review** (tvoje kliknutí).
 5. Zásady na webu: do seznamu nastavení patří okraj a osamělé tečky, živé dřív, než se odešle ke kontrole.
-6. Beze změny: dlaždice, kategorie, Privacy practices, promo videa (na konci pořád říkají "42 languages").
+6. **Privacy practices:** jen zdůvodnění `storage` (přibyl okraj a osamělé tečky, text v tabulce Permissions Justification).
+7. Beze změny: dlaždice, kategorie, ostatní pole v Privacy practices, promo videa (na konci pořád říkají "42 languages").
 
 **Stav 26. 12.:** balíček 1.1.1, popisy a snímky se nahrávají do konceptu.
 
@@ -387,7 +388,7 @@ All of them are drawn from `store/src` (`shots.html`, `promo.html`) with `node s
 | `contextMenus` | permissions | Adds "Trim and copy image" and "Trim and save image" to the right-click menu on pictures, and "Trim and download linked image" on links, the extension's main way to trim a picture from a web page. |
 | `downloads` | permissions | Saves the trimmed picture to the user's Downloads folder when they click Download or "Download all" in the popup, or choose "Trim and save image". Also used when a page blocks copying, so the result is saved instead of lost. With the optional "Trim downloaded pictures" setting turned on (off by default), it notices when a picture download finishes and replaces that file with its trimmed copy under the same name; JPEGs, animated pictures and pictures with nothing to trim are left alone. |
 | `scripting` | permissions | After the user chooses an Edge Trim menu item on a picture, or a picture download finishes while "Trim downloaded pictures" is on, runs a small one-off script in that page to: copy the trimmed picture to the clipboard, load the picture with the page's own access when the server refuses a direct load (pictures behind a login), and show a short on-page note saying what happened. Nothing runs on a page otherwise. |
-| `storage` | permissions | Remembers the settings on this device: how to treat nearly invisible pixels, whether to trim downloaded pictures, the interface language, the shadow look and preview background last used, and the shadow looks the user saved. |
+| `storage` | permissions | Remembers the settings on this device: how to treat nearly invisible pixels, whether to ignore stray spots, how much padding to add, whether to trim downloaded pictures, the interface language, the shadow look and preview background last used, and the shadow looks the user saved. |
 | `activeTab` | permissions | When the user picks an Edge Trim item in the right-click menu, gives access to that one tab only, so the extension can show the result note there, copy the picture to the clipboard, and load pictures hosted on the page's own site, even before the user has allowed access to other sites. |
 | `<all_urls>` | optional_host_permissions | Not granted at install. Right after install, the Edge Trim welcome page explains what the access is for (its step 4) and offers "Allow access" or "Not now"; it can also be allowed later from the popup, and turning on "Trim downloaded pictures" asks for it. Pictures on a page are very often served from a different site than the page itself (image hosts, CDNs). To trim the picture (or download link) the user right-clicked, or a picture they just downloaded with "Trim downloaded pictures" on, the extension must load it again from wherever it is hosted, which can be any site. The picture is processed locally; nothing is sent anywhere else. |
 
@@ -436,13 +437,13 @@ Live since 2026-11-04. The text below is the 1.0.1 version (dated November 8, 20
 ```
 Privacy Policy (Edge Trim, browser extension)
 
-Last updated: December 23, 2026
+Last updated: December 26, 2026
 
 SUMMARY
 Edge Trim collects nothing on its own and never sells or shares personal data. Every picture is trimmed, and every shadow drawn, inside your browser on your computer; no picture is ever uploaded to the developer or to any other service. The only thing that reaches the author is what you decide to send: a message through "Write to me" in the popup, or an answer on the page that opens after you remove the extension. It arrives by email.
 
 WHAT STAYS IN YOUR BROWSER
-- Your settings, saved in the browser on this device and not synced: how to treat nearly invisible pixels, whether to trim downloaded pictures, the interface language, the appearance (dark, light or the same as the browser), the shadow look and preview background you used last, and the shadow looks you saved under "My shadows". Removing the extension deletes them.
+- Your settings, saved in the browser on this device and not synced: how to treat nearly invisible pixels, whether to ignore stray spots, how much padding to add, whether to trim downloaded pictures, the interface language, the appearance (dark, light or the same as the browser), the shadow look and preview background you used last, and the shadow looks you saved under "My shadows". Removing the extension deletes them.
 - The pictures you drop, choose or paste into the popup, and their trimmed copies, only while the popup (or its tab) is open. They are gone when you close it.
 - A message you start in "Write to me", so it isn't lost if the popup closes, until you send it; and, after an update, which version you had before, so the "What's new" card shows only once. Removing the extension deletes both.
 
