@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Δεν χρειάζεται να φέρνεις τις εικόνες εδώ. Σε οποιονδήποτε ιστότοπο, κάνε δεξί κλικ σε μια εικόνα και διάλεξε {label}.",
   "Guide": "Οδηγός",
   "Drop pictures from the web here or click to choose": "Άφησε εδώ εικόνες από τον ιστό ή κάνε κλικ για να επιλέξεις",
-  "Drop pictures for the shadow from the web here or click to choose": "Άφησε εδώ εικόνες από τον ιστό για τη σκιά ή κάνε κλικ για να επιλέξεις"
+  "Drop pictures for the shadow from the web here or click to choose": "Άφησε εδώ εικόνες από τον ιστό για τη σκιά ή κάνε κλικ για να επιλέξεις",
+  "Padding": "Περιθώριο",
+  "None": "Κανένα",
+  "Custom": "Άλλο",
+  "Nothing to trim, padding added.": "Τίποτα για περικοπή, το περιθώριο προστέθηκε.",
+  "Adds the same empty space on every side.": "Προσθέτει τον ίδιο κενό χώρο σε κάθε πλευρά.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Προσθέτει κενό χώρο σε κάθε πλευρά, ως ποσοστό της μεγαλύτερης πλευράς της εικόνας.",
+  "Before": "Πριν",
+  "After": "Μετά",
+  "{n} px on each side": "{n} px σε κάθε πλευρά"
 }

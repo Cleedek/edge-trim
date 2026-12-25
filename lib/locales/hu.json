@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Nem kell ide hoznod a képeket. Bármelyik weboldalon kattints jobb gombbal egy képre, és válaszd ezt: {label}.",
   "Guide": "Útmutató",
   "Drop pictures from the web here or click to choose": "Húzd ide a képeket a webről, vagy kattints a kiválasztáshoz",
-  "Drop pictures for the shadow from the web here or click to choose": "Húzd ide a képeket a webről az árnyékhoz, vagy kattints a kiválasztáshoz"
+  "Drop pictures for the shadow from the web here or click to choose": "Húzd ide a képeket a webről az árnyékhoz, vagy kattints a kiválasztáshoz",
+  "Padding": "Margó",
+  "None": "Nincs",
+  "Custom": "Egyéni",
+  "Nothing to trim, padding added.": "Nincs mit levágni, margó hozzáadva.",
+  "Adds the same empty space on every side.": "Minden oldalon ugyanannyi üres helyet ad hozzá.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Minden oldalon üres helyet ad hozzá, a kép hosszabb oldalának arányában.",
+  "Before": "Előtte",
+  "After": "Utána",
+  "{n} px on each side": "{n} px minden oldalon"
 }

@@ -355,6 +355,44 @@
         <p class="hint" data-for="light" hidden>Also cuts away haze that’s almost invisible (under 2% opacity), often left behind by background removal.</p>
         <p class="hint" data-for="strong" hidden>Also cuts away soft shadows and glow under 10% opacity. Check the result: the edge of the object itself can get cut too.</p>
       </div>
+      <!-- Preset numbers depend on the unit (popup.js setupPadding). -->
+      <div class="setting">
+        <div class="setting-head">
+          <span id="padLabel" class="setting-label">Padding</span>
+          <div id="padUnit" class="segmented pick pad-unit" role="radiogroup" aria-labelledby="padLabel">
+            <button data-unit="px" role="radio">px</button>
+            <button data-unit="percent" role="radio">%</button>
+          </div>
+        </div>
+        <div id="padPresets" class="segmented pick pad-presets" role="radiogroup" aria-labelledby="padLabel">
+          <button data-pad="0" role="radio">None</button>
+          <button data-pad="1" role="radio"></button>
+          <button data-pad="2" role="radio"></button>
+          <button data-pad="3" role="radio"></button>
+          <button data-pad="custom" role="radio">Custom</button>
+        </div>
+        <div id="padCustom" class="pad-custom" hidden>
+          <input id="padValue" type="number" min="0" aria-labelledby="padLabel"><span id="padSuffix" class="muted"></span>
+        </div>
+        <!-- The original and the result at the same scale, once there's a picture (popup.js showCompare). -->
+        <div id="compare" class="compare" hidden>
+          <figure>
+            <div class="compare-box"><div id="beforePic" class="compare-pic"><img alt=""></div></div>
+            <figcaption><strong>Before</strong><bdi id="beforeSize" dir="ltr"></bdi></figcaption>
+          </figure>
+          <figure>
+            <div class="compare-box"><div id="afterPic" class="compare-pic"><img alt=""><span id="trimLine"></span></div></div>
+            <figcaption><strong>After</strong><bdi id="afterSize" dir="ltr"></bdi><span id="afterPad"></span></figcaption>
+          </figure>
+          <div id="compareNav" class="compare-nav">
+            <button id="comparePrev" class="stage-arrow" title="Previous picture" aria-label="Previous picture"></button>
+            <span id="compareCount" class="muted"></span>
+            <button id="compareNext" class="stage-arrow" title="Next picture" aria-label="Next picture"></button>
+          </div>
+        </div>
+        <p class="hint" data-unit-hint="px">Adds the same empty space on every side.</p>
+        <p class="hint" data-unit-hint="percent" hidden>Adds empty space on every side, as a share of the picture’s longer side.</p>
+      </div>
       <div class="setting">
         <div class="setting-head">
           <label for="autoTrim" class="setting-label">Trim downloaded pictures</label>

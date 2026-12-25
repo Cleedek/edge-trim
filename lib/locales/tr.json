@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Görselleri buraya getirmen gerekmez. Herhangi bir sitede bir görsele sağ tıkla ve {label} seçeneğini seç.",
   "Guide": "Rehber",
   "Drop pictures from the web here or click to choose": "Web'deki görselleri buraya bırak veya seçmek için tıkla",
-  "Drop pictures for the shadow from the web here or click to choose": "Gölge eklenecek web görsellerini buraya bırak veya seçmek için tıkla"
+  "Drop pictures for the shadow from the web here or click to choose": "Gölge eklenecek web görsellerini buraya bırak veya seçmek için tıkla",
+  "Padding": "Kenar boşluğu",
+  "None": "Yok",
+  "Custom": "Özel",
+  "Nothing to trim, padding added.": "Kırpılacak bir şey yok, kenar boşluğu eklendi.",
+  "Adds the same empty space on every side.": "Her kenara aynı miktarda boş alan ekler.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Her kenara, resmin uzun kenarının yüzdesi olarak boş alan ekler.",
+  "Before": "Önce",
+  "After": "Sonra",
+  "{n} px on each side": "Her kenarda {n} px"
 }

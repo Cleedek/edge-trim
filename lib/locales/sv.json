@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Du behöver inte ta hit bilderna. Högerklicka på en bild på vilken webbplats som helst och välj {label}.",
   "Guide": "Guide",
   "Drop pictures from the web here or click to choose": "Släpp bilder från webben här eller klicka för att välja",
-  "Drop pictures for the shadow from the web here or click to choose": "Släpp bilder från webben för skuggan här eller klicka för att välja"
+  "Drop pictures for the shadow from the web here or click to choose": "Släpp bilder från webben för skuggan här eller klicka för att välja",
+  "Padding": "Marginal",
+  "None": "Ingen",
+  "Custom": "Egen",
+  "Nothing to trim, padding added.": "Inget att beskära, marginal tillagd.",
+  "Adds the same empty space on every side.": "Lägger till lika mycket tomt utrymme på varje sida.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Lägger till tomt utrymme på varje sida, som en andel av bildens längsta sida.",
+  "Before": "Före",
+  "After": "Efter",
+  "{n} px on each side": "{n} px på varje sida"
 }

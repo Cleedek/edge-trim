@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "לא צריך להביא תמונות לכאן. בכל אתר, לחצו לחיצה ימנית על תמונה ובחרו {label}.",
   "Guide": "מדריך",
   "Drop pictures from the web here or click to choose": "גררו לכאן תמונות מהאינטרנט או לחצו לבחירה",
-  "Drop pictures for the shadow from the web here or click to choose": "גררו לכאן תמונות מהאינטרנט לצל או לחצו לבחירה"
+  "Drop pictures for the shadow from the web here or click to choose": "גררו לכאן תמונות מהאינטרנט לצל או לחצו לבחירה",
+  "Padding": "שוליים",
+  "None": "ללא",
+  "Custom": "מותאם",
+  "Nothing to trim, padding added.": "לא היה מה לחתוך, השוליים נוספו.",
+  "Adds the same empty space on every side.": "מוסיף אותו רווח ריק בכל צד.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "מוסיף רווח ריק בכל צד, כאחוז מהצלע הארוכה של התמונה.",
+  "Before": "לפני",
+  "After": "אחרי",
+  "{n} px on each side": "{n} px בכל צד"
 }

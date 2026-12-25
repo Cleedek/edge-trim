@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "చిత్రాలను ఇక్కడికి తేవాల్సిన అవసరం లేదు. ఏ వెబ్‌సైట్‌లోనైనా చిత్రంపై రైట్-క్లిక్ చేసి {label} ఎంచుకోండి.",
   "Guide": "గైడ్",
   "Drop pictures from the web here or click to choose": "వెబ్ నుండి చిత్రాలను ఇక్కడ వదలండి లేదా ఎంచుకోవడానికి క్లిక్ చేయండి",
-  "Drop pictures for the shadow from the web here or click to choose": "నీడ కోసం వెబ్ నుండి చిత్రాలను ఇక్కడ వదలండి లేదా ఎంచుకోవడానికి క్లిక్ చేయండి"
+  "Drop pictures for the shadow from the web here or click to choose": "నీడ కోసం వెబ్ నుండి చిత్రాలను ఇక్కడ వదలండి లేదా ఎంచుకోవడానికి క్లిక్ చేయండి",
+  "Padding": "ప్యాడింగ్",
+  "None": "లేదు",
+  "Custom": "కస్టమ్",
+  "Nothing to trim, padding added.": "క్రాప్ చేయడానికి ఏమీ లేదు, ప్యాడింగ్ జోడించబడింది.",
+  "Adds the same empty space on every side.": "ప్రతి వైపు ఒకే పరిమాణంలో ఖాళీ స్థలాన్ని జోడిస్తుంది.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "ప్రతి వైపు ఖాళీ స్థలాన్ని జోడిస్తుంది, చిత్రం పొడవైన వైపులో శాతంగా.",
+  "Before": "ముందు",
+  "After": "తర్వాత",
+  "{n} px on each side": "ప్రతి వైపు {n} px"
 }

@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Nie musisz przynosić tu grafik. Na dowolnej stronie kliknij grafikę prawym przyciskiem i wybierz {label}.",
   "Guide": "Przewodnik",
   "Drop pictures from the web here or click to choose": "Upuść tu obrazy z sieci lub kliknij, aby wybrać",
-  "Drop pictures for the shadow from the web here or click to choose": "Upuść tu obrazy z sieci do cienia lub kliknij, aby wybrać"
+  "Drop pictures for the shadow from the web here or click to choose": "Upuść tu obrazy z sieci do cienia lub kliknij, aby wybrać",
+  "Padding": "Margines",
+  "None": "Brak",
+  "Custom": "Własny",
+  "Nothing to trim, padding added.": "Nie było czego przycinać, dodano margines.",
+  "Adds the same empty space on every side.": "Dodaje tyle samo pustego miejsca z każdej strony.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Dodaje puste miejsce z każdej strony, jako procent dłuższego boku obrazu.",
+  "Before": "Przed",
+  "After": "Po",
+  "{n} px on each side": "{n} px z każdej strony"
 }

@@ -3,11 +3,12 @@
 const $ = (id) => document.getElementById(id);
 const t = TrimI18n.t;
 let faint = 'exact';
+let padding = EdgeTrim.NO_PADDING;
 // One entry per picture: the original file stays, so a new setting can trim it again.
 const items = [];
 // The Add shadow mode lasts while the popup is open, like the pictures, and it always opens on Trim; the look itself is remembered.
 // guess: no look chosen yet, so the first one comes from the first picture. saved: My shadows.
-// shown: the picture in the large preview, picked with its arrows (the first one otherwise).
+// shown: the picture in the large preview and in Before / After, picked with its arrows (the first one otherwise).
 const shadow = { on: false, look: null, guess: false, bg: 'white', saved: [], shown: null };
 
 init();
@@ -17,8 +18,9 @@ async function init() {
   if (await chrome.tabs.getCurrent()) document.documentElement.classList.add('page');
   await TrimI18n.load();
   TrimI18n.translatePage(document.body);
-  const stored = await chrome.storage.local.get({ faint: 'exact', autoTrim: false, shadowLook: null, shadowBg: 'white', shadowSaved: [] });
+  const stored = await chrome.storage.local.get({ faint: 'exact', padding, autoTrim: false, shadowLook: null, shadowBg: 'white', shadowSaved: [] });
   faint = stored.faint;
+  padding = stored.padding;
   // Read by the background worker, which trims finished downloads.
   // It needs access to all sites, asked for when it's turned on.
   const ALL_SITES = { origins: ['<all_urls>'] };
@@ -47,6 +49,7 @@ async function init() {
     for (const item of items) trimItem(item);
   }));
   showFaint();
+  setupPadding();
 
   $('files').addEventListener('change', () => { addFiles($('files').files); $('files').value = ''; });
   const drop = $('drop');
@@ -84,6 +87,110 @@ function showFaint() {
   document.querySelectorAll('.hint[data-for]').forEach((h) => { h.hidden = h.dataset.for !== faint; });
 }
 
+// ---------- padding ----------
+
+const PADS = { px: [0, 8, 16, 32], percent: [0, 2, 5, 10] };
+const MAX_PAD = { px: 500, percent: 50 };
+
+function setupPadding() {
+  let custom = !PADS[padding.unit].includes(padding.value);
+  let typing;
+
+  function show() {
+    const { unit, value } = padding;
+    const suffix = unit === 'px' ? 'px' : '%';
+    check($('padUnit'), (b) => b.dataset.unit === unit);
+    $('padPresets').querySelectorAll('button').forEach((b) => {
+      const preset = PADS[unit][b.dataset.pad];
+      if (preset) b.textContent = unit === 'px' ? `${preset} px` : `${preset}%`;
+      b.setAttribute('aria-checked', String(custom ? b.dataset.pad === 'custom' : preset === value));
+    });
+    $('padCustom').hidden = !custom;
+    $('padSuffix').textContent = suffix;
+    $('padValue').max = MAX_PAD[unit];
+    $('padValue').step = unit === 'px' ? 1 : 'any';
+    if (document.activeElement !== $('padValue')) $('padValue').value = value;
+    document.querySelectorAll('[data-unit-hint]').forEach((h) => { h.hidden = h.dataset.unitHint !== unit; });
+  }
+
+  function set(change) {
+    clearTimeout(typing);
+    const before = padding;
+    padding = { ...padding, ...change };
+    show();
+    if (padding.unit === before.unit && padding.value === before.value) return;
+    chrome.storage.local.set({ padding });
+    for (const item of items) trimItem(item);
+  }
+
+  // The number in the field, kept within the limits; null while it's empty or not a number.
+  function typed() {
+    const n = $('padValue').valueAsNumber;
+    if (Number.isNaN(n)) return null;
+    const value = Math.min(MAX_PAD[padding.unit], Math.max(0, n));
+    return padding.unit === 'px' ? Math.round(value) : Math.round(value * 10) / 10;
+  }
+
+  // The same step in the other unit (16 px is 5%); a number of one's own becomes the middle one.
+  $('padUnit').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    const { unit } = b.dataset;
+    if (unit === padding.unit) return;
+    const at = PADS[padding.unit].indexOf(padding.value);
+    custom = false;
+    set({ unit, value: PADS[unit][at < 0 ? 2 : at] });
+  }));
+  $('padPresets').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    custom = b.dataset.pad === 'custom';
+    if (!custom) return set({ value: PADS[padding.unit][b.dataset.pad] });
+    show();
+    $('padValue').focus();
+    $('padValue').select();
+  }));
+  // Pictures are trimmed again once the typing pauses, not at every digit.
+  $('padValue').addEventListener('input', () => {
+    clearTimeout(typing);
+    typing = setTimeout(() => { const value = typed(); if (value !== null) set({ value }); }, 250);
+  });
+  // Enter or leaving the field: used right away, and the field shows the number in use.
+  $('padValue').addEventListener('change', () => {
+    set({ value: typed() ?? padding.value });
+    $('padValue').value = padding.value;
+  });
+  for (const [id, step] of [['comparePrev', -1], ['compareNext', 1]]) $(id).addEventListener('click', () => { stepShown(step); showCompare(); });
+  show();
+}
+
+// The original beside the result, at the same scale, under the padding buttons. The shadow has its own large preview.
+let original = { item: null, url: null };
+function showCompare() {
+  const item = shadow.on ? null : shownItem();
+  $('compare').hidden = !item;
+  if (original.item !== item) {
+    if (original.url) URL.revokeObjectURL(original.url);
+    original = { item, url: item && URL.createObjectURL(item.file) };
+  }
+  if (!item) return;
+  const { before, size, pad } = item.result;
+  const box = $('beforePic').parentElement, room = 16;
+  const k = Math.min(1, (box.clientWidth - room) / Math.max(before.w, size.w), (box.clientHeight - room) / Math.max(before.h, size.h));
+  for (const [id, { w, h }, url] of [['before', before, original.url], ['after', size, item.url]]) {
+    const pic = $(`${id}Pic`), img = pic.querySelector('img');
+    if (img.src !== url) img.src = url;
+    pic.style.width = `${w * k}px`;
+    pic.style.height = `${h * k}px`;
+    $(`${id}Size`).textContent = `${w} × ${h} px`;
+  }
+  $('trimLine').hidden = !pad;
+  $('trimLine').style.inset = `${pad * k}px`;
+  // Said in words too: a few pixels on a large picture are too small to see here.
+  $('afterPad').textContent = pad ? t('{n} px on each side', { n: pad }) : '';
+  const list = items.filter((i) => i.url), at = list.indexOf(item);
+  $('compareNav').hidden = list.length < 2;
+  $('compareCount').textContent = `${at + 1} / ${list.length}`;
+  $('comparePrev').disabled = at <= 0;
+  $('compareNext').disabled = at >= list.length - 1;
+}
+
 // ---------- trimming ----------
 
 // sample: the sushi from "Try a sample", left out of the trim count.
@@ -112,13 +219,13 @@ function addFiles(fileList, { sample = false } = {}) {
 async function trimItem(item) {
   const { el } = item;
   const sizeEl = el.querySelector('.result-size');
-  const wanted = faint;
+  const run = item.run = (item.run || 0) + 1;
   sizeEl.textContent = t('Trimming…');
   sizeEl.classList.remove('error');
   let result;
-  try { result = await EdgeTrim.trimBlob(item.file, wanted); }
+  try { result = await EdgeTrim.trimBlob(item.file, faint, padding); }
   catch (e) { result = { status: 'unsupported' }; }
-  if (wanted !== faint) return; // the setting changed meanwhile; the newer run wins
+  if (run !== item.run) return; // a setting changed meanwhile; the newer run wins
   revoke(item);
   forget(item);
   item.result = result;
@@ -154,11 +261,13 @@ async function showItem(item) {
   el.querySelector('img').hidden = !item.url || withShadow;
   el.querySelector('canvas').hidden = !withShadow;
 
-  const { before, box } = result;
-  const size = before && box && `${before.w} × ${before.h} → ${box.w} × ${box.h} px`;
+  const { before, box, pad } = result;
+  // With a shadow, the size is the picture's own, without the shadow and the padding around it.
+  const after = withShadow ? box : result.size;
+  const size = before && after && `${before.w} × ${before.h} → ${after.w} × ${after.h} px`;
   const messages = {
     trimmed: withShadow ? t('{size}, with shadow', { size }) : size,
-    tight: withShadow ? t('Nothing to trim, shadow added.') : t('Already tight, nothing to trim.'),
+    tight: withShadow ? t('Nothing to trim, shadow added.') : t(pad ? 'Nothing to trim, padding added.' : 'Already tight, nothing to trim.'),
     empty: t('The picture is fully transparent, there’s nothing to keep.'),
     unsupported: t('This file type can’t be trimmed.'),
   };
@@ -169,7 +278,7 @@ async function showItem(item) {
   showBar();
 }
 
-// Something to copy or save: a trimmed picture or, with a shadow, also one that had nothing to trim.
+// Something to copy or save: a trimmed or padded picture or, with a shadow, also one that had nothing to trim.
 function hasOutput(item) {
   return !!item.result && (!!item.result.blob || (shadow.on && item.result.status === 'tight'));
 }
@@ -184,10 +293,11 @@ function expand(item, on) {
 
 function showBar() {
   $('resultsBar').hidden = !items.length;
-  $('count').textContent = shadow.on ? '' : t('{n} trimmed', { n: items.filter((i) => i.result?.blob).length });
+  $('count').textContent = shadow.on ? '' : t('{n} trimmed', { n: items.filter((i) => i.result?.status === 'trimmed').length });
   $('downloadAll').hidden = items.filter(hasOutput).length < 2;
   $('toShadow').hidden = shadow.on || !items.some(hasOutput);
   $('shadowSection').hidden = !shadow.on;
+  showCompare();
   if (shadow.on) {
     showStageNav();
     if (presetSource() !== presetsFrom) drawPresets();
@@ -330,8 +440,7 @@ function setupShadow(stored) {
     });
   });
   for (const [id, step] of [['stagePrev', -1], ['stageNext', 1]]) $(id).addEventListener('click', () => {
-    const list = items.filter((i) => i.url);
-    shadow.shown = list[list.indexOf(shownItem()) + step];
+    stepShown(step);
     showStageNav();
     if (shadow.shown?.preview) drawStage(shadow.shown);
     else $('stage').width = 0; // drawn by showItem once it's ready
@@ -487,12 +596,28 @@ function lightHint({ type, light: { x, y }, distance }) {
   return distance ? 'The shadow moves away from the light.' : 'Raise Distance to move the shadow away from the light.';
 }
 
+// The trimmed picture without its padding, which goes around the shadow instead.
+function unpadded({ file, result: { blob, pad, box } }) {
+  return blob ? createImageBitmap(blob, pad, pad, box.w, box.h) : createImageBitmap(file);
+}
+
+// The picture with its shadow, cropped to where the shadow ends, with the padding around it.
+// scale: how much smaller the picture is than the real one.
+function renderShadow(picture, scale = 1) {
+  const r = EdgeShadow.render(picture, shadow.look, { trim: true });
+  const pad = EdgeTrim.padPixels(r.canvas.width, r.canvas.height, padding, scale);
+  if (!pad) return r;
+  const canvas = new OffscreenCanvas(r.canvas.width + 2 * pad, r.canvas.height + 2 * pad);
+  canvas.getContext('2d').drawImage(r.canvas, pad, pad);
+  return { canvas, x: r.x + pad, y: r.y + pad };
+}
+
 // A smaller copy of the trimmed picture, redrawn while a slider moves, and a tiny one for the look previews.
 // The full size is only loaded to make the file.
 function preparePreview(item) {
   const { result } = item;
   item.preparing ||= (async () => {
-    const full = await createImageBitmap(result.blob || item.file);
+    const full = await unpadded(item);
     const preview = await scaled(full, 640);
     if (preview !== full) full.close();
     const small = await scaled(preview, 160);
@@ -517,10 +642,9 @@ function forget(item) {
 
 // With a shadow, the file is made at full size only when it's copied or saved, and kept until the look changes.
 function shadowFile(item) {
-  const { look } = shadow;
   item.shadowed ||= (async () => {
-    const full = await createImageBitmap(item.result.blob || item.file);
-    const r = EdgeShadow.render(full, look, { trim: true });
+    const full = await unpadded(item);
+    const r = renderShadow(full);
     full.close();
     const blob = await r.canvas.convertToBlob({ type: 'image/png' });
     return { blob, url: URL.createObjectURL(blob) };
@@ -535,7 +659,7 @@ function dropShadowFile(item) {
 
 // The picture with its shadow, cropped the way the file will be.
 function drawShadow(item) {
-  const r = EdgeShadow.render(item.preview, shadow.look, { trim: true });
+  const r = renderShadow(item.preview, item.preview.width / item.result.box.w);
   const canvas = item.el.querySelector('canvas');
   canvas.width = r.canvas.width;
   canvas.height = r.canvas.height;
@@ -548,6 +672,11 @@ function drawShadow(item) {
 function shownItem() {
   const list = items.filter((i) => i.url);
   return list.includes(shadow.shown) ? shadow.shown : list[0];
+}
+
+function stepShown(step) {
+  const list = items.filter((i) => i.url);
+  shadow.shown = list[list.indexOf(shownItem()) + step];
 }
 
 function showStageNav() {

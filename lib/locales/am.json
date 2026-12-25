@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "ምስሎችን ወደዚህ ማምጣት አያስፈልግም። በማንኛውም ድር ጣቢያ ላይ ምስልን በቀኝ ጠቅ ያድርጉና {label} ይምረጡ።",
   "Guide": "መመሪያ",
   "Drop pictures from the web here or click to choose": "ከድር ምስሎችን እዚህ ይጣሉ ወይም ለመምረጥ ጠቅ ያድርጉ",
-  "Drop pictures for the shadow from the web here or click to choose": "ጥላ የሚጨመርላቸውን ምስሎች ከድር እዚህ ይጣሉ ወይም ለመምረጥ ጠቅ ያድርጉ"
+  "Drop pictures for the shadow from the web here or click to choose": "ጥላ የሚጨመርላቸውን ምስሎች ከድር እዚህ ይጣሉ ወይም ለመምረጥ ጠቅ ያድርጉ",
+  "Padding": "ክፍት ቦታ",
+  "None": "ምንም",
+  "Custom": "ብጁ",
+  "Nothing to trim, padding added.": "የሚከረከም ነገር አልነበረም፣ ክፍት ቦታ ታክሏል።",
+  "Adds the same empty space on every side.": "በሁሉም ጎኖች እኩል ባዶ ቦታ ይጨምራል።",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "በሁሉም ጎኖች ባዶ ቦታ ይጨምራል፣ መጠኑ ከምስሉ ረዥም ጎን በመቶኛ ይሰላል።",
+  "Before": "በፊት",
+  "After": "በኋላ",
+  "{n} px on each side": "በእያንዳንዱ ጎን {n} px"
 }

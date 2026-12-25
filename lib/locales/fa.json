@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "لازم نیست تصویرها را اینجا بیاورید. در هر وب‌سایتی روی تصویر راست‌کلیک کنید و {label} را انتخاب کنید.",
   "Guide": "راهنما",
   "Drop pictures from the web here or click to choose": "تصویرها را از وب اینجا رها کنید یا برای انتخاب کلیک کنید",
-  "Drop pictures for the shadow from the web here or click to choose": "تصویرها را از وب برای سایه اینجا رها کنید یا برای انتخاب کلیک کنید"
+  "Drop pictures for the shadow from the web here or click to choose": "تصویرها را از وب برای سایه اینجا رها کنید یا برای انتخاب کلیک کنید",
+  "Padding": "حاشیه",
+  "None": "هیچ",
+  "Custom": "دلخواه",
+  "Nothing to trim, padding added.": "چیزی برای برش نبود، حاشیه اضافه شد.",
+  "Adds the same empty space on every side.": "در هر طرف به یک اندازه فضای خالی اضافه می‌کند.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "در هر طرف فضای خالی اضافه می‌کند، به‌صورت درصدی از ضلع بلندتر تصویر.",
+  "Before": "قبل",
+  "After": "بعد",
+  "{n} px on each side": "{n} px در هر طرف"
 }

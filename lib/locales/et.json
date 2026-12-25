@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Pilte pole vaja siia tuua. Paremklõpsa mis tahes veebisaidil pildil ja vali {label}.",
   "Guide": "Juhend",
   "Drop pictures from the web here or click to choose": "Lohista pildid veebist siia või klõpsa ja vali",
-  "Drop pictures for the shadow from the web here or click to choose": "Lohista varju jaoks pildid veebist siia või klõpsa ja vali"
+  "Drop pictures for the shadow from the web here or click to choose": "Lohista varju jaoks pildid veebist siia või klõpsa ja vali",
+  "Padding": "Veeris",
+  "None": "Puudub",
+  "Custom": "Muu",
+  "Nothing to trim, padding added.": "Polnud midagi kärpida, veeris on lisatud.",
+  "Adds the same empty space on every side.": "Lisab igale küljele sama palju tühja ruumi.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Lisab igale küljele tühja ruumi, osana pildi pikemast küljest.",
+  "Before": "Enne",
+  "After": "Pärast",
+  "{n} px on each side": "{n} px igal küljel"
 }

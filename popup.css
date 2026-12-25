@@ -103,12 +103,12 @@ button:disabled { opacity: .5; cursor: default; pointer-events: none; }
 
 /* ---------- fields ---------- */
 
-select, input[type=text], input[type=password] {
+select, input[type=text], input[type=number], input[type=password] {
   font: inherit; color: var(--text); background-color: var(--panel); border: 1px solid var(--line);
   border-radius: 8px; padding: 5px 8px;
   transition: background-color .15s var(--ease), border-color .15s var(--ease);
 }
-select:hover, input[type=text]:hover, input[type=password]:hover { border-color: var(--line-strong); }
+select:hover, input[type=text]:hover, input[type=number]:hover, input[type=password]:hover { border-color: var(--line-strong); }
 select:hover { background-color: var(--panel-hover); }
 select:focus-visible, input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
@@ -212,6 +212,30 @@ a.btn.primary:hover { background: var(--accent-hover); border-color: var(--accen
 .segmented.pick.two { grid-template-columns: 1fr 1fr; margin-bottom: 12px; }
 .segmented.faint button, .segmented.pick button { padding-inline: 4px; white-space: nowrap; }
 .segmented.faint button[aria-checked="true"], .segmented.pick button[aria-checked="true"] { background: var(--thumb); color: oklch(0.2 0.012 290); font-weight: 600; box-shadow: 0 1px 2px var(--shadow); }
+
+/* Padding: a small px / % switch beside the label; None and Custom may be long words, so columns follow their text. */
+.segmented.pad-unit { grid-template-columns: 1fr 1fr; flex: none; }
+.segmented.pad-unit button { min-width: 38px; padding-block: 3px; }
+.segmented.pad-presets { grid-template-columns: repeat(5, minmax(max-content, 1fr)); }
+.pad-custom { display: flex; align-items: center; gap: 8px; }
+.pad-custom input { width: 88px; font-variant-numeric: tabular-nums; }
+
+/* Before and after: the solid line is the edge of the file, the dashed one where the trim ended. */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.compare figure { margin: 0; min-width: 0; }
+.compare-box {
+  height: 132px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 10px;
+  background: repeating-conic-gradient(var(--check-a) 0 25%, var(--check-b) 0 50%) 0 0 / 10px 10px;
+}
+.compare-pic { position: relative; outline: 1px solid var(--link); }
+.compare-pic img { display: block; width: 100%; height: 100%; }
+#trimLine { position: absolute; outline: 1px dashed var(--link); }
+.compare figcaption { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 6px; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.compare figcaption strong { color: var(--text); font-weight: 600; }
+#afterPad { flex-basis: 100%; }
+.compare-nav { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 10px; direction: ltr; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.compare-nav .stage-arrow { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; }
+#compareNext::before { transform: rotate(-90deg); }
 
 /* ---------- drop zone ---------- */
 

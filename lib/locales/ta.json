@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "படங்களை இங்கே கொண்டுவரத் தேவையில்லை. எந்த இணையதளத்திலும் ஒரு படத்தை வலது கிளிக் செய்து {label} என்பதைத் தேர்ந்தெடுக்கவும்.",
   "Guide": "வழிகாட்டி",
   "Drop pictures from the web here or click to choose": "இணையத்திலிருந்து படங்களை இங்கே விடவும் அல்லது தேர்வுசெய்ய கிளிக் செய்யவும்",
-  "Drop pictures for the shadow from the web here or click to choose": "நிழலுக்கான படங்களை இணையத்திலிருந்து இங்கே விடவும் அல்லது தேர்வுசெய்ய கிளிக் செய்யவும்"
+  "Drop pictures for the shadow from the web here or click to choose": "நிழலுக்கான படங்களை இணையத்திலிருந்து இங்கே விடவும் அல்லது தேர்வுசெய்ய கிளிக் செய்யவும்",
+  "Padding": "இடைவெளி",
+  "None": "இல்லை",
+  "Custom": "வேறு",
+  "Nothing to trim, padding added.": "டிரிம் செய்ய எதுவும் இல்லை, இடைவெளி சேர்க்கப்பட்டது.",
+  "Adds the same empty space on every side.": "ஒவ்வொரு பக்கத்திலும் ஒரே அளவு வெற்று இடத்தைச் சேர்க்கும்.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "ஒவ்வொரு பக்கத்திலும் வெற்று இடத்தைச் சேர்க்கும், படத்தின் நீளமான பக்கத்தின் சதவீதமாக.",
+  "Before": "முன்",
+  "After": "பின்",
+  "{n} px on each side": "ஒவ்வொரு பக்கத்திலும் {n} px"
 }

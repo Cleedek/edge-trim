@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Obrázky sem nemusíš nosiť. Na akomkoľvek webe klikni na obrázok pravým tlačidlom a vyber {label}.",
   "Guide": "Sprievodca",
   "Drop pictures from the web here or click to choose": "Pretiahni sem obrázky z webu alebo klikni a vyber",
-  "Drop pictures for the shadow from the web here or click to choose": "Pretiahni sem obrázky z webu pre tieň alebo klikni a vyber"
+  "Drop pictures for the shadow from the web here or click to choose": "Pretiahni sem obrázky z webu pre tieň alebo klikni a vyber",
+  "Padding": "Okraj",
+  "None": "Žiadny",
+  "Custom": "Vlastný",
+  "Nothing to trim, padding added.": "Nebolo čo orezať, okraj je pridaný.",
+  "Adds the same empty space on every side.": "Pridá rovnako veľké prázdne miesto na každej strane.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Pridá prázdne miesto na každej strane, ako podiel z dlhšej strany obrázka.",
+  "Before": "Pred",
+  "After": "Po",
+  "{n} px on each side": "{n} px na každej strane"
 }

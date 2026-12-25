@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Je hoeft afbeeldingen niet hierheen te brengen. Klik op een willekeurige website met rechts op een afbeelding en kies {label}.",
   "Guide": "Handleiding",
   "Drop pictures from the web here or click to choose": "Sleep afbeeldingen van het web hierheen of klik om te kiezen",
-  "Drop pictures for the shadow from the web here or click to choose": "Sleep afbeeldingen van het web voor de schaduw hierheen of klik om te kiezen"
+  "Drop pictures for the shadow from the web here or click to choose": "Sleep afbeeldingen van het web voor de schaduw hierheen of klik om te kiezen",
+  "Padding": "Marge",
+  "None": "Geen",
+  "Custom": "Eigen",
+  "Nothing to trim, padding added.": "Niets om bij te snijden, marge toegevoegd.",
+  "Adds the same empty space on every side.": "Voegt aan elke kant evenveel lege ruimte toe.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Voegt aan elke kant lege ruimte toe, als percentage van de langste zijde van de afbeelding.",
+  "Before": "Voor",
+  "After": "Na",
+  "{n} px on each side": "{n} px aan elke kant"
 }

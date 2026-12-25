@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "ചിത്രങ്ങൾ ഇവിടേക്ക് കൊണ്ടുവരേണ്ടതില്ല. ഏത് വെബ്സൈറ്റിലും ചിത്രത്തിൽ റൈറ്റ്-ക്ലിക്ക് ചെയ്ത് {label} തിരഞ്ഞെടുക്കുക.",
   "Guide": "ഗൈഡ്",
   "Drop pictures from the web here or click to choose": "വെബിൽ നിന്നുള്ള ചിത്രങ്ങൾ ഇവിടെ ഇടുക അല്ലെങ്കിൽ തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യുക",
-  "Drop pictures for the shadow from the web here or click to choose": "നിഴലിനായി വെബിൽ നിന്നുള്ള ചിത്രങ്ങൾ ഇവിടെ ഇടുക അല്ലെങ്കിൽ തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യുക"
+  "Drop pictures for the shadow from the web here or click to choose": "നിഴലിനായി വെബിൽ നിന്നുള്ള ചിത്രങ്ങൾ ഇവിടെ ഇടുക അല്ലെങ്കിൽ തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യുക",
+  "Padding": "പാഡിംഗ്",
+  "None": "ഇല്ല",
+  "Custom": "കസ്റ്റം",
+  "Nothing to trim, padding added.": "ക്രോപ്പ് ചെയ്യാൻ ഒന്നുമില്ലായിരുന്നു, പാഡിംഗ് ചേർത്തു.",
+  "Adds the same empty space on every side.": "എല്ലാ വശത്തും ഒരേ അളവിൽ ഒഴിഞ്ഞ ഇടം ചേർക്കുന്നു.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "എല്ലാ വശത്തും ഒഴിഞ്ഞ ഇടം ചേർക്കുന്നു, ചിത്രത്തിന്റെ നീളം കൂടിയ വശത്തിന്റെ ശതമാനമായി.",
+  "Before": "മുമ്പ്",
+  "After": "ശേഷം",
+  "{n} px on each side": "ഓരോ വശത്തും {n} px"
 }

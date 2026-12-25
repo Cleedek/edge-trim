@@ -17,7 +17,7 @@ The code is public so anyone can check what the extension does. It is plain Java
 - **Open in a tab** (popup link) for bigger batches.
 - **Language** (popup, at the bottom): the interface comes in 51 languages, the same as Subtitle Overlay's: English, Czech, Slovak, German, French, Spanish, Vietnamese, Simplified and Traditional Chinese, Italian, Portuguese, Polish, Ukrainian, Russian, Bulgarian, Serbian, Slovenian, Lithuanian, Latvian, Estonian, Catalan, Hungarian, Dutch, Swedish, Danish, Norwegian, Finnish, Greek, Turkish, Romanian, Croatian, Japanese, Korean, Thai, Indonesian, Malay, Filipino, Hindi, Bengali, Marathi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Amharic, Swahili, Mongolian, Hebrew, Arabic and Persian (the last three right to left). It follows the browser unless you pick one. Each language is one file in `lib/locales`, keyed by the English text, and only the one in use is loaded.
 - **Appearance** (popup, under the language): the same as the browser (default), dark, or light. The note on a web page doesn't follow it: it always takes the opposite look of the page under it, light on a dark page and dark on a light one, so it stands out.
-- **Trim downloaded pictures** (popup switch, off by default): every PNG, WebP, AVIF or GIF you download from a website is replaced by a trimmed copy, with the "Nearly invisible pixels" setting you have chosen. It reacts to the finished download, not to the site's button, so it also works after a countdown or a captcha (which you still get through yourself). A note on the page says what happened.
+- **Trim downloaded pictures** (popup switch, off by default): every PNG, WebP, AVIF or GIF you download from a website is replaced by a trimmed copy, with the "Nearly invisible pixels" and "Padding" settings you have chosen. It reacts to the finished download, not to the site's button, so it also works after a countdown or a captcha (which you still get through yourself). A note on the page says what happened.
 
 The result is always a lossless PNG with the original name: `logo.png` stays `logo.png`, `photo.webp` becomes `photo.png`. If a file with that name is already in Downloads, the browser adds a number, for example `logo (1).png`.
 
@@ -30,6 +30,19 @@ The result is always a lossless PNG with the original name: `logo.png` stays `lo
 | Keep (default) | only fully transparent pixels | an exact edge |
 | Trim haze | under ~2% opacity (alpha ≤ 5) | haze left by background removal |
 | Trim more | under ~10% opacity (alpha ≤ 25) | soft shadows and glow; can eat into the object's own soft edge |
+
+## Padding
+
+Empty (transparent) space added back around the trimmed picture, the same on all four sides, so a logo doesn't end up flush against the edge. Off by default ("None"). Pick a preset or *Custom* and type a number:
+
+| Unit | Presets | Custom | Good for |
+| --- | --- | --- | --- |
+| px | 8, 16, 32 | up to 500 | an exact gap, the same on every picture |
+| % of the picture's longer side | 2, 5, 10 | up to 50 | small and large pictures that should look alike |
+
+Once there's a picture, *Before* and *After* show it under the setting at the same scale: the solid line is the edge of the file, the dashed one where the trim ended. With several, arrows go through them.
+
+The setting is remembered and used everywhere: in the popup, for every picture in a batch, for right-click trimming and for *Trim downloaded pictures*. A picture with nothing to trim still gets its padding in the popup and by right-click, but a download like that stays as it was. With a shadow, the padding goes around the picture and its shadow.
 
 ## Limits
 

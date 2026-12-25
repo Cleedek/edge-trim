@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Tidak perlu bawa imej ke sini. Di mana-mana laman web, klik kanan imej dan pilih {label}.",
   "Guide": "Panduan",
   "Drop pictures from the web here or click to choose": "Lepaskan imej dari web di sini atau klik untuk memilih",
-  "Drop pictures for the shadow from the web here or click to choose": "Lepaskan imej dari web yang mahu diberi bayang di sini atau klik untuk memilih"
+  "Drop pictures for the shadow from the web here or click to choose": "Lepaskan imej dari web yang mahu diberi bayang di sini atau klik untuk memilih",
+  "Padding": "Jarak tepi",
+  "None": "Tiada",
+  "Custom": "Lain",
+  "Nothing to trim, padding added.": "Tiada apa-apa untuk dipangkas, jarak tepi ditambah.",
+  "Adds the same empty space on every side.": "Menambah ruang kosong yang sama di setiap sisi.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Menambah ruang kosong di setiap sisi, sebagai peratusan sisi terpanjang gambar.",
+  "Before": "Sebelum",
+  "After": "Selepas",
+  "{n} px on each side": "{n} px di setiap sisi"
 }

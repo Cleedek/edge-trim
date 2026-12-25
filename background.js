@@ -55,10 +55,10 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 
 async function run(action, src, target) {
   await TrimI18n.load();
-  const { faint } = await chrome.storage.local.get({ faint: 'exact' });
+  const { faint, padding } = await chrome.storage.local.get({ faint: 'exact', padding: EdgeTrim.NO_PADDING });
   const { blob, name } = await loadImage(src, target);
   let res;
-  try { res = await EdgeTrim.trimBlob(blob, faint); }
+  try { res = await EdgeTrim.trimBlob(blob, faint, padding); }
   catch (e) {
     // Many "Download" buttons lead to a page with a countdown first, not to the picture.
     throw new Error(action === 'link'
@@ -66,18 +66,20 @@ async function run(action, src, target) {
       : t('This file type can’t be trimmed.'));
   }
   if (res.status === 'empty') throw new Error(t('The picture is fully transparent, there’s nothing to keep.'));
-  if (res.status === 'tight') return toast(target, t('Already tight, nothing to trim.'));
+  if (!res.blob) return toast(target, t('Already tight, nothing to trim.'));
 
-  const size = { w: res.box.w, h: res.box.h };
+  const { size } = res;
+  // A tight picture that only got its padding isn't counted as trimmed.
+  const done = (text) => (res.status === 'tight' ? toast(target, text) : trimmed(target, res, text));
   const dataUrl = await toDataUrl(res.blob);
   if (action === 'copy' && target) {
     const [{ result: copied } = {}] = await chrome.scripting.executeScript({ target, func: copyInPage, args: [dataUrl] }).catch(() => []);
-    if (copied) return trimmed(target, res, t('Copied the trimmed image ({w} × {h} px).', size));
+    if (copied) return done(t('Copied the trimmed image ({w} × {h} px).', size));
     await save(dataUrl, name);
-    return trimmed(target, res, t('This page doesn’t allow copying, so the image was saved instead.'));
+    return done(t('This page doesn’t allow copying, so the image was saved instead.'));
   }
   await save(dataUrl, name);
-  trimmed(target, res, t('Saved the trimmed image ({w} × {h} px).', size));
+  done(t('Saved the trimmed image ({w} × {h} px).', size));
 }
 
 // From the worker first (it can reach any site). If the server says no, the page tries
@@ -184,7 +186,7 @@ chrome.downloads.onChanged.addListener((delta) => {
 });
 
 async function trimDownload(id) {
-  const { autoTrim, faint } = await chrome.storage.local.get({ autoTrim: false, faint: 'exact' });
+  const { autoTrim, faint, padding } = await chrome.storage.local.get({ autoTrim: false, faint: 'exact', padding: EdgeTrim.NO_PADDING });
   // Turning the setting on asks for access to all sites (popup.js); taken back later, it rests.
   if (!autoTrim || !(await chrome.permissions.contains(ALL_SITES))) return;
   const [item] = await chrome.downloads.search({ id });
@@ -198,7 +200,8 @@ async function trimDownload(id) {
   const blob = await loadDownload(item, target);
   if (!blob) return toast(target, kept, true);
   if (await isAnimated(blob)) return toast(target, t('Animated picture, so it stays as it was.'));
-  const res = await EdgeTrim.trimBlob(blob, faint).catch(() => null);
+  const res = await EdgeTrim.trimBlob(blob, faint, padding).catch(() => null);
+  // Padding alone is no reason to replace a download: an ordinary photo would get a see-through border.
   if (res?.status === 'tight') return toast(target, t('Already tight, nothing to trim.'));
   if (res?.status !== 'trimmed') return toast(target, kept, true);
 
@@ -214,7 +217,7 @@ async function trimDownload(id) {
     await chrome.downloads.download({ url: originalUrl, filename: name, conflictAction: 'uniquify', saveAs: false });
     return toast(target, kept, true);
   }
-  trimmed(target, res, t('Trimmed the downloaded picture ({w} × {h} px).', { w: res.box.w, h: res.box.h }));
+  trimmed(target, res, t('Trimmed the downloaded picture ({w} × {h} px).', res.size));
 }
 
 // The tab the download came from: a blob: link only opens there, and it has the site's cookies.

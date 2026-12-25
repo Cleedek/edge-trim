@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "ไม่ต้องนำรูปมาที่นี่ก็ได้ บนเว็บไซต์ใดก็ได้ คลิกขวาที่รูปแล้วเลือก {label}",
   "Guide": "คู่มือ",
   "Drop pictures from the web here or click to choose": "ลากรูปภาพจากเว็บมาวางที่นี่ หรือคลิกเพื่อเลือก",
-  "Drop pictures for the shadow from the web here or click to choose": "ลากรูปภาพจากเว็บที่จะใส่เงามาวางที่นี่ หรือคลิกเพื่อเลือก"
+  "Drop pictures for the shadow from the web here or click to choose": "ลากรูปภาพจากเว็บที่จะใส่เงามาวางที่นี่ หรือคลิกเพื่อเลือก",
+  "Padding": "ระยะขอบ",
+  "None": "ไม่มี",
+  "Custom": "กำหนดเอง",
+  "Nothing to trim, padding added.": "ไม่มีอะไรต้องตัด เพิ่มระยะขอบแล้ว",
+  "Adds the same empty space on every side.": "เพิ่มพื้นที่ว่างเท่ากันทุกด้าน",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "เพิ่มพื้นที่ว่างทุกด้าน คิดเป็นเปอร์เซ็นต์ของด้านที่ยาวกว่าของรูปภาพ",
+  "Before": "ก่อน",
+  "After": "หลัง",
+  "{n} px on each side": "ด้านละ {n} px"
 }

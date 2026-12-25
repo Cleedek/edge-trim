@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Slik ti ni treba nositi sem. Na katerem koli spletnem mestu klikni sliko z desno tipko in izberi {label}.",
   "Guide": "Vodnik",
   "Drop pictures from the web here or click to choose": "Spusti sem slike s spleta ali klikni in izberi",
-  "Drop pictures for the shadow from the web here or click to choose": "Spusti sem slike s spleta za senco ali klikni in izberi"
+  "Drop pictures for the shadow from the web here or click to choose": "Spusti sem slike s spleta za senco ali klikni in izberi",
+  "Padding": "Rob",
+  "None": "Brez",
+  "Custom": "Po meri",
+  "Nothing to trim, padding added.": "Ni bilo kaj obrezati, rob je dodan.",
+  "Adds the same empty space on every side.": "Doda enako praznega prostora na vsaki strani.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Doda prazen prostor na vsaki strani, kot delež daljše stranice slike.",
+  "Before": "Prej",
+  "After": "Potem",
+  "{n} px on each side": "{n} px na vsaki strani"
 }

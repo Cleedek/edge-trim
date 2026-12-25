@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Не е нужно да носиш картинките тук. На който и да е сайт кликни с десния бутон върху картинка и избери {label}.",
   "Guide": "Ръководство",
   "Drop pictures from the web here or click to choose": "Пусни картинки от уеб тук или кликни, за да избереш",
-  "Drop pictures for the shadow from the web here or click to choose": "Пусни тук картинки от уеб за сянката или кликни, за да избереш"
+  "Drop pictures for the shadow from the web here or click to choose": "Пусни тук картинки от уеб за сянката или кликни, за да избереш",
+  "Padding": "Отстояние",
+  "None": "Без",
+  "Custom": "Друго",
+  "Nothing to trim, padding added.": "Нямаше какво да се изреже, отстоянието е добавено.",
+  "Adds the same empty space on every side.": "Добавя еднакво празно място от всяка страна.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Добавя празно място от всяка страна, като дял от по-дългата страна на картинката.",
+  "Before": "Преди",
+  "After": "След",
+  "{n} px on each side": "{n} px от всяка страна"
 }

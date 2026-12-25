@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Nu trebuie să aduci imaginile aici. Pe orice site, dă clic dreapta pe o imagine și alege {label}.",
   "Guide": "Ghid",
   "Drop pictures from the web here or click to choose": "Trage aici imagini de pe web sau dă clic pentru a alege",
-  "Drop pictures for the shadow from the web here or click to choose": "Trage aici imagini de pe web pentru umbră sau dă clic pentru a alege"
+  "Drop pictures for the shadow from the web here or click to choose": "Trage aici imagini de pe web pentru umbră sau dă clic pentru a alege",
+  "Padding": "Margine",
+  "None": "Fără",
+  "Custom": "Alta",
+  "Nothing to trim, padding added.": "Nimic de decupat, marginea a fost adăugată.",
+  "Adds the same empty space on every side.": "Adaugă același spațiu gol pe fiecare parte.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Adaugă spațiu gol pe fiecare parte, ca procent din latura mai lungă a imaginii.",
+  "Before": "Înainte",
+  "After": "După",
+  "{n} px on each side": "{n} px pe fiecare parte"
 }

@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Не обязательно приносить картинки сюда. На любом сайте нажми на картинку правой кнопкой и выбери {label}.",
   "Guide": "Руководство",
   "Drop pictures from the web here or click to choose": "Перетащи сюда картинки из интернета или нажми, чтобы выбрать",
-  "Drop pictures for the shadow from the web here or click to choose": "Перетащи сюда картинки из интернета для тени или нажми, чтобы выбрать"
+  "Drop pictures for the shadow from the web here or click to choose": "Перетащи сюда картинки из интернета для тени или нажми, чтобы выбрать",
+  "Padding": "Отступ",
+  "None": "Нет",
+  "Custom": "Другой",
+  "Nothing to trim, padding added.": "Обрезать было нечего, отступ добавлен.",
+  "Adds the same empty space on every side.": "Добавляет одинаковое пустое место с каждой стороны.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Добавляет пустое место с каждой стороны, как долю длинной стороны картинки.",
+  "Before": "До",
+  "After": "После",
+  "{n} px on each side": "{n} px с каждой стороны"
 }

@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Hindi mo kailangang dalhin dito ang mga larawan. Sa kahit anong website, i-right-click ang larawan at piliin ang {label}.",
   "Guide": "Gabay",
   "Drop pictures from the web here or click to choose": "I-drop dito ang mga larawan mula sa web o i-click para pumili",
-  "Drop pictures for the shadow from the web here or click to choose": "I-drop dito ang mga larawan mula sa web na lalagyan ng anino o i-click para pumili"
+  "Drop pictures for the shadow from the web here or click to choose": "I-drop dito ang mga larawan mula sa web na lalagyan ng anino o i-click para pumili",
+  "Padding": "Palugit",
+  "None": "Wala",
+  "Custom": "Iba pa",
+  "Nothing to trim, padding added.": "Walang ita-trim, nilagyan ng palugit.",
+  "Adds the same empty space on every side.": "Nagdaragdag ng parehong bakanteng espasyo sa bawat gilid.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Nagdaragdag ng bakanteng espasyo sa bawat gilid, bilang porsiyento ng mas mahabang gilid ng larawan.",
+  "Before": "Bago",
+  "After": "Pagkatapos",
+  "{n} px on each side": "{n} px sa bawat gilid"
 }

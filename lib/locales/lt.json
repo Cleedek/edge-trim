@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Paveikslėlių nereikia nešti čia. Bet kurioje svetainėje dešiniuoju mygtuku spustelėk paveikslėlį ir pasirink {label}.",
   "Guide": "Vadovas",
   "Drop pictures from the web here or click to choose": "Nutempk paveikslėlius iš interneto čia arba spustelėk ir pasirink",
-  "Drop pictures for the shadow from the web here or click to choose": "Nutempk čia paveikslėlius iš interneto šešėliui arba spustelėk ir pasirink"
+  "Drop pictures for the shadow from the web here or click to choose": "Nutempk čia paveikslėlius iš interneto šešėliui arba spustelėk ir pasirink",
+  "Padding": "Paraštė",
+  "None": "Jokios",
+  "Custom": "Kita",
+  "Nothing to trim, padding added.": "Nebuvo ką apkirpti, paraštė pridėta.",
+  "Adds the same empty space on every side.": "Prideda vienodai tuščios vietos kiekvienoje pusėje.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Prideda tuščios vietos kiekvienoje pusėje, kaip ilgesniosios paveikslėlio kraštinės dalį.",
+  "Before": "Prieš",
+  "After": "Po",
+  "{n} px on each side": "{n} px kiekvienoje pusėje"
 }

@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "画像をここに持ってくる必要はありません。どのサイトでも画像を右クリックして {label} を選べます。",
   "Guide": "ガイド",
   "Drop pictures from the web here or click to choose": "ウェブの画像をここにドロップ、またはクリックして選択",
-  "Drop pictures for the shadow from the web here or click to choose": "影を付けるウェブの画像をここにドロップ、またはクリックして選択"
+  "Drop pictures for the shadow from the web here or click to choose": "影を付けるウェブの画像をここにドロップ、またはクリックして選択",
+  "Padding": "余白",
+  "None": "なし",
+  "Custom": "指定",
+  "Nothing to trim, padding added.": "トリミングは不要でした。余白を追加しました。",
+  "Adds the same empty space on every side.": "すべての辺に同じ幅の余白を追加します。",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "画像の長辺に対する割合で、すべての辺に余白を追加します。",
+  "Before": "前",
+  "After": "後",
+  "{n} px on each side": "各辺に {n} px"
 }

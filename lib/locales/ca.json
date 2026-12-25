@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "No cal portar les imatges aquí. A qualsevol web, fes clic dret en una imatge i tria {label}.",
   "Guide": "Guia",
   "Drop pictures from the web here or click to choose": "Deixa anar imatges del web aquí o fes clic per triar-ne",
-  "Drop pictures for the shadow from the web here or click to choose": "Deixa anar aquí imatges del web per a l'ombra o fes clic per triar-ne"
+  "Drop pictures for the shadow from the web here or click to choose": "Deixa anar aquí imatges del web per a l'ombra o fes clic per triar-ne",
+  "Padding": "Marge",
+  "None": "Cap",
+  "Custom": "Altre",
+  "Nothing to trim, padding added.": "No hi havia res a retallar, s'ha afegit el marge.",
+  "Adds the same empty space on every side.": "Afegeix el mateix espai buit a cada costat.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Afegeix espai buit a cada costat, com a percentatge del costat més llarg de la imatge.",
+  "Before": "Abans",
+  "After": "Després",
+  "{n} px on each side": "{n} px a cada costat"
 }

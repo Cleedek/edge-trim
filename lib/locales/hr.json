@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Ne moraš donositi slike ovamo. Na bilo kojoj stranici klikni desnom tipkom na sliku i odaberi {label}.",
   "Guide": "Vodič",
   "Drop pictures from the web here or click to choose": "Ispusti slike s weba ovdje ili klikni za odabir",
-  "Drop pictures for the shadow from the web here or click to choose": "Ispusti slike s weba za sjenu ovdje ili klikni za odabir"
+  "Drop pictures for the shadow from the web here or click to choose": "Ispusti slike s weba za sjenu ovdje ili klikni za odabir",
+  "Padding": "Margina",
+  "None": "Bez",
+  "Custom": "Vlastita",
+  "Nothing to trim, padding added.": "Nije bilo što obrezati, margina je dodana.",
+  "Adds the same empty space on every side.": "Dodaje jednak prazan prostor sa svake strane.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Dodaje prazan prostor sa svake strane, kao udio dulje stranice slike.",
+  "Before": "Prije",
+  "After": "Poslije",
+  "{n} px on each side": "{n} px sa svake strane"
 }

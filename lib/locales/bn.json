@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "ছবি এখানে আনার দরকার নেই। যেকোনো ওয়েবসাইটে ছবিতে রাইট-ক্লিক করে {label} বেছে নিন।",
   "Guide": "গাইড",
   "Drop pictures from the web here or click to choose": "ওয়েব থেকে ছবি এখানে ছেড়ে দিন বা বেছে নিতে ক্লিক করুন",
-  "Drop pictures for the shadow from the web here or click to choose": "ছায়ার জন্য ওয়েব থেকে ছবি এখানে ছেড়ে দিন বা বেছে নিতে ক্লিক করুন"
+  "Drop pictures for the shadow from the web here or click to choose": "ছায়ার জন্য ওয়েব থেকে ছবি এখানে ছেড়ে দিন বা বেছে নিতে ক্লিক করুন",
+  "Padding": "প্যাডিং",
+  "None": "নেই",
+  "Custom": "কাস্টম",
+  "Nothing to trim, padding added.": "ছাঁটার কিছু ছিল না, প্যাডিং যোগ হয়েছে।",
+  "Adds the same empty space on every side.": "প্রতিটি পাশে সমান ফাঁকা জায়গা যোগ করে।",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "প্রতিটি পাশে ফাঁকা জায়গা যোগ করে, ছবির লম্বা পাশের শতাংশ হিসেবে।",
+  "Before": "আগে",
+  "After": "পরে",
+  "{n} px on each side": "প্রতিটি পাশে {n} px"
 }

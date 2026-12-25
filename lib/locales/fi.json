@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Kuvia ei tarvitse tuoda tänne. Klikkaa millä tahansa sivustolla kuvaa hiiren oikealla ja valitse {label}.",
   "Guide": "Opas",
   "Drop pictures from the web here or click to choose": "Pudota kuvat verkosta tähän tai valitse klikkaamalla",
-  "Drop pictures for the shadow from the web here or click to choose": "Pudota varjostettavat kuvat verkosta tähän tai valitse klikkaamalla"
+  "Drop pictures for the shadow from the web here or click to choose": "Pudota varjostettavat kuvat verkosta tähän tai valitse klikkaamalla",
+  "Padding": "Reunus",
+  "None": "Ei",
+  "Custom": "Oma",
+  "Nothing to trim, padding added.": "Ei rajattavaa, reunus lisätty.",
+  "Adds the same empty space on every side.": "Lisää saman verran tyhjää tilaa joka reunalle.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Lisää tyhjää tilaa joka reunalle osuutena kuvan pidemmästä sivusta.",
+  "Before": "Ennen",
+  "After": "Jälkeen",
+  "{n} px on each side": "{n} px joka reunalla"
 }

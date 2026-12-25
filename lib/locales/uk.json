@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Не обов’язково приносити зображення сюди. На будь-якому сайті клацни правою кнопкою на зображення й вибери {label}.",
   "Guide": "Посібник",
   "Drop pictures from the web here or click to choose": "Перетягни сюди зображення з інтернету або клацни, щоб вибрати",
-  "Drop pictures for the shadow from the web here or click to choose": "Перетягни сюди зображення з інтернету для тіні або клацни, щоб вибрати"
+  "Drop pictures for the shadow from the web here or click to choose": "Перетягни сюди зображення з інтернету для тіні або клацни, щоб вибрати",
+  "Padding": "Відступ",
+  "None": "Немає",
+  "Custom": "Інший",
+  "Nothing to trim, padding added.": "Обрізати нічого, відступ додано.",
+  "Adds the same empty space on every side.": "Додає однакове порожнє місце з кожного боку.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Додає порожнє місце з кожного боку, як частку довшої сторони зображення.",
+  "Before": "До",
+  "After": "Після",
+  "{n} px on each side": "{n} px з кожного боку"
 }

@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Du musst Bilder nicht hierher bringen. Klick auf einer beliebigen Website mit der rechten Maustaste auf ein Bild und wähl {label}.",
   "Guide": "Anleitung",
   "Drop pictures from the web here or click to choose": "Bilder aus dem Web hier ablegen oder zum Auswählen klicken",
-  "Drop pictures for the shadow from the web here or click to choose": "Bilder aus dem Web für den Schatten hier ablegen oder zum Auswählen klicken"
+  "Drop pictures for the shadow from the web here or click to choose": "Bilder aus dem Web für den Schatten hier ablegen oder zum Auswählen klicken",
+  "Padding": "Rand",
+  "None": "Keiner",
+  "Custom": "Eigener",
+  "Nothing to trim, padding added.": "Nichts zuzuschneiden, Rand hinzugefügt.",
+  "Adds the same empty space on every side.": "Fügt auf jeder Seite gleich viel leeren Raum hinzu.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Fügt auf jeder Seite leeren Raum hinzu, als Anteil der längeren Bildseite.",
+  "Before": "Vorher",
+  "After": "Nachher",
+  "{n} px on each side": "{n} px auf jeder Seite"
 }

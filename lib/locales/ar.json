@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "لا حاجة لإحضار الصور إلى هنا. في أي موقع، انقر بزر الماوس الأيمن على صورة واختر {label}.",
   "Guide": "الدليل",
   "Drop pictures from the web here or click to choose": "أفلِت الصور من الويب هنا أو انقر للاختيار",
-  "Drop pictures for the shadow from the web here or click to choose": "أفلِت هنا من الويب الصور التي تريد إضافة ظل لها أو انقر للاختيار"
+  "Drop pictures for the shadow from the web here or click to choose": "أفلِت هنا من الويب الصور التي تريد إضافة ظل لها أو انقر للاختيار",
+  "Padding": "الهامش",
+  "None": "بدون",
+  "Custom": "مخصص",
+  "Nothing to trim, padding added.": "لا شيء لاقتصاصه، وأُضيف الهامش.",
+  "Adds the same empty space on every side.": "يضيف المساحة الفارغة نفسها على كل جانب.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "يضيف مساحة فارغة على كل جانب، كنسبة من الضلع الأطول للصورة.",
+  "Before": "قبل",
+  "After": "بعد",
+  "{n} px on each side": "{n} px على كل جانب"
 }

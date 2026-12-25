@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Зургаа энд авчрах шаардлагагүй. Дурын вэбсайт дээр зураг дээр баруун товчоор дараад {label}-г сонгоорой.",
   "Guide": "Заавар",
   "Drop pictures from the web here or click to choose": "Вэбээс зургаа энд чирж тавих эсвэл дарж сонгоно уу",
-  "Drop pictures for the shadow from the web here or click to choose": "Сүүдэр нэмэх зургаа вэбээс энд чирж тавих эсвэл дарж сонгоно уу"
+  "Drop pictures for the shadow from the web here or click to choose": "Сүүдэр нэмэх зургаа вэбээс энд чирж тавих эсвэл дарж сонгоно уу",
+  "Padding": "Захын зай",
+  "None": "Үгүй",
+  "Custom": "Өөр",
+  "Nothing to trim, padding added.": "Тайрах зүйл байсангүй, захын зай нэмсэн.",
+  "Adds the same empty space on every side.": "Тал бүрд ижил хэмжээний хоосон зай нэмнэ.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Тал бүрд хоосон зай нэмнэ, хэмжээг зургийн урт талаас хувиар тооцно.",
+  "Before": "Өмнө",
+  "After": "Дараа",
+  "{n} px on each side": "Тал бүрд {n} px"
 }

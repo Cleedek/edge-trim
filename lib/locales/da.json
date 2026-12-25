@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Du behøver ikke tage billeder med herhen. Højreklik på et billede på et hvilket som helst website, og vælg {label}.",
   "Guide": "Guide",
   "Drop pictures from the web here or click to choose": "Slip billeder fra nettet her, eller klik for at vælge",
-  "Drop pictures for the shadow from the web here or click to choose": "Slip billeder fra nettet til skyggen her, eller klik for at vælge"
+  "Drop pictures for the shadow from the web here or click to choose": "Slip billeder fra nettet til skyggen her, eller klik for at vælge",
+  "Padding": "Margen",
+  "None": "Ingen",
+  "Custom": "Tilpasset",
+  "Nothing to trim, padding added.": "Intet at beskære, margen tilføjet.",
+  "Adds the same empty space on every side.": "Tilføjer den samme tomme plads på alle sider.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Tilføjer tom plads på alle sider som en andel af billedets længste side.",
+  "Before": "Før",
+  "After": "Efter",
+  "{n} px on each side": "{n} px på hver side"
 }

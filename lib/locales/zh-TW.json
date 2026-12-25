@@ -232,5 +232,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "不用把圖片拿到這裡。在任何網站上對圖片按右鍵，選擇 {label} 即可。",
   "Guide": "使用指南",
   "Drop pictures from the web here or click to choose": "將網頁上的圖片拖放到這裡，或點選以選擇",
-  "Drop pictures for the shadow from the web here or click to choose": "將網頁上要加上陰影的圖片拖放到這裡，或點選以選擇"
+  "Drop pictures for the shadow from the web here or click to choose": "將網頁上要加上陰影的圖片拖放到這裡，或點選以選擇",
+  "Padding": "邊距",
+  "None": "無",
+  "Custom": "自訂",
+  "Nothing to trim, padding added.": "不需要裁切，已加上邊距。",
+  "Adds the same empty space on every side.": "在每一邊加上相同的留白。",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "依圖片長邊的百分比，在每一邊加上留白。",
+  "Before": "之前",
+  "After": "之後",
+  "{n} px on each side": "每邊 {n} px"
 }

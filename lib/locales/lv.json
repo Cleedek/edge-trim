@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Attēli nav jānes šurp. Jebkurā vietnē ar labo pogu noklikšķini uz attēla un izvēlies {label}.",
   "Guide": "Ceļvedis",
   "Drop pictures from the web here or click to choose": "Ievelc attēlus no tīmekļa šeit vai noklikšķini, lai izvēlētos",
-  "Drop pictures for the shadow from the web here or click to choose": "Ievelc šeit attēlus no tīmekļa ēnai vai noklikšķini, lai izvēlētos"
+  "Drop pictures for the shadow from the web here or click to choose": "Ievelc šeit attēlus no tīmekļa ēnai vai noklikšķini, lai izvēlētos",
+  "Padding": "Atstarpe",
+  "None": "Nav",
+  "Custom": "Cita",
+  "Nothing to trim, padding added.": "Nebija ko apgriezt, atstarpe pievienota.",
+  "Adds the same empty space on every side.": "Pievieno vienādu tukšu vietu katrā pusē.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Pievieno tukšu vietu katrā pusē kā daļu no attēla garākās malas.",
+  "Before": "Pirms",
+  "After": "Pēc",
+  "{n} px on each side": "{n} px katrā pusē"
 }

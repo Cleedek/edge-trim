@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "ಚಿತ್ರಗಳನ್ನು ಇಲ್ಲಿಗೆ ತರಬೇಕಿಲ್ಲ. ಯಾವುದೇ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಚಿತ್ರದ ಮೇಲೆ ಬಲ ಕ್ಲಿಕ್ ಮಾಡಿ {label} ಆರಿಸಿ.",
   "Guide": "ಮಾರ್ಗದರ್ಶಿ",
   "Drop pictures from the web here or click to choose": "ವೆಬ್‌ನಿಂದ ಚಿತ್ರಗಳನ್ನು ಇಲ್ಲಿ ಬಿಡಿ ಅಥವಾ ಆರಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ",
-  "Drop pictures for the shadow from the web here or click to choose": "ನೆರಳಿಗಾಗಿ ವೆಬ್‌ನಿಂದ ಚಿತ್ರಗಳನ್ನು ಇಲ್ಲಿ ಬಿಡಿ ಅಥವಾ ಆರಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ"
+  "Drop pictures for the shadow from the web here or click to choose": "ನೆರಳಿಗಾಗಿ ವೆಬ್‌ನಿಂದ ಚಿತ್ರಗಳನ್ನು ಇಲ್ಲಿ ಬಿಡಿ ಅಥವಾ ಆರಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ",
+  "Padding": "ಪ್ಯಾಡಿಂಗ್",
+  "None": "ಇಲ್ಲ",
+  "Custom": "ಕಸ್ಟಮ್",
+  "Nothing to trim, padding added.": "ಕ್ರಾಪ್ ಮಾಡಲು ಏನೂ ಇರಲಿಲ್ಲ, ಪ್ಯಾಡಿಂಗ್ ಸೇರಿಸಲಾಗಿದೆ.",
+  "Adds the same empty space on every side.": "ಪ್ರತಿ ಬದಿಯಲ್ಲೂ ಒಂದೇ ಅಳತೆಯ ಖಾಲಿ ಜಾಗ ಸೇರಿಸುತ್ತದೆ.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "ಪ್ರತಿ ಬದಿಯಲ್ಲೂ ಖಾಲಿ ಜಾಗ ಸೇರಿಸುತ್ತದೆ, ಚಿತ್ರದ ಉದ್ದವಾದ ಬದಿಯ ಶೇಕಡಾವಾರು ಪ್ರಕಾರ.",
+  "Before": "ಮೊದಲು",
+  "After": "ನಂತರ",
+  "{n} px on each side": "ಪ್ರತಿ ಬದಿಯಲ್ಲಿ {n} px"
 }

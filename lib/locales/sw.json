@@ -230,5 +230,14 @@
   "No need to bring pictures here. On any website, right-click a picture and choose {label}.": "Hakuna haja ya kuleta picha hapa. Kwenye tovuti yoyote, bofya kulia picha na uchague {label}.",
   "Guide": "Mwongozo",
   "Drop pictures from the web here or click to choose": "Dondosha picha kutoka kwenye wavuti hapa au ubofye ili uchague",
-  "Drop pictures for the shadow from the web here or click to choose": "Dondosha picha za kuwekewa kivuli kutoka kwenye wavuti hapa au ubofye ili uchague"
+  "Drop pictures for the shadow from the web here or click to choose": "Dondosha picha za kuwekewa kivuli kutoka kwenye wavuti hapa au ubofye ili uchague",
+  "Padding": "Nafasi ya pembeni",
+  "None": "Hakuna",
+  "Custom": "Nyingine",
+  "Nothing to trim, padding added.": "Hakukuwa na cha kupunguza, nafasi ya pembeni imewekwa.",
+  "Adds the same empty space on every side.": "Huongeza nafasi tupu sawa kila upande.",
+  "Adds empty space on every side, as a share of the picture’s longer side.": "Huongeza nafasi tupu kila upande, kama asilimia ya upande mrefu wa picha.",
+  "Before": "Kabla",
+  "After": "Baada",
+  "{n} px on each side": "{n} px kila upande"
 }
