@@ -239,5 +239,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "이미지의 긴 변을 기준으로 한 비율만큼 모든 면에 빈 공간을 추가해요.",
   "Before": "전",
   "After": "후",
-  "{n} px on each side": "각 면에 {n} px"
+  "{n} px on each side": "각 면에 {n} px",
+  "Fine-tune trimming": "자르기 세부 조정",
+  "Trim everything under": "이 값 미만 모두 자르기",
+  "{n}% opacity": "불투명도 {n}%",
+  "Under {n}%": "{n}% 미만",
+  "No stray spots": "떨어진 점 무시",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "숫자가 클수록 더 많이 잘라 내요. 결과를 확인하세요. 부드러운 그림자까지 잘릴 수 있어요.",
+  "Ignore stray spots": "떨어진 작은 점 무시",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "그림에서 멀리 떨어진 작은 점 때문에 주변에 빈 공간이 남지 않아요. 자동으로 자르는 다운로드에서는 결과를 먼저 확인할 수 없어서 점을 그대로 둬요.",
+  "Something tiny is keeping empty space here.": "아주 작은 무언가 때문에 여기에 빈 공간이 남아 있어요.",
+  "Ignore it": "무시하기",
+  "Back to default": "기본값으로 되돌리기"
 }

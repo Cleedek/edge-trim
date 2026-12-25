@@ -239,5 +239,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Prideda tuščios vietos kiekvienoje pusėje, kaip ilgesniosios paveikslėlio kraštinės dalį.",
   "Before": "Prieš",
   "After": "Po",
-  "{n} px on each side": "{n} px kiekvienoje pusėje"
+  "{n} px on each side": "{n} px kiekvienoje pusėje",
+  "Fine-tune trimming": "Tikslus apkirpimo derinimas",
+  "Trim everything under": "Apkirpti viską, kas mažiau nei",
+  "{n}% opacity": "{n} % neskaidrumo",
+  "Under {n}%": "Mažiau nei {n} %",
+  "No stray spots": "Be pavienių dėmelių",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Didesnis skaičius nukerpa daugiau. Patikrink rezultatą: gali būti nukirptas ir švelnus šešėlis.",
+  "Ignore stray spots": "Nepaisyti pavienių dėmelių",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Mažytės dėmelės toli nuo paveikslėlio nebelaiko aplink jį tuščios vietos. Automatiškai apkirptuose atsisiuntimuose jos lieka, nes rezultato negali patikrinti iš anksto.",
+  "Something tiny is keeping empty space here.": "Kažkas mažyčio čia laiko tuščią vietą.",
+  "Ignore it": "Nepaisyti",
+  "Back to default": "Grąžinti numatytuosius"
 }

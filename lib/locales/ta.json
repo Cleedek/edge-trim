@@ -239,5 +239,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "ஒவ்வொரு பக்கத்திலும் வெற்று இடத்தைச் சேர்க்கும், படத்தின் நீளமான பக்கத்தின் சதவீதமாக.",
   "Before": "முன்",
   "After": "பின்",
-  "{n} px on each side": "ஒவ்வொரு பக்கத்திலும் {n} px"
+  "{n} px on each side": "ஒவ்வொரு பக்கத்திலும் {n} px",
+  "Fine-tune trimming": "டிரிம் நுண் அமைப்பு",
+  "Trim everything under": "இதற்குக் கீழுள்ள அனைத்தையும் நீக்கு",
+  "{n}% opacity": "{n}% ஒளிபுகாமை",
+  "Under {n}%": "{n}% க்குக் கீழ்",
+  "No stray spots": "தனித்த புள்ளிகள் இல்லை",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "பெரிய எண் அதிகமாக வெட்டும். முடிவைச் சரிபார்க்கவும்: மென்மையான நிழலும் வெட்டப்படலாம்.",
+  "Ignore stray spots": "தனித்த புள்ளிகளைப் புறக்கணி",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "படத்திலிருந்து தொலைவில் உள்ள சிறு புள்ளிகள் இனி அதைச் சுற்றி வெற்று இடத்தை வைத்திருக்காது. தானாக டிரிம் செய்யப்படும் பதிவிறக்கங்களில் அவை அப்படியே இருக்கும், ஏனெனில் முடிவை முன்பே சரிபார்க்க முடியாது.",
+  "Something tiny is keeping empty space here.": "மிகச் சிறிய ஒன்று இங்கே வெற்று இடத்தை வைத்திருக்கிறது.",
+  "Ignore it": "புறக்கணி",
+  "Back to default": "இயல்புநிலைக்குத் திரும்பு"
 }

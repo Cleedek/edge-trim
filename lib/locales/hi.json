@@ -239,5 +239,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "हर तरफ़ खाली जगह जोड़ता है, तस्वीर की लंबी भुजा के प्रतिशत के हिसाब से।",
   "Before": "पहले",
   "After": "बाद में",
-  "{n} px on each side": "हर तरफ़ {n} px"
+  "{n} px on each side": "हर तरफ़ {n} px",
+  "Fine-tune trimming": "क्रॉपिंग बारीकी से सेट करें",
+  "Trim everything under": "इससे कम सब कुछ हटाएं",
+  "{n}% opacity": "{n}% ओपेसिटी",
+  "Under {n}%": "{n}% से कम",
+  "No stray spots": "बिना बिखरे धब्बों के",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "बड़ी संख्या ज़्यादा हटाती है। नतीजा जांच लें: हल्की शैडो भी कट सकती है।",
+  "Ignore stray spots": "बिखरे धब्बे अनदेखा करें",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "तस्वीर से दूर के छोटे धब्बे अब उसके चारों ओर खाली जगह नहीं बनाए रखते। अपने आप क्रॉप हुए डाउनलोड में वे बने रहते हैं, क्योंकि आप पहले नतीजा नहीं जांच सकते।",
+  "Something tiny is keeping empty space here.": "कोई बहुत छोटी चीज़ यहां खाली जगह बनाए हुए है।",
+  "Ignore it": "अनदेखा करें",
+  "Back to default": "डिफ़ॉल्ट पर लौटें"
 }

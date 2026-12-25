@@ -239,5 +239,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Menambah ruang kosong di setiap sisi, sebagai peratusan sisi terpanjang gambar.",
   "Before": "Sebelum",
   "After": "Selepas",
-  "{n} px on each side": "{n} px di setiap sisi"
+  "{n} px on each side": "{n} px di setiap sisi",
+  "Fine-tune trimming": "Perhalusi pemangkasan",
+  "Trim everything under": "Pangkas semua di bawah",
+  "{n}% opacity": "Kelegapan {n}%",
+  "Under {n}%": "Di bawah {n}%",
+  "No stray spots": "Tanpa tompok sesat",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Nombor lebih tinggi memangkas lebih banyak. Semak hasilnya: bayang lembut juga boleh terpotong.",
+  "Ignore stray spots": "Abaikan tompok sesat",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Tompok kecil yang jauh daripada gambar tidak lagi mengekalkan ruang kosong di sekelilingnya. Dalam muat turun yang dipangkas secara automatik tompok itu kekal, kerana hasilnya tidak boleh disemak dahulu.",
+  "Something tiny is keeping empty space here.": "Sesuatu yang sangat kecil mengekalkan ruang kosong di sini.",
+  "Ignore it": "Abaikan",
+  "Back to default": "Kembali kepada lalai"
 }

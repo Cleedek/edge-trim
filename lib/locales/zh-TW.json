@@ -241,5 +241,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "依圖片長邊的百分比，在每一邊加上留白。",
   "Before": "之前",
   "After": "之後",
-  "{n} px on each side": "每邊 {n} px"
+  "{n} px on each side": "每邊 {n} px",
+  "Fine-tune trimming": "微調裁切",
+  "Trim everything under": "裁掉所有低於",
+  "{n}% opacity": "不透明度 {n}%",
+  "Under {n}%": "低於 {n}%",
+  "No stray spots": "忽略零散小點",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "數值越大，裁掉越多。請檢查結果：柔和的陰影也可能被裁掉。",
+  "Ignore stray spots": "忽略零散小點",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "遠離圖片的小點不會再讓周圍留下空白。自動裁切的下載內容仍會保留它們，因為無法事先檢查結果。",
+  "Something tiny is keeping empty space here.": "有個很小的東西讓這裡留下了空白。",
+  "Ignore it": "忽略它",
+  "Back to default": "恢復預設"
 }

@@ -239,5 +239,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "يضيف مساحة فارغة على كل جانب، كنسبة من الضلع الأطول للصورة.",
   "Before": "قبل",
   "After": "بعد",
-  "{n} px on each side": "{n} px على كل جانب"
+  "{n} px on each side": "{n} px على كل جانب",
+  "Fine-tune trimming": "ضبط دقيق للاقتصاص",
+  "Trim everything under": "إزالة كل ما دون",
+  "{n}% opacity": "عتامة {n}%",
+  "Under {n}%": "أقل من {n}%",
+  "No stray spots": "بلا بقع شاردة",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "كلما زاد الرقم زاد ما يُزال. تحقّق من النتيجة: فقد يُزال ظل ناعم أيضًا.",
+  "Ignore stray spots": "تجاهل البقع الشاردة",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "لم تعد البقع الصغيرة البعيدة عن الصورة تُبقي مساحة فارغة حولها. أما التنزيلات التي تُقتصّ تلقائيًا فتبقى فيها، لأنه لا يمكنك التحقق من النتيجة أولًا.",
+  "Something tiny is keeping empty space here.": "شيء صغير جدًا يُبقي مساحة فارغة هنا.",
+  "Ignore it": "تجاهله",
+  "Back to default": "العودة إلى الافتراضي"
 }

@@ -239,5 +239,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Fügt auf jeder Seite leeren Raum hinzu, als Anteil der längeren Bildseite.",
   "Before": "Vorher",
   "After": "Nachher",
-  "{n} px on each side": "{n} px auf jeder Seite"
+  "{n} px on each side": "{n} px auf jeder Seite",
+  "Fine-tune trimming": "Zuschnitt fein einstellen",
+  "Trim everything under": "Alles entfernen unter",
+  "{n}% opacity": "{n} % Deckkraft",
+  "Under {n}%": "Unter {n} %",
+  "No stray spots": "Ohne verirrte Flecken",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Eine höhere Zahl entfernt mehr. Ergebnis prüfen: Auch ein weicher Schatten kann wegfallen.",
+  "Ignore stray spots": "Verirrte Flecken ignorieren",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Winzige Flecken weit weg vom Motiv halten keinen leeren Raum mehr fest. Bei automatisch zugeschnittenen Downloads bleiben sie, weil sich das Ergebnis vorher nicht prüfen lässt.",
+  "Something tiny is keeping empty space here.": "Etwas Winziges hält hier leeren Raum fest.",
+  "Ignore it": "Ignorieren",
+  "Back to default": "Auf Standard zurücksetzen"
 }

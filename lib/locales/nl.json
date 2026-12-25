@@ -239,5 +239,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Voegt aan elke kant lege ruimte toe, als percentage van de langste zijde van de afbeelding.",
   "Before": "Voor",
   "After": "Na",
-  "{n} px on each side": "{n} px aan elke kant"
+  "{n} px on each side": "{n} px aan elke kant",
+  "Fine-tune trimming": "Bijsnijden verfijnen",
+  "Trim everything under": "Alles weghalen onder",
+  "{n}% opacity": "{n}% dekking",
+  "Under {n}%": "Onder {n}%",
+  "No stray spots": "Geen losse vlekjes",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Een hoger getal haalt meer weg. Controleer het resultaat: ook een zachte schaduw kan wegvallen.",
+  "Ignore stray spots": "Losse vlekjes negeren",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Kleine vlekjes ver van de afbeelding houden er geen lege ruimte meer omheen. In automatisch bijgesneden downloads blijven ze staan, omdat je het resultaat niet eerst kunt controleren.",
+  "Something tiny is keeping empty space here.": "Iets heel kleins houdt hier lege ruimte vast.",
+  "Ignore it": "Negeren",
+  "Back to default": "Terug naar standaard"
 }

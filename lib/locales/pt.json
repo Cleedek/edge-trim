@@ -239,5 +239,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Adiciona espaço vazio em cada lado, como percentagem do lado mais longo da imagem.",
   "Before": "Antes",
   "After": "Depois",
-  "{n} px on each side": "{n} px em cada lado"
+  "{n} px on each side": "{n} px em cada lado",
+  "Fine-tune trimming": "Ajuste fino do recorte",
+  "Trim everything under": "Tirar tudo abaixo de",
+  "{n}% opacity": "{n}% de opacidade",
+  "Under {n}%": "Abaixo de {n}%",
+  "No stray spots": "Sem manchinhas soltas",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Um número maior tira mais. Confira o resultado: uma sombra suave também pode ser cortada.",
+  "Ignore stray spots": "Ignorar manchinhas soltas",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Manchinhas longe da imagem não mantêm mais espaço vazio em volta dela. Nos downloads recortados automaticamente elas ficam, porque não dá para conferir o resultado antes.",
+  "Something tiny is keeping empty space here.": "Algo minúsculo está mantendo espaço vazio aqui.",
+  "Ignore it": "Ignorar",
+  "Back to default": "Voltar ao padrão"
 }

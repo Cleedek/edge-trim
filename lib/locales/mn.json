@@ -239,5 +239,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Тал бүрд хоосон зай нэмнэ, хэмжээг зургийн урт талаас хувиар тооцно.",
   "Before": "Өмнө",
   "After": "Дараа",
-  "{n} px on each side": "Тал бүрд {n} px"
+  "{n} px on each side": "Тал бүрд {n} px",
+  "Fine-tune trimming": "Тайралтыг нарийн тохируулах",
+  "Trim everything under": "Үүнээс доошхыг бүгдийг тайрах",
+  "{n}% opacity": "{n}% нягт",
+  "Under {n}%": "{n}%-иас бага",
+  "No stray spots": "Тасархай толбогүй",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "Их тоо илүү ихийг тайрна. Үр дүнг шалгаарай: зөөлөн сүүдэр ч тайрагдаж магадгүй.",
+  "Ignore stray spots": "Тасархай толбыг үл тоох",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "Зургаас хол байгаа жижиг толбо түүний эргэн тойронд хоосон зай үлдээхээ болино. Автоматаар тайрсан таталтад тэдгээр үлдэнэ, учир нь үр дүнг урьдчилан шалгах боломжгүй.",
+  "Something tiny is keeping empty space here.": "Маш жижиг зүйл энд хоосон зай үлдээж байна.",
+  "Ignore it": "Үл тоох",
+  "Back to default": "Анхны тохиргоо руу буцах"
 }

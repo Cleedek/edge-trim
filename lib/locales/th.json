@@ -239,5 +239,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "เพิ่มพื้นที่ว่างทุกด้าน คิดเป็นเปอร์เซ็นต์ของด้านที่ยาวกว่าของรูปภาพ",
   "Before": "ก่อน",
   "After": "หลัง",
-  "{n} px on each side": "ด้านละ {n} px"
+  "{n} px on each side": "ด้านละ {n} px",
+  "Fine-tune trimming": "ปรับการตัดขอบอย่างละเอียด",
+  "Trim everything under": "ตัดทุกอย่างที่ต่ำกว่า",
+  "{n}% opacity": "ความทึบ {n}%",
+  "Under {n}%": "ต่ำกว่า {n}%",
+  "No stray spots": "ไม่นับจุดที่หลงเหลือ",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "ตัวเลขยิ่งสูงยิ่งตัดมาก ควรตรวจดูผลลัพธ์ เพราะเงาจาง ๆ อาจถูกตัดไปด้วย",
+  "Ignore stray spots": "ไม่นับจุดที่หลงเหลือ",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "จุดเล็ก ๆ ที่อยู่ไกลจากภาพจะไม่ทำให้เหลือพื้นที่ว่างรอบภาพอีก ส่วนไฟล์ดาวน์โหลดที่ตัดขอบอัตโนมัติจะยังเก็บจุดไว้ เพราะตรวจดูผลลัพธ์ก่อนไม่ได้",
+  "Something tiny is keeping empty space here.": "มีบางอย่างเล็กมากทำให้เหลือพื้นที่ว่างตรงนี้",
+  "Ignore it": "ไม่นับ",
+  "Back to default": "กลับเป็นค่าเริ่มต้น"
 }

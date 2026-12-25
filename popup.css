@@ -208,10 +208,10 @@ a.btn.primary:hover { background: var(--accent-hover); border-color: var(--accen
 .star-link:hover { color: var(--text); }
 
 /* Choices (not tabs) get the primary look (white, dark text), like Snap Translate's translator picker. */
-.segmented.faint, .segmented.pick { grid-template-columns: repeat(3, 1fr); margin: 0; }
+.segmented.pick { grid-template-columns: repeat(3, 1fr); margin: 0; }
 .segmented.pick.two { grid-template-columns: 1fr 1fr; margin-bottom: 12px; }
-.segmented.faint button, .segmented.pick button { padding-inline: 4px; white-space: nowrap; }
-.segmented.faint button[aria-checked="true"], .segmented.pick button[aria-checked="true"] { background: var(--thumb); color: oklch(0.2 0.012 290); font-weight: 600; box-shadow: 0 1px 2px var(--shadow); }
+.segmented.pick button { padding-inline: 4px; white-space: nowrap; }
+.segmented.pick button[aria-checked="true"] { background: var(--thumb); color: oklch(0.2 0.012 290); font-weight: 600; box-shadow: 0 1px 2px var(--shadow); }
 
 /* Padding: a small px / % switch beside the label; None and Custom may be long words, so columns follow their text. */
 .segmented.pad-unit { grid-template-columns: 1fr 1fr; flex: none; }
@@ -236,6 +236,23 @@ a.btn.primary:hover { background: var(--accent-hover); border-color: var(--accen
 .compare-nav { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 10px; direction: ltr; font-size: 11.5px; font-variant-numeric: tabular-nums; }
 .compare-nav .stage-arrow { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; }
 #compareNext::before { transform: rotate(-90deg); }
+/* Stray spots: circled in the original, and an offer to leave them out. */
+.spot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 2px solid var(--danger); border-radius: 50%; }
+.tip.spot-offer { grid-template-columns: 22px 1fr auto; align-items: center; margin: 0; padding-inline: 10px; }
+.spot-offer button { padding: 5px 10px; }
+
+/* Fine-tune trimming: a fold as tall as the other settings when closed; the setting's gap is in the body. */
+.fine { display: block; padding: 0; }
+.adjust.fine summary { width: auto; min-height: 26px; padding: 12px 0; }
+.fine-now { margin-inline-start: auto; color: var(--link); font-size: 12px; text-align: end; }
+.fine[open] .fine-now { display: none; }
+.fine > .adjust-body { gap: 16px; margin: 0 0 14px; }
+.fine-group { display: flex; flex-direction: column; gap: 10px; }
+.segmented.faint { grid-template-columns: repeat(4, minmax(max-content, 1fr)); }
+/* Languages with long words: two by two (popup.js setupFine). */
+.segmented.faint.wrap { grid-template-columns: 1fr 1fr; border-radius: 14px; }
+.segmented.faint.wrap button { white-space: normal; border-radius: 11px; }
+button.link.fine-reset { align-self: flex-start; margin: 0; background: transparent; }
 
 /* ---------- drop zone ---------- */
 

@@ -239,5 +239,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "ಪ್ರತಿ ಬದಿಯಲ್ಲೂ ಖಾಲಿ ಜಾಗ ಸೇರಿಸುತ್ತದೆ, ಚಿತ್ರದ ಉದ್ದವಾದ ಬದಿಯ ಶೇಕಡಾವಾರು ಪ್ರಕಾರ.",
   "Before": "ಮೊದಲು",
   "After": "ನಂತರ",
-  "{n} px on each side": "ಪ್ರತಿ ಬದಿಯಲ್ಲಿ {n} px"
+  "{n} px on each side": "ಪ್ರತಿ ಬದಿಯಲ್ಲಿ {n} px",
+  "Fine-tune trimming": "ಕ್ರಾಪಿಂಗ್ ಸೂಕ್ಷ್ಮವಾಗಿ ಹೊಂದಿಸಿ",
+  "Trim everything under": "ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ಇರುವುದೆಲ್ಲ ತೆಗೆಯಿರಿ",
+  "{n}% opacity": "{n}% ಅಪಾರದರ್ಶಕತೆ",
+  "Under {n}%": "{n}% ಗಿಂತ ಕಡಿಮೆ",
+  "No stray spots": "ಬಿಡಿ ಚುಕ್ಕೆಗಳಿಲ್ಲ",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "ಹೆಚ್ಚಿನ ಸಂಖ್ಯೆ ಹೆಚ್ಚು ಕತ್ತರಿಸುತ್ತದೆ. ಫಲಿತಾಂಶವನ್ನು ಪರಿಶೀಲಿಸಿ: ಮೃದು ನೆರಳೂ ಕತ್ತರಿಸಿಹೋಗಬಹುದು.",
+  "Ignore stray spots": "ಬಿಡಿ ಚುಕ್ಕೆಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "ಚಿತ್ರದಿಂದ ದೂರವಿರುವ ಸಣ್ಣ ಚುಕ್ಕೆಗಳು ಇನ್ನು ಅದರ ಸುತ್ತ ಖಾಲಿ ಜಾಗ ಉಳಿಸುವುದಿಲ್ಲ. ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕ್ರಾಪ್ ಆಗುವ ಡೌನ್‌ಲೋಡ್‌ಗಳಲ್ಲಿ ಅವು ಉಳಿಯುತ್ತವೆ, ಏಕೆಂದರೆ ಮೊದಲು ಫಲಿತಾಂಶ ಪರಿಶೀಲಿಸಲು ಆಗುವುದಿಲ್ಲ.",
+  "Something tiny is keeping empty space here.": "ತುಂಬಾ ಸಣ್ಣದೊಂದು ಇಲ್ಲಿ ಖಾಲಿ ಜಾಗ ಉಳಿಸುತ್ತಿದೆ.",
+  "Ignore it": "ನಿರ್ಲಕ್ಷಿಸಿ",
+  "Back to default": "ಡೀಫಾಲ್ಟ್‌ಗೆ ಹಿಂತಿರುಗಿ"
 }

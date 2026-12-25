@@ -55,10 +55,10 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 
 async function run(action, src, target) {
   await TrimI18n.load();
-  const { faint, padding } = await chrome.storage.local.get({ faint: 'exact', padding: EdgeTrim.NO_PADDING });
+  const { faint, padding, ignoreSpots } = await chrome.storage.local.get({ faint: 'exact', padding: EdgeTrim.NO_PADDING, ignoreSpots: false });
   const { blob, name } = await loadImage(src, target);
   let res;
-  try { res = await EdgeTrim.trimBlob(blob, faint, padding); }
+  try { res = await EdgeTrim.trimBlob(blob, faint, padding, ignoreSpots); }
   catch (e) {
     // Many "Download" buttons lead to a page with a countdown first, not to the picture.
     throw new Error(action === 'link'
@@ -200,6 +200,7 @@ async function trimDownload(id) {
   const blob = await loadDownload(item, target);
   if (!blob) return toast(target, kept, true);
   if (await isAnimated(blob)) return toast(target, t('Animated picture, so it stays as it was.'));
+  // Stray spots stay in: the original is replaced and nobody has seen the result yet.
   const res = await EdgeTrim.trimBlob(blob, faint, padding).catch(() => null);
   // Padding alone is no reason to replace a download: an ordinary photo would get a see-through border.
   if (res?.status === 'tight') return toast(target, t('Already tight, nothing to trim.'));

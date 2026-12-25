@@ -239,5 +239,16 @@
   "Adds empty space on every side, as a share of the picture’s longer side.": "Minden oldalon üres helyet ad hozzá, a kép hosszabb oldalának arányában.",
   "Before": "Előtte",
   "After": "Utána",
-  "{n} px on each side": "{n} px minden oldalon"
+  "{n} px on each side": "{n} px minden oldalon",
+  "Fine-tune trimming": "A körülvágás finomhangolása",
+  "Trim everything under": "Minden levágása ez alatt",
+  "{n}% opacity": "{n}% átlátszatlanság",
+  "Under {n}%": "{n}% alatt",
+  "No stray spots": "Elszórt pöttyök nélkül",
+  "A higher number cuts more. Check the result: a soft shadow can get cut too.": "A nagyobb szám többet vág le. Ellenőrizd az eredményt: a lágy árnyék is levágódhat.",
+  "Ignore stray spots": "Elszórt pöttyök figyelmen kívül hagyása",
+  "Tiny spots far from the picture no longer keep empty space around it. Downloads trimmed automatically keep them, because you can’t check the result first.": "A képtől távoli apró pöttyök már nem tartanak meg üres helyet körülötte. Az automatikusan körülvágott letöltésekben megmaradnak, mert az eredményt nem tudod előbb ellenőrizni.",
+  "Something tiny is keeping empty space here.": "Valami apróság üres helyet tart meg itt.",
+  "Ignore it": "Kihagyás",
+  "Back to default": "Vissza az alapértelmezettre"
 }
