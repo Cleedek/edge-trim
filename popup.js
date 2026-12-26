@@ -6,6 +6,7 @@ let faint = 'exact'; // a level, or a number: everything under that opacity in %
 let ignoreSpots = false;
 let padding = EdgeTrim.NO_PADDING;
 let cutout = false; // Remove background (lib/cutout.js, loaded only when it's on)
+let cutoutReady = null; // while it's on: settled once it's known whether this computer can do it
 // One entry per picture: the original file stays, so a new setting can trim it again.
 const items = [];
 // The large preview: "result", "compare" or "shadow". It always opens on Result; the look of the shadow is remembered.
@@ -23,7 +24,7 @@ async function init() {
   if (await chrome.tabs.getCurrent()) document.documentElement.classList.add('page');
   await TrimI18n.load();
   TrimI18n.translatePage(document.body);
-  const stored = await chrome.storage.local.get({ faint: 'exact', ignoreSpots, padding, autoTrim: false, shadowLook: null, shadowBg: 'white', shadowSaved: [] });
+  const stored = await chrome.storage.local.get({ faint: 'exact', ignoreSpots, padding, autoTrim: false, shadowLook: null, shadowBg: 'white', shadowSaved: [], cutout: false });
   faint = stored.faint;
   ignoreSpots = stored.ignoreSpots;
   padding = stored.padding;
@@ -51,10 +52,13 @@ async function init() {
   setupFine();
   setupPadding();
 
-  await setupCutout({ i18n: TrimI18n, onChange: (on) => {
+  // Asking for the graphics chip can take a second, and pictures dropped meanwhile must not be lost: the popup
+  // takes them at once, and only with Remove background on do they wait for it (trimItem).
+  const ready = setupCutout({ i18n: TrimI18n, onChange: (on) => {
     cutout = on;
     for (const item of items) trimItem(item);
-  } });
+  } }).catch(() => {});
+  if (stored.cutout) cutoutReady = ready;
 
   $('files').addEventListener('change', () => { addFiles($('files').files); $('files').value = ''; });
   setupPicking();
@@ -387,6 +391,8 @@ async function trimItem(item) {
   const { el } = item;
   const run = item.run = (item.run || 0) + 1;
   say(item, t(cutout ? 'Removing background…' : 'Trimming…'));
+  await cutoutReady;
+  if (run !== item.run) return;
   let result;
   try {
     const cut = cutout ? await withoutBackground(item) : null;
