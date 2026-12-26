@@ -1,7 +1,7 @@
 // Edge Trim: the background worker. Right-click a picture on a page -> trim it, then copy or save it.
 // With "Trim downloaded pictures" on, pictures downloaded from any page are trimmed too.
 
-importScripts('lib/i18n.js', 'lib/trim.js', 'lib/whats-new.js', 'lib/goodbye.js', 'lib/support-ask.js');
+importScripts('lib/i18n.js', 'lib/trim.js', 'lib/whats-new.js', 'lib/goodbye.js', 'lib/support-ask.js', 'lib/cutout-files.js', 'lib/cutout-store.js');
 
 // The "why did you leave?" page Chrome opens after the extension is removed (lib/goodbye.js).
 setupGoodbye({ ext: 'edge-trim', i18n: TrimI18n });
@@ -135,10 +135,66 @@ function markAsk(change) {
   return statsWrite;
 }
 
+// The popup closed while its dialog for choosing files was open (popup.js setupPicking).
+chrome.runtime.onConnect.addListener((port) => {
+  if (port.name !== 'picking') return;
+  let url = null;
+  port.onMessage.addListener((msg) => { url = msg.url || null; }); // 'over': chosen or cancelled
+  port.onDisconnect.addListener(() => {
+    if (!url) return;
+    chrome.storage.local.set({ pickInTab: true });
+    chrome.tabs.create({ url });
+  });
+});
+
 chrome.runtime.onMessage.addListener((msg) => {
   if (msg?.type === 'count-trim' && msg.res?.before && msg.res?.box) countTrim(msg.res);
   if (msg?.type === 'support-ask') markAsk(msg);
+  if (msg?.type === 'cutout-download') downloadCutout();
+  if (msg?.type === 'cutout-remove') removeCutout();
 });
+
+// ---------- the data for removing backgrounds (lib/cutout-store.js) ----------
+
+// Downloaded here rather than in the popup, which closes at the first click elsewhere.
+// The popup follows it in storage.session: { state: 'loading', done, at } or { state: 'failed', why }.
+let cutoutJob = null;
+async function downloadCutout() {
+  if (cutoutJob) return;
+  const job = cutoutJob = new AbortController();
+  let done = 0, told = 0;
+  const tell = (force) => {
+    if (cutoutJob !== job || (!force && Date.now() - told < 250)) return;
+    told = Date.now();
+    chrome.storage.session.set({ cutoutLoad: { state: 'loading', done, at: told } });
+  };
+  // Chrome stops a worker after 30 idle seconds; this keeps it up while the download runs.
+  const awake = setInterval(() => tell(true), 5000);
+  tell(true);
+  try {
+    await CutoutStore.download(job.signal, (n) => { done = n; tell(); });
+    // Whoever downloaded it wants to use it.
+    await chrome.storage.local.set({ cutout: true });
+    if (cutoutJob === job) await chrome.storage.session.remove('cutoutLoad');
+  } catch (e) {
+    if (cutoutJob === job) await chrome.storage.session.set({ cutoutLoad: { state: 'failed', why: e.message } });
+  } finally {
+    clearInterval(awake);
+    job.over = true;
+    if (cutoutJob === job) cutoutJob = null;
+  }
+}
+
+// Cancel and Remove: both leave nothing behind.
+async function removeCutout() {
+  const job = cutoutJob;
+  cutoutJob = null;
+  job?.abort();
+  while (job && !job.over) await new Promise((r) => setTimeout(r, 50));
+  await CutoutStore.remove();
+  await chrome.storage.local.set({ cutout: false });
+  await chrome.storage.session.set({ cutoutLoad: { state: 'removed', at: Date.now() } });
+}
 
 // A picture trimmed by right-click or as it downloaded: counted, then the usual
 // note, or, once it's due, the support card with the same note at its top.

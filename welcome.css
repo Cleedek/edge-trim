@@ -130,6 +130,9 @@ body { width: auto; max-width: 860px; margin: 0 auto; padding: 40px 24px 64px; f
 .menu .ext img { width: 16px; height: 16px; }
 .menu .ext:hover, .menu .ext:focus-visible { background: var(--accent); color: white; outline: none; }
 
+/* Remove background: a box as wide as the texts above it. */
+.step .cutout { margin: 0; margin-inline-start: 34px; }
+
 /* Pin */
 .pin { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
 .toolbar { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 10px 12px; display: flex; align-items: center; gap: 10px; }

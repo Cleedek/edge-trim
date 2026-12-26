@@ -14,7 +14,7 @@ async function init() {
   await TrimI18n.load();
   TrimI18n.translatePage(document.body);
   document.title = t('Welcome to Edge Trim');
-  $('shadowNote').textContent = t('In the popup, click {label} under your trimmed pictures.', { label: t('Add shadow') });
+  $('shadowNote').textContent = t('In the popup, add a picture and open {label}.', { label: t('Shadow') });
 
   const photos = {};
   await Promise.all(Object.entries(PHOTOS).map(async ([name, src]) => {
@@ -34,6 +34,10 @@ async function init() {
   setupRightClick(photos);
   await setupAccess();
   setupPin();
+  // A computer that can't remove backgrounds isn't offered it; finish() then goes past the step.
+  $('s5').hidden = !await setupCutout({ i18n: TrimI18n });
+  $('cutoutGet').addEventListener('click', () => finish(5));
+  if ($('s5').hidden && done.has(4)) finish(5, { skipped: true });
 
   // Opened by a right-click that needed access: straight to that step.
   if (location.hash === '#access') {
@@ -49,11 +53,12 @@ async function finish(n, { skipped = false, quiet = false } = {}) {
   done.add(n);
   $('s' + n).classList.add('done');
   const next = $('s' + (n + 1));
-  if (next) {
+  if (next?.hidden) finish(n + 1, { skipped: true, quiet });
+  else if (next) {
     next.classList.remove('locked');
     if (!quiet) setTimeout(() => { next.scrollIntoView({ behavior: 'smooth', block: 'center' }); next.classList.add('flash'); }, n === 1 && !skipped ? 1600 : 400);
   }
-  if (n === 4) pinCheck();
+  if (n === 5) pinCheck();
   const tip = !skipped && { 2: 'shadow', 3: 'multi', 4: 'rightclick' }[n];
   if (tip) {
     const { tipsSeen = [] } = await chrome.storage.local.get('tipsSeen');
@@ -353,7 +358,7 @@ async function pinCheck() {
   $('pinnedIcon').hidden = !isOnToolbar;
   $('pinSay').hidden = isOnToolbar;
   $('pinnedSay').hidden = !isOnToolbar;
-  $('s5').classList.toggle('is-pinned', isOnToolbar);
+  $('s6').classList.toggle('is-pinned', isOnToolbar);
   clearTimeout(pinTimer);
-  if (!isOnToolbar && done.has(4)) pinTimer = setTimeout(pinCheck, 1500);
+  if (!isOnToolbar && done.has(5)) pinTimer = setTimeout(pinCheck, 1500);
 }

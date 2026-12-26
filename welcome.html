@@ -125,8 +125,26 @@
     </div>
   </section>
 
-  <!-- Pin -->
+  <!-- 5. Remove background: the same controls as in the popup (lib/cutout-view.js) -->
   <section class="step locked" id="s5">
+    <div class="step-head"><span class="num">5</span><h2>Remove backgrounds from photos</h2><button class="link next-skip" data-skip="5">Skip</button></div>
+    <p class="say">Optional. If you start the download, you can go on and close this page: its progress shows in the Edge Trim popup.</p>
+    <div class="setting-box cutout">
+      <div class="setting-head">
+        <label for="cutout" class="setting-label">Remove background</label>
+        <label id="cutoutToggle" class="toggle" hidden><input id="cutout" type="checkbox" role="switch" aria-describedby="cutoutHint"><span></span></label>
+        <button id="cutoutGet" hidden></button>
+        <button id="cutoutCancel" class="ghost" hidden>Cancel</button>
+      </div>
+      <!-- The data is downloaded only on request (lib/cutout-store.js). -->
+      <progress id="cutoutBar" max="1" aria-label="Downloading" hidden></progress>
+      <p id="cutoutHint" class="hint"></p>
+      <button id="cutoutRemove" class="link" hidden></button>
+    </div>
+  </section>
+
+  <!-- Pin -->
+  <section class="step locked" id="s6">
     <div class="step-head"><span class="num">✓</span><h2>Pin it to the toolbar</h2></div>
     <p class="say" id="pinSay">Chrome hides new extensions. Click the puzzle piece at the top right, then the pin next to Edge Trim.</p>
     <p class="say pinned-say" id="pinnedSay" hidden><span aria-hidden="true">✓</span> Pinned. Edge Trim waits for you at the top right.</p>
@@ -156,6 +174,9 @@
   <script src="lib/i18n.js"></script>
   <script src="lib/trim.js"></script>
   <script src="lib/shadow.js"></script>
+  <script src="lib/cutout-files.js"></script>
+  <script src="lib/cutout-store.js"></script>
+  <script src="lib/cutout-view.js"></script>
   <script src="welcome.js"></script>
 </body>
 </html>

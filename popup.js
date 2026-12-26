@@ -5,11 +5,15 @@ const t = TrimI18n.t;
 let faint = 'exact'; // a level, or a number: everything under that opacity in %
 let ignoreSpots = false;
 let padding = EdgeTrim.NO_PADDING;
+let cutout = false; // Remove background (lib/cutout.js, loaded only when it's on)
 // One entry per picture: the original file stays, so a new setting can trim it again.
 const items = [];
-// The Add shadow mode lasts while the popup is open, like the pictures, and it always opens on Trim; the look itself is remembered.
+// The large preview: "result", "compare" or "shadow". It always opens on Result; the look of the shadow is remembered.
+let view = 'result';
+let showPicture; // Result and Compare (lib/compare.js)
+// on: the Shadow view, where the shadow is also in the files that are copied and saved.
 // guess: no look chosen yet, so the first one comes from the first picture. saved: My shadows.
-// shown: the picture in the large preview and in Before / After, picked with its arrows (the first one otherwise).
+// shown: the picture in the large preview picked with its arrows or in the list (the first one otherwise).
 const shadow = { on: false, look: null, guess: false, bg: 'white', saved: [], shown: null };
 
 init();
@@ -47,7 +51,13 @@ async function init() {
   setupFine();
   setupPadding();
 
+  await setupCutout({ i18n: TrimI18n, onChange: (on) => {
+    cutout = on;
+    for (const item of items) trimItem(item);
+  } });
+
   $('files').addEventListener('change', () => { addFiles($('files').files); $('files').value = ''; });
+  setupPicking();
   const drop = $('drop');
   drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
@@ -61,14 +71,16 @@ async function init() {
     for (const item of items.splice(0)) { revoke(item); forget(item); }
     $('results').replaceChildren();
     $('tip').hidden = true;
-    showBar();
+    setView('result');
   });
   // One after another: with a shadow, each file is first made at full size.
   $('downloadAll').addEventListener('click', async () => { for (const item of items) if (hasOutput(item)) await download(item); });
   $('openTab').addEventListener('click', () => chrome.tabs.create({ url: 'popup.html' }));
   $('guideOpen').addEventListener('click', () => chrome.tabs.create({ url: 'welcome.html' }));
 
+  setupPreview();
   setupShadow(stored);
+  if (location.hash === '#shadow') $('modeShadow').click(); // from setupPicking
   setupTips();
   setupSupport();
   setupFeedback({ ext: 'edge-trim', name: 'Edge Trim', i18n: TrimI18n });
@@ -76,6 +88,34 @@ async function init() {
   setupWhatsNew({ slug: 'edge-trim', i18n: TrimI18n }).then((news) => setupAsk(news)).catch(() => {});
   setupUiLang();
   setupAppearance();
+}
+
+// ---------- choosing pictures ----------
+
+// Some browsers (Cra) close the popup as soon as the dialog for choosing files opens, and the chosen
+// pictures are lost with it. So the dialog opens in the popup only in browsers known to keep it open;
+// elsewhere a click opens the page in a tab, to choose there. Should a known one close the popup too,
+// the background worker notices (its "picking" port), opens the tab and remembers it for next time.
+const KEEPS_POPUP = ['Google Chrome', 'Microsoft Edge', 'Brave', 'Opera', 'Vivaldi'];
+async function setupPicking() {
+  if (await chrome.tabs.getCurrent()) return; // a tab stays open
+  const known = navigator.userAgentData?.brands.some((b) => KEEPS_POPUP.includes(b.brand));
+  const { pickInTab } = await chrome.storage.local.get({ pickInTab: !known });
+  let port = null;
+  const over = () => { port?.postMessage('over'); port = null; };
+  $('files').addEventListener('click', (e) => {
+    const url = shadow.on ? 'popup.html#shadow' : 'popup.html';
+    if (pickInTab) {
+      e.preventDefault();
+      chrome.tabs.create({ url });
+      return;
+    }
+    over();
+    port = chrome.runtime.connect({ name: 'picking' });
+    port.postMessage({ url });
+  });
+  $('files').addEventListener('change', over);
+  $('files').addEventListener('cancel', over);
 }
 
 // ---------- fine-tune trimming ----------
@@ -203,48 +243,120 @@ function setupPadding() {
     set({ value: typed() ?? padding.value });
     $('padValue').value = padding.value;
   });
-  for (const [id, step] of [['comparePrev', -1], ['compareNext', 1]]) $(id).addEventListener('click', () => { stepShown(step); showCompare(); });
   show();
 }
 
-// The original beside the result, at the same scale, under the padding buttons. The shadow has its own large preview.
-let original = { item: null, url: null };
-function showCompare() {
-  const item = shadow.on ? null : shownItem();
-  $('compare').hidden = !item;
-  $('spotOffer').hidden = ignoreSpots || !item?.result.spots;
+// ---------- the large preview ----------
+
+function setupPreview() {
+  showPicture = createCompare($('lens'), { slider: $('divider'), zoomIn: $('zoomIn'), zoomOut: $('zoomOut') });
+  $('views').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+  $('toShadow').addEventListener('click', () => setView(shadow.on ? 'result' : 'shadow'));
+  for (const [id, step] of [['stagePrev', -1], ['stageNext', 1]]) $(id).addEventListener('click', () => {
+    const list = pictures();
+    showOne(list[list.indexOf(shownItem()) + step]);
+  });
+  // The picture in the preview, so it's plain where the result comes from.
+  $('stageSave').addEventListener('click', (e) => download(shownItem(), e.currentTarget));
+  $('stageCopy').addEventListener('click', (e) => copy(shownItem(), e.currentTarget));
+}
+
+async function setView(next) {
+  const changed = shadow.on !== (next === 'shadow');
+  view = next;
+  shadow.on = view === 'shadow';
+  if (shadow.on && shadow.guess) await guessLook();
+  showShadow();
+  showBar();
+  if (changed) for (const item of items) if (item.result) showItem(item); // one still being trimmed shows itself when done
+}
+
+const pictures = () => items.filter((i) => i.url);
+
+// The picture in the preview: the one picked while it's still there, else the first.
+function shownItem() {
+  const list = pictures();
+  return list.includes(shadow.shown) ? shadow.shown : list[0];
+}
+
+function showOne(item) {
+  shadow.shown = item;
+  showPreview();
+  if (!shadow.on) return;
+  if (item.preview) drawStage(item);
+  else $('stage').width = 0; // drawn by showItem once it's ready
+}
+
+let original = { item: null, url: null }; // the picture as it came, for Compare
+function showPreview() {
+  const list = pictures(), item = shownItem(), at = list.indexOf(item);
+  $('preview').hidden = !item && !shadow.on;
+  $('preview').dataset.view = view;
+  check($('views'), (b) => b.dataset.view === view);
+  $('views').hidden = $('stageInfo').hidden = !item;
+  $('stageActions').hidden = !item || !hasOutput(item);
+  $('stageSaveText').textContent = t(shadow.on ? 'Download with shadow' : 'Download');
+  $('toShadow').hidden = items.length > 0;
+  $('toShadow').setAttribute('aria-pressed', String(shadow.on));
+  $('shadowPanel').hidden = $('shadowMore').hidden = !shadow.on;
+  $('sampleHint').hidden = !shadow.on || !!item;
+  $('spotOffer').hidden = shadow.on || ignoreSpots || !item?.result.spots;
+  showDrop();
+
+  // Padding belongs to the picture above it; without one it's a setting like the others.
+  const pad = $('padSetting'), home = item ? $('padSlot') : $('trimSettings');
+  if (pad.parentElement !== home) home.prepend(pad);
+  const n = padding.unit === 'percent' && !shadow.on && item?.result.pad;
+  $('padEach').hidden = !n;
+  // What the share comes to for this picture.
+  if (n) $('padEach').textContent = t('{n} px on each side', { n });
+
+  $('stageBox').classList.toggle('multi', list.length > 1);
+  $('stageCount').textContent = `${at + 1} / ${list.length}`;
+  $('stagePrev').disabled = at <= 0;
+  $('stageNext').disabled = at >= list.length - 1;
+  for (const i of items) i.el.classList.toggle('shown', i === item && items.length > 1);
+
   if (original.item !== item) {
     if (original.url) URL.revokeObjectURL(original.url);
     original = { item, url: item && URL.createObjectURL(item.file) };
   }
-  if (!item) return;
-  const { before, size, pad, spots = [] } = item.result;
-  const box = $('beforePic').parentElement, room = 16;
-  const k = Math.min(1, (box.clientWidth - room) / Math.max(before.w, size.w), (box.clientHeight - room) / Math.max(before.h, size.h));
-  for (const [id, { w, h }, url] of [['before', before, original.url], ['after', size, item.url]]) {
-    const pic = $(`${id}Pic`), img = pic.querySelector('img');
-    if (img.src !== url) img.src = url;
-    pic.style.width = `${w * k}px`;
-    pic.style.height = `${h * k}px`;
-    $(`${id}Size`).textContent = `${w} × ${h} px`;
-  }
-  // Stray spots are circled in the original: too small to see otherwise.
-  $('beforePic').querySelectorAll('.spot').forEach((el) => el.remove());
-  for (const { x, y, w, h } of spots) {
-    const el = $('beforePic').appendChild(document.createElement('span'));
-    el.className = 'spot';
-    el.style.left = `${(x + w / 2) * k}px`;
-    el.style.top = `${(y + h / 2) * k}px`;
-  }
-  $('trimLine').hidden = !pad;
-  $('trimLine').style.inset = `${pad * k}px`;
-  // Said in words too: a few pixels on a large picture are too small to see here.
-  $('afterPad').textContent = pad ? t('{n} px on each side', { n: pad }) : '';
-  const list = items.filter((i) => i.url), at = list.indexOf(item);
-  $('compareNav').hidden = list.length < 2;
-  $('compareCount').textContent = `${at + 1} / ${list.length}`;
-  $('comparePrev').disabled = at <= 0;
-  $('compareNext').disabled = at >= list.length - 1;
+  if (!item) { if (shadow.on) drawSample(); return; }
+  $('stageName').textContent = $('stageName').title = item.file.name || t('Pasted picture');
+  showInfo(item);
+  if (shadow.on) return;
+  const { before, box, pad: edge, size, spots } = item.result;
+  showPicture({ key: item, before: { ...before, url: original.url }, after: { url: item.url, size }, box, pad: edge, spots },
+    { split: view === 'compare', room: list.length > 1 ? 44 : 0 });
+}
+
+// The size or a message in the picture's row, and under the preview when it's the one shown there.
+function say(item, text, error = false) {
+  const el = item.el.querySelector('.result-size');
+  el.textContent = text;
+  el.classList.toggle('error', error);
+  if (item === shownItem()) showInfo(item);
+}
+
+function showInfo(item) {
+  const from = item.el.querySelector('.result-size');
+  $('stageSize').textContent = from.textContent;
+  $('stageSize').className = from.className;
+}
+
+// Once there's a picture, the drop zone is a single line, so the preview fits under it.
+function showDrop() {
+  const more = items.length > 0;
+  $('drop').classList.toggle('more', more);
+  document.body.classList.toggle('has-pictures', more);
+  $('drop').classList.toggle('shadow-on', shadow.on);
+  // In the popup only pictures from a web page can be dragged in (it closes when a folder window is clicked); the tab takes both.
+  const page = document.documentElement.classList.contains('page');
+  $('dropTitle').textContent = t(more ? 'Add more pictures' : shadow.on
+    ? (page ? 'Drop pictures for the shadow here or click to choose' : 'Drop pictures for the shadow from the web here or click to choose')
+    : (page ? 'Drop pictures here or click to choose' : 'Drop pictures from the web here or click to choose'));
+  $('dropHint').hidden = more;
+  $('dropHint').textContent = t(shadow.on ? 'You can also paste a copied picture. A transparent background works best.' : 'You can also paste a copied picture. PNG, WebP, AVIF or GIF.');
 }
 
 // ---------- trimming ----------
@@ -261,10 +373,9 @@ function addFiles(fileList, { sample = false } = {}) {
     el.querySelector('.save-img').title = el.querySelector('.save-img').ariaLabel = t('Download');
     el.querySelector('.copy-img').addEventListener('click', (e) => copy(item, e.currentTarget));
     el.querySelector('.save-img').addEventListener('click', () => download(item));
-    const img = el.querySelector('img');
-    img.addEventListener('load', () => img.style.setProperty('--ratio', img.naturalWidth / img.naturalHeight));
-    el.querySelector('.thumb').addEventListener('click', () => expand(item, !el.classList.contains('expanded')));
-    expand(item, false);
+    const thumb = el.querySelector('.thumb');
+    thumb.title = thumb.ariaLabel = t('Show larger');
+    thumb.addEventListener('click', () => { showOne(item); $('preview').scrollIntoView({ block: 'nearest' }); });
     items.push(item);
     $('results').append(el);
     trimItem(item);
@@ -274,13 +385,17 @@ function addFiles(fileList, { sample = false } = {}) {
 
 async function trimItem(item) {
   const { el } = item;
-  const sizeEl = el.querySelector('.result-size');
   const run = item.run = (item.run || 0) + 1;
-  sizeEl.textContent = t('Trimming…');
-  sizeEl.classList.remove('error');
+  say(item, t(cutout ? 'Removing background…' : 'Trimming…'));
   let result;
-  try { result = await EdgeTrim.trimBlob(item.file, faint, padding, ignoreSpots); }
-  catch (e) { result = { status: 'unsupported' }; }
+  try {
+    const cut = cutout ? await withoutBackground(item) : null;
+    if (run !== item.run) return;
+    result = await EdgeTrim.trimBlob(cut || item.file, faint, padding, ignoreSpots);
+    // A subject that fills the whole picture has nothing to trim, but it's still a new picture.
+    if (cut && result.status === 'tight') result = { ...result, status: 'trimmed', blob: result.blob || cut };
+    if (cut && result.status === 'empty') result.status = 'nosubject';
+  } catch (e) { result = { status: { 'no-gpu': 'nogpu', 'too-big': 'toobig', failed: 'failed' }[e.message] || 'unsupported' }; }
   if (run !== item.run) return; // a setting changed meanwhile; the newer run wins
   revoke(item);
   forget(item);
@@ -295,9 +410,20 @@ async function trimItem(item) {
   item.url = shown ? URL.createObjectURL(shown) : null;
   el.querySelector('img').src = item.url || '';
   el.querySelector('.thumb').disabled = !item.url;
-  if (!item.url) expand(item, false);
   showItem(item);
   if (result.status === 'trimmed') showTip();
+}
+
+// The picture without its background, made once and kept; null when it already has a transparent one.
+function withoutBackground(item) {
+  item.cut ||= (async () => {
+    // Nothing to load for a file that isn't a picture Chrome can open.
+    try { (await createImageBitmap(item.file)).close(); } catch (e) { throw new Error('unsupported'); }
+    try { return await (await import('./lib/cutout.js')).cutout(item.file); }
+    catch (e) { throw ['no-gpu', 'too-big'].includes(e.message) ? e : new Error('failed'); }
+  })();
+  item.cut.catch(() => { item.cut = null; }); // the next try starts anew
+  return item.cut;
 }
 
 // What a row shows: the trimmed picture or, with "Add shadow" on, the picture with its shadow.
@@ -326,10 +452,12 @@ async function showItem(item) {
     tight: withShadow ? t('Nothing to trim, shadow added.') : t(pad ? 'Nothing to trim, padding added.' : 'Already tight, nothing to trim.'),
     empty: t('The picture is fully transparent, there’s nothing to keep.'),
     unsupported: t('This file type can’t be trimmed.'),
+    nosubject: t('No clear subject found in this picture.'),
+    nogpu: t('Removing the background needs a graphics chip this browser can’t use.'),
+    toobig: t('This picture is too big for removing the background (over 24 megapixels).'),
+    failed: t('Removing the background failed. Try it again.'),
   };
-  const sizeEl = el.querySelector('.result-size');
-  sizeEl.textContent = messages[result.status];
-  sizeEl.classList.toggle('error', result.status === 'empty' || result.status === 'unsupported');
+  say(item, messages[result.status], !['trimmed', 'tight'].includes(result.status));
   el.querySelector('.result-actions').hidden = !hasOutput(item);
   showBar();
 }
@@ -339,25 +467,15 @@ function hasOutput(item) {
   return !!item.result && (!!item.result.blob || (shadow.on && item.result.status === 'tight'));
 }
 
-// Clicking the picture shows it across the whole width, with the name and buttons under it; another click shrinks it back.
-function expand(item, on) {
-  const thumb = item.el.querySelector('.thumb');
-  item.el.classList.toggle('expanded', on);
-  thumb.setAttribute('aria-expanded', String(on));
-  thumb.title = thumb.ariaLabel = on ? t('Show smaller') : t('Show larger');
-}
-
 function showBar() {
+  const many = items.length > 1;
   $('resultsBar').hidden = !items.length;
-  $('count').textContent = shadow.on ? '' : t('{n} trimmed', { n: items.filter((i) => i.result?.status === 'trimmed').length });
+  $('count').textContent = shadow.on || !many ? '' : t('{n} trimmed', { n: items.filter((i) => i.result?.status === 'trimmed').length });
   $('downloadAll').hidden = items.filter(hasOutput).length < 2;
-  $('toShadow').hidden = shadow.on || !items.some(hasOutput);
-  $('shadowSection').hidden = !shadow.on;
-  showCompare();
-  if (shadow.on) {
-    showStageNav();
-    if (presetSource() !== presetsFrom) drawPresets();
-  }
+  // A single picture is in the preview with its name and buttons; the list is for more, or for one that has nothing to show.
+  $('results').hidden = !many && !!items[0]?.url;
+  showPreview();
+  if (shadow.on && presetSource() !== presetsFrom) drawPresets();
 }
 
 function revoke(item) {
@@ -375,9 +493,7 @@ async function download(item, btn = item.el.querySelector('.save-img')) {
     flash(btn, '✓', t('Download'));
   } catch (e) {
     flash(btn, '!', t('Download'), t('Download failed'));
-    const sizeEl = item.el.querySelector('.result-size');
-    sizeEl.textContent = t('Download failed');
-    sizeEl.classList.add('error');
+    say(item, t('Download failed'), true);
   }
 }
 
@@ -450,20 +566,6 @@ function setupShadow(stored) {
   shadow.bg = stored.shadowBg;
   shadow.saved = stored.shadowSaved;
 
-  async function setMode(on) {
-    shadow.on = on;
-    if (shadow.on && shadow.guess) await guessLook();
-    showShadow();
-    showBar();
-    for (const item of items) showItem(item);
-  }
-  $('mode').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode === 'shadow')));
-  // Under the results in Trim mode: the same as the switch above, then the large preview is brought into view.
-  $('toShadow').addEventListener('click', async () => {
-    await setMode(true);
-    const motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    $('shadowSection').scrollIntoView({ behavior: motion, block: 'start' });
-  });
   document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
     setLook({ ...structuredClone(EdgeShadow.PRESETS[b.dataset.preset]), color: shadow.look.color });
   }));
@@ -495,15 +597,6 @@ function setupShadow(stored) {
       showShadow();
     });
   });
-  for (const [id, step] of [['stagePrev', -1], ['stageNext', 1]]) $(id).addEventListener('click', () => {
-    stepShown(step);
-    showStageNav();
-    if (shadow.shown?.preview) drawStage(shadow.shown);
-    else $('stage').width = 0; // drawn by showItem once it's ready
-  });
-  // The picture in the large preview, so it's plain where the result with its shadow comes from.
-  $('stageSave').addEventListener('click', (e) => download(shownItem(), e.currentTarget));
-  $('stageCopy').addEventListener('click', (e) => copy(shownItem(), e.currentTarget));
   $('lookNew').addEventListener('click', () => toggleSaveForm(true));
   $('lookCancel').addEventListener('click', () => toggleSaveForm(false));
   $('lookSave').addEventListener('click', saveLook);
@@ -590,14 +683,6 @@ async function guessLook() {
 // The controls follow the look, and the pictures sit on the chosen preview background.
 function showShadow({ typing = false } = {}) {
   const s = shadow.look;
-  check($('mode'), (b) => (b.dataset.mode === 'shadow') === shadow.on);
-  $('drop').classList.toggle('shadow-on', shadow.on);
-  // In the popup only pictures from a web page can be dragged in (it closes when a folder window is clicked); the tab takes both.
-  const page = document.documentElement.classList.contains('page');
-  $('dropTitle').textContent = t(shadow.on
-    ? (page ? 'Drop pictures for the shadow here or click to choose' : 'Drop pictures for the shadow from the web here or click to choose')
-    : (page ? 'Drop pictures here or click to choose' : 'Drop pictures from the web here or click to choose'));
-  $('dropHint').textContent = t(shadow.on ? 'You can also paste a copied picture. A transparent background works best.' : 'You can also paste a copied picture. PNG, WebP, AVIF or GIF.');
   if (shadow.on) document.body.dataset.shadowBg = shadow.bg;
   else delete document.body.dataset.shadowBg;
   // A saved look is chosen only with its own colour; a built-in one with any colour, unless a saved one is.
@@ -720,31 +805,7 @@ function drawShadow(item) {
   canvas.width = r.canvas.width;
   canvas.height = r.canvas.height;
   canvas.getContext('2d').drawImage(r.canvas, 0, 0);
-  canvas.style.setProperty('--ratio', r.canvas.width / r.canvas.height);
   item.at = { x: r.x, y: r.y }; // where the picture sits in it, for the large preview
-}
-
-// The picture in the large preview: the one picked with the arrows while it's still there, else the first.
-function shownItem() {
-  const list = items.filter((i) => i.url);
-  return list.includes(shadow.shown) ? shadow.shown : list[0];
-}
-
-function stepShown(step) {
-  const list = items.filter((i) => i.url);
-  shadow.shown = list[list.indexOf(shownItem()) + step];
-}
-
-function showStageNav() {
-  const list = items.filter((i) => i.url), item = shownItem(), at = list.indexOf(item);
-  $('stageBox').classList.toggle('multi', list.length > 1);
-  $('stageActions').hidden = !item;
-  $('sampleHint').hidden = !!item;
-  if (!item) return drawSample();
-  $('stageCount').textContent = `${at + 1} / ${list.length}`;
-  $('stageCount').title = item.file.name || t('Pasted picture');
-  $('stagePrev').disabled = at <= 0;
-  $('stageNext').disabled = at >= list.length - 1;
 }
 
 // The large preview: the same drawing as the picture's row, which drawShadow has just made.

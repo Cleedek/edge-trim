@@ -209,7 +209,6 @@ a.btn.primary:hover { background: var(--accent-hover); border-color: var(--accen
 
 /* Choices (not tabs) get the primary look (white, dark text), like Snap Translate's translator picker. */
 .segmented.pick { grid-template-columns: repeat(3, 1fr); margin: 0; }
-.segmented.pick.two { grid-template-columns: 1fr 1fr; margin-bottom: 12px; }
 .segmented.pick button { padding-inline: 4px; white-space: nowrap; }
 .segmented.pick button[aria-checked="true"] { background: var(--thumb); color: oklch(0.2 0.012 290); font-weight: 600; box-shadow: 0 1px 2px var(--shadow); }
 
@@ -220,22 +219,6 @@ a.btn.primary:hover { background: var(--accent-hover); border-color: var(--accen
 .pad-custom { display: flex; align-items: center; gap: 8px; }
 .pad-custom input { width: 88px; font-variant-numeric: tabular-nums; }
 
-/* Before and after: the solid line is the edge of the file, the dashed one where the trim ended. */
-.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.compare figure { margin: 0; min-width: 0; }
-.compare-box {
-  height: 132px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 10px;
-  background: repeating-conic-gradient(var(--check-a) 0 25%, var(--check-b) 0 50%) 0 0 / 10px 10px;
-}
-.compare-pic { position: relative; outline: 1px solid var(--link); }
-.compare-pic img { display: block; width: 100%; height: 100%; }
-#trimLine { position: absolute; outline: 1px dashed var(--link); }
-.compare figcaption { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 6px; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.compare figcaption strong { color: var(--text); font-weight: 600; }
-#afterPad { flex-basis: 100%; }
-.compare-nav { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 10px; direction: ltr; font-size: 11.5px; font-variant-numeric: tabular-nums; }
-.compare-nav .stage-arrow { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; }
-#compareNext::before { transform: rotate(-90deg); }
 /* Stray spots: circled in the original, and an offer to leave them out. */
 .spot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 2px solid var(--danger); border-radius: 50%; }
 .tip.spot-offer { grid-template-columns: 22px 1fr auto; align-items: center; margin: 0; padding-inline: 10px; }
@@ -267,6 +250,20 @@ button.link.fine-reset { align-self: flex-start; margin: 0; background: transpar
 .drop svg { color: var(--link); margin-bottom: 2px; }
 .drop-title { color: var(--text); font-weight: 600; }
 .drop .small { margin: 0; }
+/* With a picture there's one line to add more, so the preview fits under it. */
+.drop.more, html.page .drop.more { padding-block: 10px; border-width: 1px; border-radius: 10px; }
+.drop.more svg { display: none; }
+/* The popup is at most 600 px tall: with a picture, what has been read already makes room for it and its buttons. */
+.has-pictures header p, .has-pictures .cutout:has(#cutoutToggle:not([hidden])) #cutoutHint, .has-pictures #cutoutRemove { display: none; }
+.has-pictures header { padding-bottom: 8px; }
+.has-pictures #workSection { padding-top: 10px; }
+.to-shadow { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 12px; }
+.to-shadow[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.cutout { margin-top: 10px; display: grid; gap: 4px; }
+.cutout .link { justify-self: start; margin-top: 0; background: transparent; }
+.cutout progress { appearance: none; width: 100%; height: 6px; margin: 4px 0; border: 0; border-radius: 3px; background: var(--panel); overflow: hidden; }
+.cutout progress::-webkit-progress-bar { background: var(--panel); }
+.cutout progress::-webkit-progress-value { background: var(--accent); border-radius: 3px; }
 .drop-icon-shadow, .shadow-on .drop-icon-trim { display: none; }
 .shadow-on .drop-icon-shadow { display: block; }
 .drop:has(+ input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -277,12 +274,10 @@ button.link.fine-reset { align-self: flex-start; margin: 0; background: transpar
 .results-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 6px; min-height: 30px; }
 .results-bar .row { flex-wrap: wrap; }
 .results-bar button { white-space: nowrap; }
-.to-shadow { display: inline-flex; align-items: center; gap: 6px; }
-.to-shadow[hidden] { display: none; }
 .results { list-style: none; margin: 0; padding: 0; }
 .result { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
 .result + .result { border-top: 1px solid var(--line); }
-/* A checkerboard behind the picture shows where it's transparent. Clicking it opens the picture across the whole width. */
+/* A checkerboard behind the picture shows where it's transparent. Clicking it shows the picture in the large preview. */
 .thumb {
   flex: none; width: 48px; height: 48px; padding: 0; border-radius: 8px; overflow: hidden; display: grid; place-items: center;
   border: 1px solid var(--line); cursor: zoom-in;
@@ -291,10 +286,7 @@ button.link.fine-reset { align-self: flex-start; margin: 0; background: transpar
 .thumb:disabled { opacity: 1; }
 /* The canvas is the picture with its shadow; the dashed line is the edge of the file either way. */
 .thumb img, .thumb canvas { max-width: 100%; max-height: 100%; display: block; outline: 1px dashed color-mix(in oklch, var(--link) 70%, transparent); }
-/* Opened: the picture takes its own row, the name and buttons wrap under it. Tall pictures stop at 400 px high. */
-.result.expanded { flex-wrap: wrap; padding: 12px 0; }
-.expanded .thumb { width: 100%; height: auto; padding: 12px; border-radius: 12px; cursor: zoom-out; }
-.expanded .thumb img, .expanded .thumb canvas { width: min(100%, calc(400px * var(--ratio, 1))); max-height: none; }
+.result.shown .thumb { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .result-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .result-name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .result-size { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -303,23 +295,75 @@ button.link.fine-reset { align-self: flex-start; margin: 0; background: transpar
 .result-size.error { color: var(--danger); }
 .nowrap { flex-wrap: nowrap; }
 
-/* ---------- shadow ---------- */
+/* ---------- the large preview ---------- */
 
-.shadow-panel { gap: 12px; }
-/* The picture, large, with its buttons under it. They stay in view while the settings below are scrolled;
-   the ring in the page colour hides what scrolls past them. */
-.stage-wrap { position: sticky; top: 8px; z-index: 2; display: flex; flex-direction: column; gap: 8px; background: var(--bg); outline: 8px solid var(--bg); }
+.preview { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.segmented.views { grid-template-columns: repeat(3, minmax(max-content, 1fr)); }
 .stage {
-  position: relative; height: 214px; padding: 14px 14px 40px; border: 1px solid var(--line); border-radius: 12px;
+  position: relative; height: 242px; border: 1px solid var(--line); border-radius: 12px; direction: ltr;
   background: repeating-conic-gradient(var(--check-a) 0 25%, var(--check-b) 0 50%) 0 0 / 12px 12px;
 }
+html.page .stage { height: 380px; }
+/* In Shadow the preview stays in view while the settings below are scrolled; the ring in the page colour
+   hides what scrolls past it. */
+[data-view="shadow"] .stage-wrap { position: sticky; top: 8px; z-index: 2; background: var(--bg); outline: 8px solid var(--bg); }
+[data-view="shadow"] .stage { padding: 14px 14px 40px; }
+[data-view="shadow"] :is(.lens, .stage-zoom), :not([data-view="shadow"]) > .stage-wrap :is(#stage, .stage-bg),
+:not([data-view="compare"]) > .stage-wrap :is(.divider, .stage-tag, .stage-zoom) { display: none; }
+
+/* Result and Compare: the pictures are placed by lib/compare.js. */
+.lens, .lens-layer { position: absolute; inset: 0; }
+.lens { overflow: hidden; border-radius: 11px; }
+.lens-pic, .lens-trim { position: absolute; max-width: none; }
+.lens-pic { outline: 1px solid var(--link); }
+.lens-trim { outline: 1px dashed var(--link); }
+[data-view="compare"] .lens { cursor: ew-resize; touch-action: none; user-select: none; }
+[data-view="compare"] .lens.zoomed { cursor: grab; }
+[data-view="compare"] .lens.panning { cursor: grabbing; }
+/* The line lets the pointer through to the preview, which knows it was taken by it. */
+.divider { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 4px oklch(0 0 0 / .45); pointer-events: none; }
+.divider::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5' fill='none' stroke='%23222' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+  box-shadow: 0 1px 6px oklch(0 0 0 / .4);
+}
+.divider:focus-visible { outline: none; }
+.divider:focus-visible::after { box-shadow: 0 0 0 3px var(--accent); }
+.stage-tag {
+  position: absolute; top: 8px; padding: 3px 9px; border-radius: 999px; pointer-events: none;
+  font-size: 11px; line-height: 16px; font-weight: 600; background: oklch(0.2 0.01 290 / .78); color: #fff;
+}
+.stage-tag.before { left: 8px; }
+.stage-tag.after { right: 8px; }
+/* Like on a map: in the corner, as far from the edges as the After label above it. */
+.stage-zoom {
+  position: absolute; right: 8px; bottom: 8px; display: grid; overflow: hidden; border-radius: 9px;
+  background: var(--panel); border: 1px solid var(--line-strong); box-shadow: 0 1px 4px var(--shadow);
+}
+.stage-zoom button { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 0; }
+.stage-zoom button + button { border-top: 1px solid var(--line); }
+.stage-zoom button:disabled { opacity: 1; color: var(--faint); }
+.stage-zoom button:disabled svg { opacity: .45; }
+.stage-zoom button:focus-visible { outline-offset: -2px; }
+
+/* Padding under the preview: the preview shows what it does, so its hints stay in Trimming. */
+.pad-slot:empty { display: none; }
+.pad-slot .setting { padding: 0; }
+.pad-slot [data-unit-hint] { display: none; }
+.stage-info { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.stage-info .result-name { min-width: 60px; }
+.stage-info .result-size { flex: none; max-width: 75%; text-align: end; }
+
+/* ---------- shadow ---------- */
+
+.shadow-panel { display: flex; flex-direction: column; gap: 12px; }
 .stage-actions { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
 .stage-actions button { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 7px 12px; white-space: nowrap; }
 /* Same brief ✓ / ! as the row's buttons, in place of the icon; the words stay. */
 .btn-icon { display: grid; place-items: center; width: 14px; height: 14px; flex: none; font-weight: 700; }
 .stage-actions .ok:not(.primary) .btn-icon { color: var(--success); }
 .stage-actions .fail:not(.primary) .btn-icon { color: var(--danger); }
-.stage canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+#stage { display: block; width: 100%; height: 100%; object-fit: contain; }
 /* The controls on the preview sit in a strip under the picture or beside it, so they never cover its shadow.
    The background dots are small since the background never reaches the file. */
 .stage-bg, .stage-count, .stage-arrow {
@@ -328,7 +372,7 @@ button.link.fine-reset { align-self: flex-start; margin: 0; background: transpar
 }
 .stage-bg { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; padding: 4px; }
 /* Two pictures or more: arrows at the sides, and which one this is ("1 / 2") in the corner. */
-.stage.multi { padding-inline: 44px; }
+[data-view="shadow"] .stage.multi { padding-inline: 44px; }
 .stage-arrow, .stage-count { display: none; }
 .multi .stage-arrow {
   position: absolute; top: calc(50% - 13px); transform: translateY(-50%);

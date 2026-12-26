@@ -1,0 +1,11 @@
+{
+  // data.cleedek.com: only serves the files in dist/cutout-data (made by convert-model.py). No code, no logs.
+  // Deploy: wrangler deploy -c tools/wrangler.jsonc
+  // Keep the parts of released versions in the folder: a deploy takes away whatever isn't in it.
+  "name": "cleedek-data",
+  "compatibility_date": "2026-09-01",
+  "assets": { "directory": "../dist/cutout-data" },
+  "routes": [{ "pattern": "data.cleedek.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

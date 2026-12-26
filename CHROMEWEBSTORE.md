@@ -4,6 +4,26 @@
 
 Everything the Chrome Developer Dashboard asks for, ready to copy. The English texts below go straight into the form; the steps in Czech are for you.
 
+## Verze 1.1.1 (příprava 2026-12-26): odstranění pozadí
+
+**Čeká na 1.1.0**, která je ve schvalování. Dokud kontrola neskončí, na koncept v Dashboardu nesahat.
+
+**Co je nového proti 1.1.0:**
+- "Odstranit pozadí" v popupu: AI model BEN3 běží v počítači, data (199 MB) se stáhnou jednou z data.cleedek.com, jen na kliknutí. Přes pravé tlačítko ani u stažených obrázků nefunguje.
+- Jeden velký náhled se třemi pohledy (Výsledek, Porovnat, Stín) místo přepínače Trim / Add shadow a malých dlaždic Před a Po. Porovnat má posuvník, přiblížení a posouvání obrázku. Okraj je hned pod náhledem.
+- Nepovinný krok 5 v uvítacím průvodci se stejným stahováním a průběhem.
+- Výběr fotky: v prohlížečích, které při dialogu zavírají popup (Cra), se popup otevře na kartě.
+- Oprava chyby v seznamu chyb, když se přepne na "Přidat stín" během ořezávání.
+- Karta "What's new" bere i třetí číslo verze a ukáže odstranění pozadí.
+
+**Co je potřeba v Dashboardu:**
+1. **Package:** `dist/edge-trim-1.1.1.zip`. Oprávnění se nemění, přibylo jen pravidlo `wasm-unsafe-eval` pro WebAssembly z balíčku.
+2. **Popisy ve všech 51 jazycích:** řádek ★, oddíl o odstranění pozadí, řádek o porovnání a o stínu, formáty, soukromí a open source.
+3. **Privacy practices:** Single Purpose, zdůvodnění `storage` a Remote Code (texty níže).
+4. **Zásady na webu** (EN i CS) musí být živé dřív, než se verze odešle.
+5. **Snímky: hotové ve všech 51 jazycích obchodu (26. 12.), nenahrané.** Filip schválil češtinu a angličtinu, ostatní jsou podle nich. Vzhled je z hotového filmu (`store/video/v2`, filmy e a f): 1 ořez tří talířů, 2 odstranění pozadí a porovnání, 3 pravé tlačítko, 4 stín, 5 stažené obrázky a sliby. Soubory: `store/images/<jazyk>/screenshot-1…5.png`, přehledy `store/nahled-1.1.1/jazyky-1…6.png`. Překlady textů: `store/l10n/shots-1.1.1.txt`, do jazyků je dá `python3 store/l10n/apply-shots.py`, vykreslí `node store/render.mjs <jazyk> shots` (hlásí PROBLEM, když text přeteče). Starší předlohy: `store/old/shots-1.1.0` a `store/old/shots-1.1.1-prvni-navrh`. Nové video v obchodu ještě není: nejdřív YouTube, pak odkaz v Dashboardu.
+6. **Promo video: nové, hotové 26. 12.** Tmavé "Line up" (39 s, 51 jazyků, i s odstraněním pozadí), anglicky a česky, na šířku i 9:16. Je v `dist/chrome-web-store` (`video-pro-youtube-*.mp4`, `video-9x16-*.mp4`), na YouTube nahrané není. Ukazuje popup 1.1.1, takže patří ven až s touhle verzí.
+
 ## Verze 1.1.0 (příprava 2026-12-26, vydání v neděli 27. 12.): okraj po oříznutí a doladění ořezu
 
 **V obchodě je 1.0.6** (ověřeno 25. 12.). Koncept 1.0.7 (nová ikona) do kontroly nešel, jeho změna vychází až tady. Číslo 1.1.0 je v Dashboardu použité dvakrát: první balíček byl bez doladění ořezu, nahradil ho 1.1.1 a ten znovu 1.1.0. Obchod přijal i nižší číslo, než jaké bylo v konceptu (ověřeno 26. 12.).
@@ -199,6 +219,7 @@ Edge Trim removes the empty space around cut-out photos, product shots and logos
 ★ Downloads arrive trimmed: turn it on once and every PNG, WebP, AVIF or GIF you download is trimmed
 ★ Pixels you can't see don't count: nearly invisible leftovers from background removal no longer make the crop too big
 ★ Padding: adds the same empty space back on every side, in pixels or percent
+★ Remove background: cuts the subject out of a photo, on your computer
 ★ Add a drop shadow: five looks drawn from the picture's own outline, then fine-tune the light, colour and softness
 ★ Free and open source: no ads, no account, no picture ever uploaded
 
@@ -231,11 +252,17 @@ CLEAN EDGES
 
 PADDING
 • Set "Padding" to 8, 16 or 32 px, to 2, 5 or 10% of the picture's longer side, or type your own number
-• "Before" and "After" show the picture at the same scale, so you see what changed
+• Compare: drag the slider between before and after, and zoom in
 • The popup, right-click and trimmed downloads all use it
 
+REMOVE BACKGROUND (OPTIONAL)
+• Turn on "Remove background" in the popup, and Edge Trim cuts the subject out of a photo, then trims it. JPEG photos work too
+• The first time, it downloads about 200 MB of data, only when you ask for it. You can remove the data again at any time
+• An AI model does the work on your computer, so your photos are never uploaded. It needs a graphics chip your browser can use
+• It works in the popup. Right-click and trimmed downloads leave the background as it is
+
 ADD A DROP SHADOW (OPTIONAL)
-• Switch to "Add shadow" at the top of the popup, add a picture and see it large, with its shadow
+• Add a picture, open "Shadow" and see it large, with its shadow
 • Five looks to start from: Soft, Strong, Floating, Above and Side
 • Advanced settings: the type (on a surface, floating or classic), where the light comes from, the colour (six to pick from, or any hex code), intensity, softness and distance; the previews follow every slider
 • Check it on a white, grey, black or transparent background (only for looking: the file stays transparent)
@@ -244,20 +271,20 @@ ADD A DROP SHADOW (OPTIONAL)
 • No AI: the shadow is drawn from the picture's own outline, on your computer
 
 WORKS WITH
-PNG, WebP, AVIF and GIF (the first frame). SVG isn't supported, and JPEG has no transparency to trim.
+PNG, WebP, AVIF and GIF (the first frame). SVG isn't supported. JPEG has no transparency to trim, but you can remove its background in the popup.
 
 INTERFACE IN 51 LANGUAGES
 Amharic, Arabic, Bengali, Bulgarian, Catalan, Chinese (Simplified), Chinese (Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Kannada, Korean, Latvian, Lithuanian, Malay, Malayalam, Marathi, Mongolian, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian, and Vietnamese. It follows your browser, or pick one at the bottom of the popup. A dark or light look, or the same as your browser.
 
 PRIVACY
-Every picture is trimmed on your computer and is never uploaded. There are no analytics, no ads and no accounts, and Edge Trim only remembers your settings, in your browser. The only thing that ever leaves it is a message you choose to send: through "Problem or idea?" in the popup, or on the short page that opens if you remove the extension. Details in the privacy policy.
+Every picture is trimmed on your computer and is never uploaded. If you use "Remove background", its data is downloaded once from data.cleedek.com, only when you ask for it. There are no analytics, no ads and no accounts, and Edge Trim only remembers your settings, in your browser. The only thing that ever leaves it is a message you choose to send: through "Problem or idea?" in the popup, or on the short page that opens if you remove the extension. Details in the privacy policy.
 
 PERMISSIONS
 • "Read and change all your data on all websites": when you right-click a picture or a download link and choose an Edge Trim option, the extension loads that one picture from where the page points to it, and shows a short note on the page. With "Trim downloaded pictures" on, it loads a picture you have just downloaded once more from the same address. Otherwise it does nothing on a page.
 • "Manage your downloads": to save the trimmed picture to your Downloads folder and, with "Trim downloaded pictures" on, to replace a download with its trimmed copy.
 
 OPEN SOURCE
-The whole extension is open source (GPL-3.0), so anyone can check exactly what it does: github.com/Cleedek/edge-trim. Plain JavaScript, with no build step and no dependencies.
+The whole extension is open source (GPL-3.0), so anyone can check exactly what it does: github.com/Cleedek/edge-trim. Plain JavaScript, with no build step. Only "Remove background" uses anything else: ONNX Runtime and the BEN3 model.
 
 PROBLEM OR IDEA?
 Something not working, or missing a feature? "Problem or idea?" at the bottom of the popup sends me a message. I read every one.
@@ -272,7 +299,7 @@ Created with 💜 by Cleedek in Vietnam.
 Art & Design (in the store's Lifestyle group, chromewebstore.google.com/category/extensions/lifestyle/art; checked 2026-11-04). Alternative: Tools.
 
 **Single Purpose**
-Prepares transparent (cut-out) images: crops them to the edge of their visible content and can then add a shadow under them.
+Prepares cut-out images: makes the background transparent if the picture still has one, crops the picture to the edge of its visible content, and can then add a shadow under it.
 
 **Primary Language**
 English
@@ -296,6 +323,7 @@ Edge Trim odstraní prázdné místo kolem vyříznutých fotek, produktových s
 ★ Stažené obrázky rovnou oříznuté: zapneš to jednou a každé PNG, WebP, AVIF nebo GIF, které stáhneš, se ořízne
 ★ Pixely, které nejsou vidět, se nepočítají: téměř neviditelné zbytky po odstranění pozadí už ořez nezvětší
 ★ Okraj: přidá zpátky stejně velké prázdné místo na každé straně, v pixelech nebo procentech
+★ Odstranit pozadí: vyřízne z fotky hlavní objekt, přímo v tvém počítači
 ★ Přidej stín: pět vzhledů z obrysu samotného obrázku, pak dolaď světlo, barvu a měkkost
 ★ Zdarma a open source: bez reklam, bez účtu, žádný obrázek se nenahrává
 
@@ -328,11 +356,17 @@ STAŽENÉ OBRÁZKY ROVNOU OŘÍZNUTÉ
 
 OKRAJ
 • Nastav "Okraj" na 8, 16 nebo 32 px, na 2, 5 nebo 10 % z delší strany obrázku, nebo napiš vlastní číslo
-• "Před" a "Po" ukážou obrázek ve stejném měřítku, takže vidíš, co se změnilo
+• Porovnat: táhlem přejíždíš mezi stavem před a po a obrázek si můžeš přiblížit
 • Platí v popupu, přes pravé tlačítko i pro ořezané stažené obrázky
 
+ODSTRAŇ POZADÍ (VOLITELNĚ)
+• Zapni v popupu "Odstranit pozadí" a Edge Trim vyřízne z fotky hlavní objekt a pak ho ořízne. Funguje i s fotkami JPEG
+• Poprvé se stáhne asi 200 MB dat, a to jen když si o to řekneš. Data můžeš kdykoli zase smazat
+• Pracuje AI model přímo v tvém počítači, takže se tvoje fotky nikam nenahrávají. Potřebuje grafický čip, který tvůj prohlížeč umí použít
+• Funguje v popupu. Pravé tlačítko a ořezané stažené obrázky pozadí nechávají, jak je
+
 PŘIDEJ STÍN (VOLITELNĚ)
-• Nahoře v popupu přepni na "Přidat stín", přidej obrázek a uvidíš ho ve velkém, i se stínem
+• Přidej obrázek, otevři "Stín" a uvidíš ho ve velkém i se stínem
 • Pět vzhledů na začátek: Měkký, Výrazný, Plovoucí, Shora a Ze strany
 • Pokročilé nastavení: typ (na podložce, plovoucí nebo klasický), odkud svítí světlo, barva (šest na výběr nebo jakýkoli hex kód), intenzita, měkkost a vzdálenost. Náhledy se mění s každým posuvníkem
 • Vyzkoušej ho na bílém, šedém, černém nebo průhledném pozadí (jen na pohled, soubor zůstává průhledný)
@@ -341,20 +375,20 @@ PŘIDEJ STÍN (VOLITELNĚ)
 • Žádná AI: stín vzniká z obrysu samotného obrázku, v tvém počítači
 
 PODPOROVANÉ FORMÁTY
-PNG, WebP, AVIF a GIF (první snímek). SVG podporované není a JPEG nemá průhlednost, kterou by šlo ořezat.
+PNG, WebP, AVIF a GIF (první snímek). SVG podporované není. JPEG nemá průhlednost, kterou by šlo ořezat, ale v popupu mu můžeš odstranit pozadí.
 
 ROZHRANÍ V 51 JAZYCÍCH
 Amharština, angličtina, arabština, bengálština, bulharština, čeština, čínština (zjednodušená), čínština (tradiční), dánština, estonština, filipínština, finština, francouzština, gudžarátština, hebrejština, hindština, chorvatština, indonéština, italština, japonština, kannadština, katalánština, korejština, litevština, lotyština, maďarština, malajálamština, malajština, maráthština, mongolština, němčina, nizozemština, norština, perština, polština, portugalština, rumunština, ruština, řečtina, slovenština, slovinština, srbština, svahilština, španělština, švédština, tamilština, telugština, thajština, turečtina, ukrajinština a vietnamština. Řídí se prohlížečem, nebo si jazyk vybereš dole v popupu. Tmavý nebo světlý vzhled, případně podle prohlížeče.
 
 SOUKROMÍ
-Každý obrázek se ořezává v tvém počítači a nikam se nenahrává. Žádná analytika, žádné reklamy, žádné účty a Edge Trim si pamatuje jen tvoje nastavení, v tvém prohlížeči. Ven odejde jen zpráva, kterou se rozhodneš poslat: přes "Problém nebo nápad?" v popupu, nebo na krátké stránce, která se otevře, když rozšíření odebereš. Podrobnosti v zásadách ochrany soukromí.
+Každý obrázek se ořezává v tvém počítači a nikam se nenahrává. Když použiješ "Odstranit pozadí", jednou se pro něj stáhnou data z data.cleedek.com, a to jen když si o to řekneš. Žádná analytika, žádné reklamy, žádné účty a Edge Trim si pamatuje jen tvoje nastavení, v tvém prohlížeči. Ven odejde jen zpráva, kterou se rozhodneš poslat: přes "Problém nebo nápad?" v popupu, nebo na krátké stránce, která se otevře, když rozšíření odebereš. Podrobnosti v zásadách ochrany soukromí.
 
 OPRÁVNĚNÍ
 • "Číst a měnit veškerá vaše data na všech webech": když klikneš pravým na obrázek nebo odkaz ke stažení a zvolíš možnost Edge Trim, rozšíření načte ten jeden obrázek z adresy, na kterou stránka odkazuje, a ukáže na stránce krátkou poznámku. Se zapnutým "Ořezávat stažené obrázky" načte obrázek, který jsi právě stáhl, ještě jednou ze stejné adresy. Jinak na stránce nedělá nic.
 • "Správa stahování": aby mohl uložit oříznutý obrázek do složky Stažené soubory a se zapnutým "Ořezávat stažené obrázky" nahradit stažený soubor jeho oříznutou kopií.
 
 OPEN SOURCE
-Celé rozšíření je open source (GPL-3.0), takže si kdokoli může ověřit, co přesně dělá: github.com/Cleedek/edge-trim. Čistý JavaScript, bez sestavování a bez závislostí.
+Celé rozšíření je open source (GPL-3.0), takže si kdokoli může ověřit, co přesně dělá: github.com/Cleedek/edge-trim. Čistý JavaScript, bez sestavování. Jen "Odstranit pozadí" používá něco navíc: ONNX Runtime a model BEN3.
 
 PROBLÉM NEBO NÁPAD?
 Něco nefunguje, nebo ti něco chybí? "Problém nebo nápad?" dole v popupu mi pošle zprávu. Čtu každou.
@@ -388,7 +422,7 @@ All of them are drawn from `store/src` (`shots.html`, `promo.html`) with `node s
 | `contextMenus` | permissions | Adds "Trim and copy image" and "Trim and save image" to the right-click menu on pictures, and "Trim and download linked image" on links, the extension's main way to trim a picture from a web page. |
 | `downloads` | permissions | Saves the trimmed picture to the user's Downloads folder when they click Download or "Download all" in the popup, or choose "Trim and save image". Also used when a page blocks copying, so the result is saved instead of lost. With the optional "Trim downloaded pictures" setting turned on (off by default), it notices when a picture download finishes and replaces that file with its trimmed copy under the same name; JPEGs, animated pictures and pictures with nothing to trim are left alone. |
 | `scripting` | permissions | After the user chooses an Edge Trim menu item on a picture, or a picture download finishes while "Trim downloaded pictures" is on, runs a small one-off script in that page to: copy the trimmed picture to the clipboard, load the picture with the page's own access when the server refuses a direct load (pictures behind a login), and show a short on-page note saying what happened. Nothing runs on a page otherwise. |
-| `storage` | permissions | Remembers the settings on this device: how to treat nearly invisible pixels, whether to ignore stray spots, how much padding to add, whether to trim downloaded pictures, the interface language, the shadow look and preview background last used, and the shadow looks the user saved. |
+| `storage` | permissions | Remembers the settings on this device: how to treat nearly invisible pixels, whether to ignore stray spots, how much padding to add, whether to trim downloaded pictures, the interface language, the shadow look and preview background last used, the shadow looks the user saved, and whether to remove backgrounds. |
 | `activeTab` | permissions | When the user picks an Edge Trim item in the right-click menu, gives access to that one tab only, so the extension can show the result note there, copy the picture to the clipboard, and load pictures hosted on the page's own site, even before the user has allowed access to other sites. |
 | `<all_urls>` | optional_host_permissions | Not granted at install. Right after install, the Edge Trim welcome page explains what the access is for (its step 4) and offers "Allow access" or "Not now"; it can also be allowed later from the popup, and turning on "Trim downloaded pictures" asks for it. Pictures on a page are very often served from a different site than the page itself (image hosts, CDNs). To trim the picture (or download link) the user right-clicked, or a picture they just downloaded with "Trim downloaded pictures" on, the extension must load it again from wherever it is hosted, which can be any site. The picture is processed locally; nothing is sent anywhere else. |
 
@@ -415,12 +449,13 @@ The category names below are the ones the form used on 2026-11-04. If the form n
 Notes for the disclosure form:
 - Settings use local browser storage only (not synced), so nothing goes to Google's servers.
 - The only network requests that load pictures fetch the picture the user right-clicked, or (with "Trim downloaded pictures" on) the picture they just downloaded, from the site that already hosts it.
+- "Remove background" downloads its model's numbers (about 200 MB) once from data.cleedek.com, the developer's own static file host on Cloudflare, only after the user presses Download. The requests carry no cookies and nothing about the user or their pictures. The pictures are processed on the device's graphics chip.
 - "Write to me" sends, only on Send: the message, the email address if entered, and (unless "Include technical details" is switched off) the extension version, browser, operating system and interface language. They go to feedback.cleedek.com, the developer's own Cloudflare Worker (code: ~/extension-feedback), which stores them for the developer to read (deleted after 180 days) and never logs them. The form says so above the Send button: "I get your message by email, only to reply and fix problems. Nothing is sent until you press Send."
 - After removal, Chrome opens feedback.cleedek.com/bye?ext=edge-trim&v=<version>&lang=<language>. The address holds nothing personal. Only if the user picks a reason and presses Send are the reason, their text (for one reason, which picture or site failed) and an optional email sent the same way.
 - The "Support the creator" screen only shows payment links and QR codes. Opening one is the user's choice and goes to that payment service; the extension sends nothing.
 
 ### Remote Code
-**Are you using remote code?** No, I am not using remote code. Every script is in the package; the links in the popup (GitHub, the payment pages, cleedek.com) only open a web page, and the feedback form only sends a message to feedback.cleedek.com and reads back "sent" or "failed", never code.
+**Are you using remote code?** No, I am not using remote code. Every script and WebAssembly file is in the package, and so are the steps of the background removal model (vendor/ben3/ben3.onnx). What "Remove background" downloads from data.cleedek.com is only the model's numbers (weights), never code, and each part is checked against a SHA-256 checksum in the package. The links in the popup (GitHub, the payment pages, cleedek.com) only open a web page, and the feedback form only sends a message to feedback.cleedek.com and reads back "sent" or "failed", never code.
 
 ### Data Use Certification
 - [x] Data is NOT sold to third parties
@@ -440,19 +475,21 @@ Privacy Policy (Edge Trim, browser extension)
 Last updated: December 26, 2026
 
 SUMMARY
-Edge Trim collects nothing on its own and never sells or shares personal data. Every picture is trimmed, and every shadow drawn, inside your browser on your computer; no picture is ever uploaded to the developer or to any other service. The only thing that reaches the author is what you decide to send: a message through "Write to me" in the popup, or an answer on the page that opens after you remove the extension. It arrives by email.
+Edge Trim collects nothing on its own and never sells or shares personal data. Every picture is trimmed, every background removed and every shadow drawn inside your browser on your computer; no picture is ever uploaded to the developer or to any other service. The only thing that reaches the author is what you decide to send: a message through "Write to me" in the popup, or an answer on the page that opens after you remove the extension. It arrives by email.
 
 WHAT STAYS IN YOUR BROWSER
-- Your settings, saved in the browser on this device and not synced: how to treat nearly invisible pixels, whether to ignore stray spots, how much padding to add, whether to trim downloaded pictures, the interface language, the appearance (dark, light or the same as the browser), the shadow look and preview background you used last, and the shadow looks you saved under "My shadows". Removing the extension deletes them.
+- Your settings, saved in the browser on this device and not synced: how to treat nearly invisible pixels, whether to ignore stray spots, how much padding to add, whether to trim downloaded pictures, the interface language, the appearance (dark, light or the same as the browser), the shadow look and preview background you used last, the shadow looks you saved under "My shadows", and whether to remove backgrounds. Removing the extension deletes them.
+- Only if you download it: the data for "Remove background", about 217 MB. You can delete it in the popup, and removing the extension deletes it too.
 - The pictures you drop, choose or paste into the popup, and their trimmed copies, only while the popup (or its tab) is open. They are gone when you close it.
 - A message you start in "Write to me", so it isn't lost if the popup closes, until you send it; and, after an update, which version you had before, so the "What's new" card shows only once. Removing the extension deletes both.
 
 NETWORK REQUESTS THE EXTENSION MAKES
 - When you right-click a picture or a download link and choose an Edge Trim option, the extension loads that one picture from the address the page points to, the same way the page itself does, including your sign-in on that site, so pictures behind a login work too. If the site refuses, the page you are on loads it instead.
 - Only if you turn on "Trim downloaded pictures" (off by default): when a PNG, WebP, AVIF or GIF download finishes, the extension loads that picture once more from the same address, to trim it. To show its note on the right page, it looks up which open tab the download came from; that address is used only for this and is not kept.
+- Only if you press Download at "Remove background" (in the popup or the welcome guide): the extension downloads the data it needs, about 200 MB, from data.cleedek.com, the author's file storage on Cloudflare. It happens once, and again only if you delete the data or a new version needs different data. The request says nothing about you or your pictures.
 - Only if you open "Write to me" (the "Problem or idea?" button at the bottom of the popup) and press Send: your message, the email address if you entered one, and, unless you switch off "Include technical details", the extension version, browser, system and interface language go to feedback.cleedek.com, a small service the author runs on Cloudflare, which emails them to the author. The service stores the message so the author can read and answer it, deletes it after 180 days and never writes it to logs. Your email address is used only to reply. If sending fails, the popup offers to send the same text from your own email app instead.
 - When you remove the extension, Chrome opens a short "Sorry to see you go" page at feedback.cleedek.com/bye. Its address carries only the extension's name, its version and your interface language, so the page opens in your language. Answering is optional: only if you pick a reason and press Send do the reason, anything you write (for one of the reasons, which picture or website didn't work) and the email address if you entered one go to the author by email, the same way. The service stores them so the author can read them, deletes them after 180 days and never writes them to logs.
-Like any website, feedback.cleedek.com receives your IP address when the page opens or you send something; the service uses it only to limit how many messages one address can send per minute and does not store it.
+Like any website, data.cleedek.com receives your IP address while it sends you the data; the author does not record it. In the same way, feedback.cleedek.com receives your IP address when the page opens or you send something; the service uses it only to limit how many messages one address can send per minute and does not store it.
 No other requests are made. There are no analytics, no ads, no accounts and no tracking.
 
 LINKS IN THE POPUP
@@ -488,7 +525,8 @@ No account or sign-in is needed.
 1. Click the toolbar icon and drop a transparent PNG (or paste one with Cmd/Ctrl+V): the empty space around it is cut away. Copy and Download sit next to each result.
 2. On any web page, right-click a transparent picture and choose Edge Trim > "Trim and copy image" or "Trim and save image". A short note at the bottom of the page says what happened.
 3. Optional: turn on "Trim downloaded pictures" in the popup, then download a transparent PNG from any site; it is replaced by its trimmed copy with the same name.
-4. Optional: at the top of the popup, switch to "Add shadow", add a picture and pick a look.
+4. Optional: with a picture in the popup, open "Compare" and drag the slider, then open "Shadow" and pick a look.
+5. Optional: under the drop area, press Download at "Remove background" (about 200 MB, once), wait until the switch appears, then add a photo with a background. It needs WebGPU.
 Pictures are processed locally and never sent anywhere. The only data that leaves the browser is a message the user writes and sends through "Problem or idea?" at the bottom of the popup (it goes to feedback.cleedek.com, the developer's own service, which emails it to the developer).
 ```
 
@@ -497,7 +535,7 @@ Pictures are processed locally and never sent anywhere. The only data that leave
 The upload ZIP should contain only what the extension needs. From the project folder:
 
 ```bash
-V=$(node -p "require('./manifest.json').version") && mkdir -p dist && rm -f "dist/edge-trim-$V.zip" && zip -r "dist/edge-trim-$V.zip" manifest.json background.js popup.html popup.css popup.js welcome.html welcome.css welcome.js onboarding theme.js lib _locales icons LICENSE -x "*.DS_Store" "icons/icon.svg" "icons/icon-small.svg"
+V=$(node -p "require('./manifest.json').version") && mkdir -p dist && rm -f "dist/edge-trim-$V.zip" && zip -r "dist/edge-trim-$V.zip" manifest.json background.js popup.html popup.css popup.js welcome.html welcome.css welcome.js onboarding theme.js lib vendor _locales icons LICENSE -x "*.DS_Store" "vendor/README.md" "icons/icon.svg" "icons/icon-small.svg"
 ```
 
 `icons/support/*.svg` stays in (the support screen uses it). `LICENSE` is in since 1.0.1: GPL-3.0 asks for a copy of the licence with every copy of the program, and Subtitle Overlay's package has it too. The file name carries the version from `manifest.json` (`edge-trim-1.0.1.zip`), so an old and a new package can't be mixed up. `dist/` is already in `.gitignore`. Before zipping, check `git status`: everything in these files should be committed (or meant for this release), so no unfinished work from elsewhere slips into the package.
@@ -514,6 +552,7 @@ V=$(node -p "require('./manifest.json').version") && O=dist/chrome-web-store && 
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.1.1 | 2026-12-26 | Remove background (BEN3, runs on the computer, optional 199 MB download), one large preview with Result, Compare (slider and zoom) and Shadow, a step for it in the welcome guide, choosing pictures in browsers that close the popup, a fixed error when switching to Add shadow during a trim. | In preparation, not uploaded |
 | 1.1.0 | 2026-12-26 | Fine-tune trimming (a custom opacity limit, ignore stray spots) and padding with a Before and After preview, first What's new card, the new icon of 1.0.7. Descriptions and screenshots in 51 languages. | In the Dashboard draft since 2026-12-26 (edge-trim-1.1.0.zip), submitted for review 2026-12-26 |
 | 1.0.7 | 2026-12-24 | New icon: a violet gradient instead of one flat colour, the same as in the other extensions. | Packaged 2026-12-24 (edge-trim-1.0.7.zip), never submitted, replaced by 1.1.0 |
 | 1.0.6 | 2026-12-22 | Interface in 51 languages, the same as Subtitle Overlay's (new: Amharic, Gujarati, Kannada, Malayalam, Marathi, Mongolian, Swahili, Tamil, Telugu), "Add shadow" button under the results, store name, description and new screenshots in 51 languages. | Packaged 2026-12-22 (edge-trim-1.0.6.zip), package, descriptions and screenshots in all 51 languages put into the Dashboard draft 2026-12-22 by Claude and checked after a reload (descriptions by exact text, all 51 × 5 screenshots by picture and order). Not submitted yet |
@@ -528,7 +567,8 @@ V=$(node -p "require('./manifest.json').version") && O=dist/chrome-web-store && 
 
 ### Known Issues / Limitations
 - SVG isn't supported; animated GIF/WebP keep only the first frame.
-- JPEG has no transparency, so there's nothing to trim.
+- JPEG has no transparency, so there's nothing to trim unless "Remove background" is on.
+- "Remove background" works only in the popup and its tab, needs WebGPU with 16-bit numbers (shader-f16), and takes pictures up to 24 megapixels.
 - Colour profiles and metadata are dropped when the PNG is re-encoded.
 - Shadows are drawn from the outline only, so for objects photographed from above at an angle the contact with the ground is approximate.
 - Copy from the right-click menu needs a secure (https) page; elsewhere the picture is saved instead.

@@ -200,11 +200,6 @@
   </div>
 
   <section id="workSection">
-    <!-- Starts on Trim every time the popup opens. -->
-    <div id="mode" class="segmented pick two" role="radiogroup" aria-label="What to do">
-      <button data-mode="trim" role="radio">Trim</button>
-      <button id="modeShadow" data-mode="shadow" role="radio">Add shadow</button>
-    </div>
     <label id="drop" class="drop" for="files">
       <svg class="drop-icon-trim" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v14h14" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 7h14v14" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
       <svg class="drop-icon-shadow" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse cx="12" cy="20.5" rx="7" ry="1.6" fill="currentColor" opacity=".45"/></svg>
@@ -212,55 +207,59 @@
       <span id="dropHint" class="small">You can also paste a copied picture. PNG, WebP, AVIF or GIF.</span>
     </label>
     <input id="files" type="file" accept="image/*" multiple hidden>
-    <div id="resultsBar" class="results-bar" hidden>
-      <span id="count" class="muted"></span>
-      <div class="row">
-        <button id="clear" class="ghost">Clear</button>
-        <!-- In Trim mode: the next step is right under the results, not only at the switch above. -->
-        <button id="toShadow" class="to-shadow"><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse cx="12" cy="20.5" rx="7" ry="1.6" fill="currentColor" opacity=".45"/></svg></span>Add shadow</button>
-        <button id="downloadAll" class="primary">Download all</button>
+    <div class="cutout">
+      <div class="setting-head">
+        <label for="cutout" class="setting-label">Remove background</label>
+        <label id="cutoutToggle" class="toggle" hidden><input id="cutout" type="checkbox" role="switch" aria-describedby="cutoutHint"><span></span></label>
+        <button id="cutoutGet" hidden></button>
+        <button id="cutoutCancel" class="ghost" hidden>Cancel</button>
       </div>
+      <!-- The data is downloaded only on request (lib/cutout-store.js). -->
+      <progress id="cutoutBar" max="1" aria-label="Downloading" hidden></progress>
+      <p id="cutoutHint" class="hint"></p>
+      <button id="cutoutRemove" class="link" hidden></button>
     </div>
-    <ul id="results" class="results"></ul>
-    <!-- One tip at a time, each shown once (popup.js showTip). -->
-    <div id="tip" class="tip" role="note" hidden>
-      <span class="tip-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 1.5a4.5 4.5 0 0 0-2.6 8.2c.4.3.6.7.6 1.2v.6h4v-.6c0-.5.2-.9.6-1.2A4.5 4.5 0 0 0 8 1.5ZM6.2 14h3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <div><p id="tipText"></p></div>
-      <button id="tipClose" class="news-close" title="Close (it won’t come back)" aria-label="Close (it won’t come back)"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    </div>
-  </section>
-
-  <!-- Shown in the Add shadow mode, with or without a picture: until there is one, the looks are drawn on a sample ball. -->
-  <section id="shadowSection" hidden>
-    <h2>Shadow</h2>
-    <div class="settings">
-      <div class="setting first">
-        <p class="hint">Made from each picture’s own outline, on this computer. Copy and Download give the picture with its shadow, on a transparent background.</p>
+    <!-- Before there's a picture: the looks can be tried and chosen on a sample ball. -->
+    <button id="toShadow" class="wide to-shadow" aria-pressed="false"><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse cx="12" cy="20.5" rx="7" ry="1.6" fill="currentColor" opacity=".45"/></svg></span>Add shadow</button>
+    <!-- One large preview with three views (popup.js showPreview). Shadow also decides what Copy and Download give. -->
+    <div id="preview" class="preview" hidden>
+      <div id="views" class="segmented pick views" role="radiogroup" aria-label="What to do">
+        <button data-view="result" role="radio">Result</button>
+        <button data-view="compare" role="radio">Compare</button>
+        <button id="modeShadow" data-view="shadow" role="radio">Shadow</button>
       </div>
-      <div id="shadowPanel" class="setting shadow-panel">
-        <!-- The preview and its buttons stay in view while the settings under them are scrolled. -->
-        <div class="stage-wrap">
-          <!-- The first picture, large, on a background that's only for looking: the file stays transparent. -->
-          <div id="stageBox" class="stage">
-            <canvas id="stage" role="img" aria-label="Preview with shadow"></canvas>
-            <!-- With two pictures or more: arrows at the sides, and which one this is in the corner. -->
-            <button id="stagePrev" class="stage-arrow" title="Previous picture" aria-label="Previous picture"></button>
-            <button id="stageNext" class="stage-arrow" title="Next picture" aria-label="Next picture"></button>
-            <span id="stageCount" class="stage-count"></span>
-            <div id="previewBg" class="stage-bg" role="radiogroup" aria-label="Preview background">
-              <button data-bg="white" data-name="White" role="radio"></button>
-              <button data-bg="grey" data-name="Grey" role="radio"></button>
-              <button data-bg="black" data-name="Black" role="radio"></button>
-              <button data-bg="checker" data-name="Transparent" role="radio"></button>
-            </div>
+      <!-- Stays in view while the shadow settings under it are scrolled. -->
+      <div class="stage-wrap">
+        <div id="stageBox" class="stage">
+          <!-- Result and Compare (lib/compare.js): the solid line is the edge of the file, the dashed one where the trim ended. -->
+          <div id="lens" class="lens"></div>
+          <span class="stage-tag before">Before</span><span class="stage-tag after">After</span>
+          <div id="divider" class="divider" role="slider" tabindex="0" aria-label="Compare" aria-valuemin="0" aria-valuemax="100"></div>
+          <div class="stage-zoom">
+            <button id="zoomIn" title="Zoom in" aria-label="Zoom in"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+            <button id="zoomOut" title="Zoom out" aria-label="Zoom out"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
           </div>
-          <!-- The picture shown above, with its shadow: the same file as its row's Copy and Download. -->
-          <p id="sampleHint" class="hint">This is a sample. Add a picture to put the shadow under it.</p>
-          <div id="stageActions" class="stage-actions">
-            <button id="stageSave" class="primary"><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Download with shadow</button>
-            <button id="stageCopy"><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Copy</button>
+          <!-- Shadow, on a background that's only for looking: the file stays transparent. -->
+          <canvas id="stage" role="img" aria-label="Preview with shadow"></canvas>
+          <!-- With two pictures or more: arrows at the sides, and which one this is in the corner. -->
+          <button id="stagePrev" class="stage-arrow" title="Previous picture" aria-label="Previous picture"></button>
+          <button id="stageNext" class="stage-arrow" title="Next picture" aria-label="Next picture"></button>
+          <span id="stageCount" class="stage-count"></span>
+          <div id="previewBg" class="stage-bg" role="radiogroup" aria-label="Preview background">
+            <button data-bg="white" data-name="White" role="radio"></button>
+            <button data-bg="grey" data-name="Grey" role="radio"></button>
+            <button data-bg="black" data-name="Black" role="radio"></button>
+            <button data-bg="checker" data-name="Transparent" role="radio"></button>
           </div>
         </div>
+      </div>
+      <div id="spotOffer" class="tip spot-offer" role="note" hidden>
+        <span class="tip-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 3v6.5M8 12.6v.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <p>Something tiny is keeping empty space here.</p>
+        <button id="spotIgnore">Ignore it</button>
+      </div>
+      <p id="sampleHint" class="hint">This is a sample. Add a picture to put the shadow under it.</p>
+      <div id="shadowPanel" class="shadow-panel">
         <div class="presets" role="radiogroup" aria-label="Shadow style">
           <button class="preset" data-preset="soft" role="radio"><canvas width="128" height="110"></canvas><span>Soft</span></button>
           <button class="preset" data-preset="hard" role="radio"><canvas width="128" height="110"></canvas><span>Strong</span></button>
@@ -274,78 +273,101 @@
           <div id="mine" class="presets" role="group" aria-labelledby="mineLabel"></div>
           <template id="mineTpl"><div class="mine-item"><button class="preset" role="radio"><canvas width="128" height="110"></canvas><span></span></button><button class="remove"></button></div></template>
         </div>
-        <details class="adjust">
-          <summary>Advanced shadow settings</summary>
-          <div class="adjust-body">
-            <div id="shadowType" class="segmented pick" role="radiogroup" aria-label="Shadow type">
-              <button data-type="ground" role="radio">On a surface</button>
-              <button data-type="float" role="radio">Floating</button>
-              <button data-type="drop" role="radio">Classic</button>
+      </div>
+      <!-- Padding sits here while there's a picture, in Trimming otherwise. -->
+      <div id="padSlot" class="pad-slot"></div>
+      <!-- The picture shown above: the same file as its row's Copy and Download. -->
+      <div id="stageInfo" class="stage-info"><span id="stageName" class="result-name"></span><span id="stageSize" class="result-size"></span></div>
+      <div id="stageActions" class="stage-actions">
+        <button id="stageSave" class="primary"><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="stageSaveText">Download</span></button>
+        <button id="stageCopy"><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Copy</button>
+      </div>
+      <details id="shadowMore" class="adjust" hidden>
+        <summary>Advanced shadow settings</summary>
+        <div class="adjust-body">
+          <p class="hint">Made from each picture’s own outline, on this computer. Copy and Download give the picture with its shadow, on a transparent background.</p>
+          <div id="shadowType" class="segmented pick" role="radiogroup" aria-label="Shadow type">
+            <button data-type="ground" role="radio">On a surface</button>
+            <button data-type="float" role="radio">Floating</button>
+            <button data-type="drop" role="radio">Classic</button>
+          </div>
+          <div class="shadow-pair">
+            <div>
+              <span class="setting-label">Light from</span>
+              <div id="light" class="light-grid" role="radiogroup" aria-label="Light from">
+                <button data-x="-1" data-y="-1" role="radio" title="Light from the top left" aria-label="Light from the top left"></button>
+                <button data-x="0" data-y="-1" role="radio" title="Light from the top" aria-label="Light from the top"></button>
+                <button data-x="1" data-y="-1" role="radio" title="Light from the top right" aria-label="Light from the top right"></button>
+                <button data-x="-1" data-y="0" role="radio" title="Light from the left" aria-label="Light from the left"></button>
+                <button data-x="0" data-y="0" role="radio" title="Light from straight above" aria-label="Light from straight above"></button>
+                <button data-x="1" data-y="0" role="radio" title="Light from the right" aria-label="Light from the right"></button>
+                <button data-x="-1" data-y="1" role="radio" title="Light from the bottom left" aria-label="Light from the bottom left"></button>
+                <button data-x="0" data-y="1" role="radio" title="Light from the bottom" aria-label="Light from the bottom"></button>
+                <button data-x="1" data-y="1" role="radio" title="Light from the bottom right" aria-label="Light from the bottom right"></button>
+              </div>
             </div>
-            <div class="shadow-pair">
-              <div>
-                <span class="setting-label">Light from</span>
-                <div id="light" class="light-grid" role="radiogroup" aria-label="Light from">
-                  <button data-x="-1" data-y="-1" role="radio" title="Light from the top left" aria-label="Light from the top left"></button>
-                  <button data-x="0" data-y="-1" role="radio" title="Light from the top" aria-label="Light from the top"></button>
-                  <button data-x="1" data-y="-1" role="radio" title="Light from the top right" aria-label="Light from the top right"></button>
-                  <button data-x="-1" data-y="0" role="radio" title="Light from the left" aria-label="Light from the left"></button>
-                  <button data-x="0" data-y="0" role="radio" title="Light from straight above" aria-label="Light from straight above"></button>
-                  <button data-x="1" data-y="0" role="radio" title="Light from the right" aria-label="Light from the right"></button>
-                  <button data-x="-1" data-y="1" role="radio" title="Light from the bottom left" aria-label="Light from the bottom left"></button>
-                  <button data-x="0" data-y="1" role="radio" title="Light from the bottom" aria-label="Light from the bottom"></button>
-                  <button data-x="1" data-y="1" role="radio" title="Light from the bottom right" aria-label="Light from the bottom right"></button>
+            <div>
+              <span class="setting-label">Shadow colour</span>
+              <div class="colour-row">
+                <div id="swatches" class="swatches" role="radiogroup" aria-label="Shadow colour">
+                  <button class="swatch" data-color="#000000" role="radio" style="background:#000000" title="Neutral" aria-label="Neutral"></button>
+                  <button class="swatch" data-color="#2b1708" role="radio" style="background:#2b1708" title="Warm" aria-label="Warm"></button>
+                  <button class="swatch" data-color="#0b1733" role="radio" style="background:#0b1733" title="Cool" aria-label="Cool"></button>
+                  <button class="swatch" data-color="#0f2614" role="radio" style="background:#0f2614" title="Green" aria-label="Green"></button>
+                  <button class="swatch" data-color="#231033" role="radio" style="background:#231033" title="Purple" aria-label="Purple"></button>
+                  <button class="swatch" data-color="#330d10" role="radio" style="background:#330d10" title="Red" aria-label="Red"></button>
                 </div>
+                <input id="shadowHex" class="hex" type="text" maxlength="7" spellcheck="false" autocomplete="off" title="Shadow colour (hex code)" aria-label="Shadow colour (hex code)">
               </div>
-              <div>
-                <span class="setting-label">Shadow colour</span>
-                <div class="colour-row">
-                  <div id="swatches" class="swatches" role="radiogroup" aria-label="Shadow colour">
-                    <button class="swatch" data-color="#000000" role="radio" style="background:#000000" title="Neutral" aria-label="Neutral"></button>
-                    <button class="swatch" data-color="#2b1708" role="radio" style="background:#2b1708" title="Warm" aria-label="Warm"></button>
-                    <button class="swatch" data-color="#0b1733" role="radio" style="background:#0b1733" title="Cool" aria-label="Cool"></button>
-                    <button class="swatch" data-color="#0f2614" role="radio" style="background:#0f2614" title="Green" aria-label="Green"></button>
-                    <button class="swatch" data-color="#231033" role="radio" style="background:#231033" title="Purple" aria-label="Purple"></button>
-                    <button class="swatch" data-color="#330d10" role="radio" style="background:#330d10" title="Red" aria-label="Red"></button>
-                  </div>
-                  <input id="shadowHex" class="hex" type="text" maxlength="7" spellcheck="false" autocomplete="off" title="Shadow colour (hex code)" aria-label="Shadow colour (hex code)">
-                </div>
-              </div>
-            </div>
-            <p id="lightHint" class="hint"></p>
-            <div class="slider">
-              <label for="intensity" class="setting-label">Intensity</label><output id="intensityOut" for="intensity"></output>
-              <input id="intensity" type="range" min="0" max="100">
-            </div>
-            <div class="slider">
-              <label for="softness" class="setting-label">Softness</label><output id="softnessOut" for="softness"></output>
-              <input id="softness" type="range" min="0" max="100">
-            </div>
-            <div class="slider">
-              <label for="distance" id="distanceLabel" class="setting-label">Distance</label><output id="distanceOut" for="distance"></output>
-              <input id="distance" type="range" min="0" max="100">
-            </div>
-            <!-- Same as saving a preset in Subtitle Overlay: a name, then Save. -->
-            <div class="look-save">
-              <div id="saveForm" class="save-form" hidden>
-                <input id="lookName" type="text" maxlength="30" placeholder="Shadow name" aria-label="Shadow name">
-                <button id="lookSave" class="primary">Save</button>
-                <button id="lookCancel" class="ghost">Cancel</button>
-              </div>
-              <button id="lookNew" class="primary wide">Save to My shadows</button>
-              <p id="saveHint" class="hint" hidden></p>
             </div>
           </div>
-        </details>
+          <p id="lightHint" class="hint"></p>
+          <div class="slider">
+            <label for="intensity" class="setting-label">Intensity</label><output id="intensityOut" for="intensity"></output>
+            <input id="intensity" type="range" min="0" max="100">
+          </div>
+          <div class="slider">
+            <label for="softness" class="setting-label">Softness</label><output id="softnessOut" for="softness"></output>
+            <input id="softness" type="range" min="0" max="100">
+          </div>
+          <div class="slider">
+            <label for="distance" id="distanceLabel" class="setting-label">Distance</label><output id="distanceOut" for="distance"></output>
+            <input id="distance" type="range" min="0" max="100">
+          </div>
+          <!-- Same as saving a preset in Subtitle Overlay: a name, then Save. -->
+          <div class="look-save">
+            <div id="saveForm" class="save-form" hidden>
+              <input id="lookName" type="text" maxlength="30" placeholder="Shadow name" aria-label="Shadow name">
+              <button id="lookSave" class="primary">Save</button>
+              <button id="lookCancel" class="ghost">Cancel</button>
+            </div>
+            <button id="lookNew" class="primary wide">Save to My shadows</button>
+            <p id="saveHint" class="hint" hidden></p>
+          </div>
+        </div>
+      </details>
+    </div>
+    <!-- One tip at a time, each shown once (popup.js showTip). -->
+    <div id="tip" class="tip" role="note" hidden>
+      <span class="tip-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 1.5a4.5 4.5 0 0 0-2.6 8.2c.4.3.6.7.6 1.2v.6h4v-.6c0-.5.2-.9.6-1.2A4.5 4.5 0 0 0 8 1.5ZM6.2 14h3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><p id="tipText"></p></div>
+      <button id="tipClose" class="news-close" title="Close (it won’t come back)" aria-label="Close (it won’t come back)"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div id="resultsBar" class="results-bar" hidden>
+      <span id="count" class="muted"></span>
+      <div class="row">
+        <button id="clear" class="ghost">Clear</button>
+        <button id="downloadAll" class="primary">Download all</button>
       </div>
     </div>
+    <ul id="results" class="results"></ul>
   </section>
 
   <section id="trimSection">
     <h2>Trimming</h2>
-    <div class="settings">
+    <div id="trimSettings" class="settings">
       <!-- Preset numbers depend on the unit (popup.js setupPadding). -->
-      <div class="setting first">
+      <div id="padSetting" class="setting first">
         <div class="setting-head">
           <span id="padLabel" class="setting-label">Padding</span>
           <div id="padUnit" class="segmented pick pad-unit" role="radiogroup" aria-labelledby="padLabel">
@@ -363,27 +385,7 @@
         <div id="padCustom" class="pad-custom" hidden>
           <input id="padValue" type="number" min="0" aria-labelledby="padLabel"><span id="padSuffix" class="muted"></span>
         </div>
-        <!-- The original and the result at the same scale, once there's a picture (popup.js showCompare). -->
-        <div id="compare" class="compare" hidden>
-          <figure>
-            <div class="compare-box"><div id="beforePic" class="compare-pic"><img alt=""></div></div>
-            <figcaption><strong>Before</strong><bdi id="beforeSize" dir="ltr"></bdi></figcaption>
-          </figure>
-          <figure>
-            <div class="compare-box"><div id="afterPic" class="compare-pic"><img alt=""><span id="trimLine"></span></div></div>
-            <figcaption><strong>After</strong><bdi id="afterSize" dir="ltr"></bdi><span id="afterPad"></span></figcaption>
-          </figure>
-          <div id="compareNav" class="compare-nav">
-            <button id="comparePrev" class="stage-arrow" title="Previous picture" aria-label="Previous picture"></button>
-            <span id="compareCount" class="muted"></span>
-            <button id="compareNext" class="stage-arrow" title="Next picture" aria-label="Next picture"></button>
-          </div>
-        </div>
-        <div id="spotOffer" class="tip spot-offer" role="note" hidden>
-          <span class="tip-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 3v6.5M8 12.6v.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-          <p>Something tiny is keeping empty space here.</p>
-          <button id="spotIgnore">Ignore it</button>
-        </div>
+        <p id="padEach" class="hint" hidden></p>
         <p class="hint" data-unit-hint="px">Adds the same empty space on every side.</p>
         <p class="hint" data-unit-hint="percent" hidden>Adds empty space on every side, as a share of the picture’s longer side.</p>
       </div>
@@ -457,7 +459,7 @@
 
   <template id="resultTpl">
     <li class="result">
-      <button class="thumb" type="button" aria-expanded="false" disabled><img alt=""><canvas hidden></canvas></button>
+      <button class="thumb" type="button" disabled><img alt=""><canvas hidden></canvas></button>
       <div class="result-info">
         <span class="result-name"></span>
         <span class="result-size"></span>
@@ -472,6 +474,10 @@
   <script src="lib/i18n.js"></script>
   <script src="lib/trim.js"></script>
   <script src="lib/shadow.js"></script>
+  <script src="lib/cutout-files.js"></script>
+  <script src="lib/cutout-store.js"></script>
+  <script src="lib/cutout-view.js"></script>
+  <script src="lib/compare.js"></script>
   <script src="lib/feedback.js"></script>
   <script src="lib/whats-new.js"></script>
   <script src="lib/support-ask.js"></script>
